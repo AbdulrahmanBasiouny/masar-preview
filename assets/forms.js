@@ -52,6 +52,7 @@
     var v = (field.value || '').trim();
     var t = (field.type || '').toLowerCase();
     var name = (field.name || field.id || '').toLowerCase();
+    if (t === 'checkbox' && field.required && !field.checked) return setError(field, MSG.required);
     if (field.required && !v) return setError(field, MSG.required);
     if (!v) return setError(field, '');
     if (t === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return setError(field, MSG.email);
