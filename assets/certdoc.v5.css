@@ -1,0 +1,6 @@
+/* masar — certificate document v5: keep the sheet inside its column on every page */
+.cert-wrap{width:100%!important;max-width:100%!important;overflow:hidden;box-sizing:border-box}
+.cert-wrap .cert{width:100%!important;max-width:100%!important;box-sizing:border-box}
+.cert,.cert *{box-sizing:border-box}
+.cert-foot{direction:ltr!important}
+.cert-head{direction:ltr!important}

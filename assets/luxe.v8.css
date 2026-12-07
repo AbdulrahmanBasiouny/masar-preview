@@ -1,0 +1,12 @@
+/* masar — luxe v7: paper only where a certificate is the subject; centred verify column */
+body[data-p="home"] .specimen{
+  background:#1C56B4!important;
+  background-image:radial-gradient(120% 100% at 84% -6%,rgba(176,212,255,.30),transparent 58%),
+                   linear-gradient(160deg,#2663C9 0%,#1C56B4 55%,#11407F 100%)!important;
+  border-color:rgba(255,255,255,.28)!important;
+}
+body[data-p="home"] .specimen :is(div,span,b,strong,small,p,li,i,em){color:#FFFFFF!important}
+body[data-p="home"] .specimen :is(.sp-sub,.sp-meta,.sp-sign,.sp-serial){color:#CFE0FF!important}
+body[data-p="home"] .specimen :is(.sp-top){background:rgba(255,255,255,.10)!important}
+body[data-p="verify"] section.sec .split{display:block!important;max-width:660px!important;margin-inline:auto!important}
+body[data-p="verify"] section.sec .split>*{width:100%!important;max-width:660px!important;margin-inline:auto!important}

@@ -1,0 +1,105 @@
+/* light-section component re-skin, stage 3: tables, price summary, cert cards, forms, steps */
+.sec.lt .ptbl th{background:#eaf1ff!important;color:#0b1a4a!important;border-bottom:1px solid rgba(11,26,74,.12)!important}
+.sec.lt .ptbl td{color:#2b3a63!important;border-bottom:1px solid rgba(11,26,74,.10)!important}
+.sec.lt .ptbl tr:nth-child(even) td{background:rgba(11,26,74,.03)}
+.sec.lt .tblwrap{background:#fff;border:1px solid rgba(11,26,74,.10);border-radius:16px;box-shadow:0 12px 30px rgba(8,20,60,.08)}
+.sec.lt .paysum{background:#f4f8ff!important;border:1px solid rgba(11,26,74,.12)!important}
+.sec.lt .paysum>div{color:#33436e!important}
+.sec.lt .paysum b{color:#08194a!important}
+.sec.lt .paysum .hl b,.sec.lt .paysum .hl{color:#0a7a46!important}
+.sec.lt .paysteps .ps{background:#fff!important;border:1px solid rgba(11,26,74,.12)!important;box-shadow:0 10px 24px rgba(8,20,60,.06)}
+.sec.lt .paysteps .ps span{background:#eaf1ff!important;color:#0b1a4a!important}
+.sec.lt .paysteps .ps b,.sec.lt .paysteps .ps h3{color:#08194a!important}
+.sec.lt .paysteps .ps p,.sec.lt .paysteps .ps div{color:#3b4a72!important}
+.sec.lt .paysteps .ps.on{border-color:rgba(37,208,122,.55)!important;background:linear-gradient(180deg,#f0fdf6,#f7fffb)!important}
+.sec.lt .paysteps .ps.on span{background:#12a866!important;color:#fff!important}
+.sec.lt .certcard{background:#fff!important;border:1px solid rgba(11,26,74,.10)!important;box-shadow:0 14px 34px rgba(8,20,60,.09)!important}
+.sec.lt .certcard .ct{background:linear-gradient(135deg,#eef4ff,#e2ecff)!important;border-bottom:1px solid rgba(11,26,74,.10)!important}
+.sec.lt .certcard .cc,.sec.lt .certcard .ct *{color:#0b1a4a!important}
+.sec.lt .certcard .cbd *{color:#2b3a63!important}
+.sec.lt .certcard .cbd b,.sec.lt .certcard .cbd strong{color:#08194a!important}
+.sec.lt .certcard .cp{color:#0a7a46!important}
+.sec.lt .chk{color:#33436e!important}
+.sec.lt .testbadge{background:#e9fbf1!important;border-color:rgba(37,208,122,.5)!important;color:#0a7a46!important}
+.sec.lt .note,.sec.lt .tiny{color:#5a6786!important}
+.sec.lt .form input,.sec.lt .form select,.sec.lt .form textarea{background:#fff!important;border:1px solid rgba(11,26,74,.18)!important;color:#0b1a4a!important}
+.sec.lt .form input::placeholder,.sec.lt .form textarea::placeholder{color:#8b97b3!important}
+.sec.lt .form label{color:#2b3a63!important}
+.sec.lt .ok{background:#e9fbf1!important;border-color:rgba(37,208,122,.45)!important;color:#0a7a46!important}
+/* mobile: one-up certificate cards, price table fits without horizontal scroll */
+@media(max-width:560px){
+ .sec.lt .certs{grid-template-columns:1fr!important}
+ .sec.lt .certcard .cc{font-size:24px!important}
+ .sec.lt .certcard .ct{padding:16px!important}
+ .sec.lt .certcard .cbd{padding:16px!important}
+ .sec.lt .tblwrap{overflow:visible!important}
+ .sec.lt .ptbl{min-width:0!important;width:100%!important;font-size:11.5px!important;table-layout:auto!important}
+ .sec.lt .ptbl th,.sec.lt .ptbl td{padding:8px 5px!important;white-space:normal!important;line-height:1.35!important}
+ .sec.lt .ptbl th:nth-child(2),.sec.lt .ptbl td:nth-child(2){display:none!important}
+ .sec.lt .ptbl th:first-child,.sec.lt .ptbl td:first-child{text-align:start!important}
+}
+/* stage 5: cards, programme cards, filters, accreditation rows inside light sections */
+.sec.lt .card{background:#fff!important;border:1px solid rgba(11,26,74,.10)!important;box-shadow:0 12px 28px rgba(8,20,60,.07)!important}
+.sec.lt .card h3,.sec.lt .card .num,.sec.lt .card .cc{color:#08194a!important}
+.sec.lt .card p,.sec.lt .card li,.sec.lt .card span{color:#3b4a72!important}
+.sec.lt .mono{color:#4a5878!important}
+.sec.lt .acc{background:#fff!important;border:1px solid rgba(11,26,74,.10)!important;border-radius:16px!important;box-shadow:0 10px 24px rgba(8,20,60,.06)!important}
+.sec.lt .acc *{color:#2b3a63!important}
+.sec.lt .acc b,.sec.lt .acc strong,.sec.lt .acc h3{color:#08194a!important}
+.sec.lt .t.rv{background:#fff!important;border:1px solid rgba(11,26,74,.10)!important}
+.sec.lt .pcard{background:#fff!important;border:1px solid rgba(11,26,74,.10)!important;box-shadow:0 12px 28px rgba(8,20,60,.08)!important;overflow:hidden}
+.sec.lt .pcard .pbody{background:#fff!important}
+.sec.lt .pcard h3,.sec.lt .pcard .pbody b,.sec.lt .pcard .ccount b{color:#08194a!important}
+.sec.lt .pcard p,.sec.lt .pcard .pbody *,.sec.lt .pcard .ccount,.sec.lt .pcard .mi{color:#3b4a72!important}
+.sec.lt .pchip{background:#eef4ff!important;border:1px solid rgba(11,26,74,.12)!important;color:#0b1a4a!important}
+.sec.lt .cstats,.sec.lt .cstats b{color:#08194a!important}
+.sec.lt .cfilter,.sec.lt .csearch,.sec.lt .csel,.sec.lt .hsearch{background:#fff!important;border:1px solid rgba(11,26,74,.16)!important;color:#0b1a4a!important}
+.sec.lt .cfilter *,.sec.lt .csearch *,.sec.lt .csel *{color:#0b1a4a!important}
+.sec.lt .quotes .q{background:#fff!important;border:1px solid rgba(11,26,74,.10)!important;box-shadow:0 12px 28px rgba(8,20,60,.07)!important}
+.sec.lt .quotes .q p{color:#2b3a63!important}
+.sec.lt .quotes .who b{color:#08194a!important}
+.sec.lt .quotes .who span{color:#5a6786!important}
+.sec.lt .faq details{background:#fff!important;border:1px solid rgba(11,26,74,.10)!important}
+.sec.lt .faq summary{color:#08194a!important}
+.sec.lt .faq details p{color:#3b4a72!important}
+/* stage 6: mono badge auto-size, stat chips, native selects, programme count */
+.sec.lt .mono{width:auto!important;height:auto!important;min-width:0!important;padding:8px 14px!important;border-radius:12px!important;display:inline-flex!important;align-items:center!important;font-size:15px!important;letter-spacing:.3px!important;background:linear-gradient(135deg,#1fc97a,#7cf0b4)!important;color:#04140c!important;margin-bottom:14px!important;box-shadow:0 8px 18px rgba(37,208,122,.22)!important}
+.sec.lt .acc .mono{font-family:Cairo,sans-serif!important;font-weight:900!important}
+.sec.lt .acc .t{background:#fff!important;border:1px solid rgba(11,26,74,.10)!important;box-shadow:0 12px 28px rgba(8,20,60,.07)!important}
+.sec.lt .acc .t p{color:#3b4a72!important}
+.sec.lt .cstats>div{background:#fff!important;border:1px solid rgba(11,26,74,.10)!important;box-shadow:0 10px 24px rgba(8,20,60,.06)!important}
+.sec.lt .cstats b{color:#08194a!important}
+.sec.lt .cstats span{color:#4a5878!important}
+.sec.lt .csel select{background:#fff!important;border:1px solid rgba(11,26,74,.18)!important;color:#0b1a4a!important}
+.sec.lt .csel select option{background:#fff!important;color:#0b1a4a!important}
+.sec.lt .csearch input{background:transparent!important;color:#0b1a4a!important;border:0!important}
+.sec.lt .csearch input::placeholder{color:#7c88a6!important}
+.sec.lt .cfilter{background:#fff!important;border:1px solid rgba(11,26,74,.12)!important;box-shadow:0 12px 30px rgba(8,20,60,.07)!important}
+.sec.lt .ccount{background:#eef4ff!important;color:#0b1a4a!important;border:1px solid rgba(11,26,74,.12)!important}
+.sec.lt .hchips a,.sec.lt .hchips .chip{background:#fff!important;border:1px solid rgba(11,26,74,.14)!important;color:#0b1a4a!important}
+@media(max-width:560px){
+ .sec.lt .acc,.sec.lt .cards,.sec.lt .quotes,.sec.lt .certs{grid-template-columns:1fr!important}
+ .sec.lt .acc .t,.sec.lt .cards .card{padding:20px!important}
+ .sec.lt .cstats{grid-template-columns:1fr 1fr!important}
+}
+/* stage 8: shop cards keep their blue panel but with white text; empty states and pale links readable */
+.sec.lt .prog .bd,.sec.lt .prog .bd *,.sec.lt .prog h3,.sec.lt .prog .cc{color:#fff!important}
+.sec.lt .prog .tiny,.sec.lt .prog .pay,.sec.lt .prog .rowline,.sec.lt .prog .split{color:rgba(255,255,255,.9)!important}
+.sec.lt .prog .chip{background:rgba(255,255,255,.18)!important;border-color:rgba(255,255,255,.32)!important;color:#fff!important}
+.sec.lt .prog .btn.s{background:rgba(255,255,255,.14)!important;border-color:rgba(255,255,255,.34)!important;color:#fff!important}
+.sec.lt .empty,.sec.lt .empty *{color:#3b4a72!important}
+.sec.lt .empty a,.sec.lt .note a,.sec.lt .tiny a{color:#0b4bd1!important;font-weight:700!important}
+.sec.lt .note,.sec.lt .tiny{color:#5a6786!important}
+/* stage 9: policy card links readable, shop grid one-up on phones */
+.sec.lt .card .go,.sec.lt .go{color:#0b4bd1!important;font-weight:800!important}
+.sec.lt .card .go:hover{color:#083b9e!important}
+@media(max-width:560px){
+ .sec.lt .pgrid{grid-template-columns:1fr!important}
+ .sec.lt .pgrid .prog{width:100%!important}
+}
+/* stage 10: shop programme tag chips readable on the blue cards */
+.sec.lt .prog .tag,.sec.lt .prog .badge{background:rgba(255,255,255,.18)!important;border:1px solid rgba(255,255,255,.34)!important;color:#fff!important;letter-spacing:.06em}
+/* stage 11: programme tag as a compact pill instead of a full-width bar */
+.sec.lt .prog .tag,.sec.lt .prog .badge{display:inline-block!important;width:auto!important;padding:4px 12px!important;border-radius:999px!important}
+/* stage 12: keep the programme tag pill from stretching inside flex/grid card bodies */
+.sec.lt .prog .tag,.sec.lt .prog .badge{align-self:flex-start!important;justify-self:start!important;max-width:max-content!important;flex:0 0 auto!important}

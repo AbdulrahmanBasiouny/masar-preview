@@ -1,0 +1,13 @@
+/* masar — certificate document v6: credibility row reads at 1440, sheet keeps its proportions */
+@media (min-width:900px){
+  .cert-wrap .cert{max-width:820px!important;margin-inline:auto!important}
+}
+.cert-iso img{height:clamp(20px,2.15vw,27px)!important;width:auto!important;max-width:none!important}
+.cert-wf img{height:clamp(22px,2.4vw,30px)!important;width:auto!important;max-width:none!important}
+.cert-wf span{display:none!important}
+.cert-wf{gap:0!important}
+@media (max-width:560px){
+  .cert-iso img{height:20px!important;width:auto!important}
+  .cert-wf img{height:24px!important;width:auto!important}
+  .cert-wf{grid-column:1/-1!important;justify-self:center!important}
+}

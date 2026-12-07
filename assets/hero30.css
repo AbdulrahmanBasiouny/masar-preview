@@ -1,0 +1,6 @@
+/* v30: mobile hero — one floating card over the arc art so the fold is not empty */
+@media (max-width:900px){
+ .hero .pathwrap{min-height:300px}
+ .c3d.a{display:block;top:6%;inset-inline-end:4%;width:200px;padding:12px 14px}
+ .c3d.a .wfcard{display:none}
+}

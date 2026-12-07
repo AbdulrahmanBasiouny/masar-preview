@@ -1,0 +1,15 @@
+/* stage 16: article and policy body typography on light sections */
+.art{font-size:17px;line-height:2;color:#33415c}
+.art h2{font-size:26px;line-height:1.5;color:#0b1a4a;margin:34px 0 12px;font-weight:900}
+.art h3{font-size:21px;line-height:1.6;color:#0b1a4a;margin:26px 0 10px;font-weight:800}
+.art p{margin:0 0 16px}
+.art ul,.art ol{margin:0 0 18px;padding-inline-start:22px}
+.art li{margin:0 0 8px}
+.art strong{color:#0b1a4a}
+.sec.lt .art a{color:#0b4bd1}
+@media(max-width:560px){.art{font-size:16px;line-height:1.95}.art h2{font-size:22px}.art h3{font-size:19px}}
+/* stage 17: article and policy body copy right-aligned for Arabic, lists on the right */
+.art,.art p,.art li,.art h2,.art h3,.art ul,.art ol{direction:rtl!important;text-align:right!important}
+.art ul,.art ol{padding-inline-start:0!important;padding-inline-end:24px!important}
+.art li{list-style-position:inside}
+.art li::marker{color:#0b4bd1}

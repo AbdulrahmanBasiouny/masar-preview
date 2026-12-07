@@ -1,0 +1,8 @@
+/* v28: hero composition — watermark sits behind, cards clear of it */
+.hero .pathwrap svg{opacity:.42}
+.hero .pathwrap svg text{opacity:.75}
+.c3d{width:224px;padding:14px 16px}
+.c3d.a{top:0;inset-inline-end:2%;transform:rotateY(-12deg) rotateX(5deg)}
+.c3d.b{bottom:2%;inset-inline-start:-2%;transform:rotateY(10deg) rotateX(-4deg)}
+.c3d.c{bottom:30%;inset-inline-end:8%;transform:rotateY(-6deg) rotateX(6deg);width:200px}
+@media (max-width:1280px){.c3d.c{display:none}}

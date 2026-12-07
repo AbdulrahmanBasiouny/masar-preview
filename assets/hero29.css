@@ -1,0 +1,8 @@
+/* v29: hero composition — decorative arcs only, watermark word removed, cards layered clear */
+.hero .pathwrap svg{opacity:.5}
+.hero .pathwrap svg text{display:none}
+.c3d{width:222px;padding:14px 16px}
+.c3d.a{top:0;inset-inline-end:2%;transform:rotateY(-12deg) rotateX(5deg)}
+.c3d.b{bottom:0;inset-inline-start:0;transform:rotateY(10deg) rotateX(-4deg)}
+.c3d.c{bottom:30%;inset-inline-end:6%;transform:rotateY(-6deg) rotateX(6deg);width:196px}
+@media (max-width:1280px){.c3d.c{display:none}}

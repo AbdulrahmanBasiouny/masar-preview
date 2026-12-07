@@ -1,0 +1,13 @@
+/* masar — luxe v10: the certificate is paper with navy ink */
+.specimen{background:#FFFFFF!important;background-image:none!important;
+  border:1px solid rgba(43,224,140,.55)!important;
+  box-shadow:0 30px 70px -38px rgba(8,23,51,.45)!important}
+.specimen .sp-in{background:#FFFFFF!important;background-image:none!important;
+  border:1px solid rgba(15,42,85,.16)!important;border-radius:12px!important}
+.specimen,.specimen :is(div,span,b,strong,small,p,li,i,em,h3,h4){color:#0F2A55!important}
+.specimen :is(.sp-name){color:#08142E!important;font-weight:800!important}
+.specimen :is(.sp-sub,.sp-meta,.sp-serial,.sp-sign,.sp-prog){color:#40527A!important}
+.specimen :is(.sp-top){background:#0F2A55!important;border-radius:8px!important}
+.specimen :is(.sp-top) :is(div,span,b,small,img){color:#FFFFFF!important}
+.specimen :is(.sp-qr,.sp-serial){background:#F6F9FF!important;border-color:rgba(15,42,85,.22)!important}
+.specimen :is(.sp-qr) img{filter:none!important}

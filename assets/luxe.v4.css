@@ -1,0 +1,8 @@
+/* masar — luxe v4: overflow guards for phones */
+.sart{overflow:hidden!important}
+html{overflow-x:clip}
+body{overflow-x:clip;max-width:100%}
+@media (max-width:620px){
+  section.sec .wrap,section.sec .grid,section.sec .cards{max-width:100%!important}
+  .kick{max-width:100%}
+}

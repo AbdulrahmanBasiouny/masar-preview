@@ -1,0 +1,10 @@
+/* home featured-programme tiles: generated image instead of the code-drawn gradient */
+.pgrid .prog .im.dzn{background-image:none!important;background-color:#0a1140!important;background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important;border:1px solid rgba(255,255,255,.10)}
+.pgrid .prog .im.dzn b{display:none!important}
+.pgrid .prog .im.dzn::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,8,38,.05) 40%,rgba(5,8,38,.55) 100%);pointer-events:none}
+.pgrid .prog[data-slug="mba"] .im.dzn{background-image:url("../photos/gen/mba-v2-card.webp")!important}
+.pgrid .prog[data-slug="grcp"] .im.dzn{background-image:url("../photos/gen/grcp-v2-card.webp")!important}
+.pgrid .prog[data-slug="pmp"] .im.dzn{background-image:url("../photos/gen/pmp-v2-card.webp")!important}
+.pgrid .prog[data-slug="rmp"] .im.dzn{background-image:url("../photos/gen/rmp-v2-card.webp")!important}
+.pgrid .prog[data-slug="phri"] .im.dzn{background-image:url("../photos/gen/phri-v2-card.webp")!important}
+.pgrid .prog[data-slug="postgraduate"] .im.dzn{background-image:url("../photos/gen/dba-v3-card.webp")!important}

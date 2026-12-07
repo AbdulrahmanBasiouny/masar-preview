@@ -1,0 +1,87 @@
+/* light / blue rhythm — white and pale-blue sections alternating with the navy ones */
+:root{--lt-bg1:#FFFFFF;--lt-bg2:#F2F6FF;--lt-ink:#0B1738;--lt-ink2:#26324E;--lt-mut:#4C5B7C;--lt-line:rgba(11,23,56,.10);--lt-blue:#0A5BD6}
+
+section.sec.lt{background:linear-gradient(180deg,var(--lt-bg1) 0%,var(--lt-bg2) 100%)!important;color:var(--lt-ink);border-top:1px solid var(--lt-line);border-bottom:1px solid var(--lt-line)}
+section.sec.lt h1,section.sec.lt h2,section.sec.lt h3,section.sec.lt h4{color:var(--lt-ink)}
+section.sec.lt p,section.sec.lt li{color:var(--lt-ink2)}
+section.sec.lt .lead{color:var(--lt-mut)}
+section.sec.lt .kick{color:var(--lt-blue)}
+section.sec.lt .kick::before{background:var(--lt-blue)}
+section.sec.lt .shead .more{color:var(--lt-blue)}
+section.sec.lt a:not(.btn):not(.card):not(.relc):not(.pcard){color:var(--lt-blue)}
+
+section.sec.lt .card{background:#fff;border:1px solid var(--lt-line);box-shadow:0 20px 44px -26px rgba(10,25,70,.42)}
+section.sec.lt .card:hover{box-shadow:0 26px 56px -26px rgba(10,25,70,.5);border-color:rgba(10,91,214,.35)}
+section.sec.lt .card h3{color:var(--lt-ink)}
+section.sec.lt .card p{color:var(--lt-mut)}
+section.sec.lt .card .num{color:#CFDCF4}
+
+section.sec.lt .checks li{color:var(--lt-ink2)}
+section.sec.lt .checks li::before{background:linear-gradient(120deg,#0f9d58,#25D07A)}
+section.sec.lt .checks b{color:var(--lt-ink)}
+
+section.sec.lt .relc{background:#fff;border:1px solid var(--lt-line);box-shadow:0 14px 34px -22px rgba(10,25,70,.35)}
+section.sec.lt .relc b{color:var(--lt-ink)}
+section.sec.lt .relc span{color:#5A6A8C}
+section.sec.lt .relc i{color:#0E7A4A}
+section.sec.lt .relc:hover{border-color:rgba(10,91,214,.35)}
+
+section.sec.lt .btn.s{border-color:rgba(11,23,56,.22);color:var(--lt-ink)}
+section.sec.lt .btn.s:hover{border-color:var(--lt-blue);color:var(--lt-blue)}
+
+/* the light block keeps the green action colour */
+section.sec.lt .btn.p{background:linear-gradient(120deg,#25D07A,#0f9d58);color:#04231A;box-shadow:0 14px 36px rgba(37,208,122,.30)}
+
+/* ---- components that were built for navy backgrounds: solid cards, navy text ---- */
+section.sec.lt .paysteps .ps,
+section.sec.lt .steps .step{background:#fff!important;border:1px solid var(--lt-line)!important;box-shadow:0 16px 34px -24px rgba(10,25,70,.45)!important;color:var(--lt-ink)!important}
+section.sec.lt .paysteps .ps b,
+section.sec.lt .steps .step b{color:var(--lt-ink)!important}
+section.sec.lt .paysteps .ps p,
+section.sec.lt .steps .step p{color:var(--lt-mut)!important}
+section.sec.lt .paysteps .ps span,
+section.sec.lt .steps .step .n,
+section.sec.lt .steps .step span{background:#E7EEFC!important;color:#0A5BD6!important;border-color:rgba(10,91,214,.25)!important}
+section.sec.lt .paysteps .ps.on{background:#EFF5FF!important;border-color:rgba(10,91,214,.35)!important}
+section.sec.lt .paysteps .ps.on span{background:#0A5BD6!important;color:#fff!important}
+
+section.sec.lt .q{background:#fff!important;border:1px solid var(--lt-line)!important;box-shadow:0 18px 40px -26px rgba(10,25,70,.4)!important}
+section.sec.lt .q p{color:var(--lt-ink2)!important}
+section.sec.lt .q .who b{color:var(--lt-ink)!important}
+section.sec.lt .q .who span{color:var(--lt-mut)!important}
+section.sec.lt .q .av{background:#E7EEFC!important;color:#0A5BD6!important}
+
+section.sec.lt .faq details{background:#fff!important;border:1px solid var(--lt-line)!important;box-shadow:0 12px 28px -24px rgba(10,25,70,.35)!important}
+section.sec.lt .faq summary{color:var(--lt-ink)!important}
+section.sec.lt .faq summary::after{color:#0A5BD6!important}
+section.sec.lt .faq details p{color:var(--lt-mut)!important}
+
+section.sec.lt .chip,
+section.sec.lt .pchip,
+section.sec.lt .tag,
+section.sec.lt .mi{background:#E7EEFC!important;color:#0A5BD6!important;border-color:rgba(10,91,214,.22)!important}
+section.sec.lt .stat{background:#fff!important;border:1px solid var(--lt-line)!important}
+section.sec.lt .stat b{color:var(--lt-ink)!important}
+section.sec.lt .stat span{color:var(--lt-mut)!important}
+section.sec.lt .ptn,
+section.sec.lt .partner,
+section.sec.lt .tabs .tab{background:#fff!important;border:1px solid var(--lt-line)!important;color:var(--lt-ink)!important}
+section.sec.lt .frieze{opacity:.5}
+
+/* blue panels that stay blue inside a light section: keep their text light */
+section.sec.lt .pricebox,
+section.sec.lt .pblue,
+section.sec.lt .facts{color:#fff}
+section.sec.lt .pricebox .k{color:#C9DCFF!important}
+section.sec.lt .pricebox>b,
+section.sec.lt .pricebox>b *{color:#FFFFFF!important}
+section.sec.lt .pricebox del,
+section.sec.lt .pricebox s{color:#AFC0E0!important}
+section.sec.lt .pricebox .split80 span{color:#DCE7FF!important}
+section.sec.lt .pricebox .split80 b{color:#7CF0B4!important}
+section.sec.lt .pricebox .split80 small{color:#BCCBEA!important}
+section.sec.lt .pricebox p.tiny{color:#C6D2EE!important}
+section.sec.lt .pricebox .btn.p{color:#04231A!important}
+section.sec.lt .facts .fact span{color:#A9B4D6!important}
+section.sec.lt .facts .fact b{color:#FFFFFF!important}
+section.sec.lt .facts .vcap{color:#5ad0ff!important}

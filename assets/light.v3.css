@@ -1,0 +1,28 @@
+/* light-section component re-skin, stage 3: tables, price summary, cert cards, forms, steps */
+.sec.lt .ptbl th{background:#eaf1ff!important;color:#0b1a4a!important;border-bottom:1px solid rgba(11,26,74,.12)!important}
+.sec.lt .ptbl td{color:#2b3a63!important;border-bottom:1px solid rgba(11,26,74,.10)!important}
+.sec.lt .ptbl tr:nth-child(even) td{background:rgba(11,26,74,.03)}
+.sec.lt .tblwrap{background:#fff;border:1px solid rgba(11,26,74,.10);border-radius:16px;box-shadow:0 12px 30px rgba(8,20,60,.08)}
+.sec.lt .paysum{background:#f4f8ff!important;border:1px solid rgba(11,26,74,.12)!important}
+.sec.lt .paysum>div{color:#33436e!important}
+.sec.lt .paysum b{color:#08194a!important}
+.sec.lt .paysum .hl b,.sec.lt .paysum .hl{color:#0a7a46!important}
+.sec.lt .paysteps .ps{background:#fff!important;border:1px solid rgba(11,26,74,.12)!important;box-shadow:0 10px 24px rgba(8,20,60,.06)}
+.sec.lt .paysteps .ps span{background:#eaf1ff!important;color:#0b1a4a!important}
+.sec.lt .paysteps .ps b,.sec.lt .paysteps .ps h3{color:#08194a!important}
+.sec.lt .paysteps .ps p,.sec.lt .paysteps .ps div{color:#3b4a72!important}
+.sec.lt .paysteps .ps.on{border-color:rgba(37,208,122,.55)!important;background:linear-gradient(180deg,#f0fdf6,#f7fffb)!important}
+.sec.lt .paysteps .ps.on span{background:#12a866!important;color:#fff!important}
+.sec.lt .certcard{background:#fff!important;border:1px solid rgba(11,26,74,.10)!important;box-shadow:0 14px 34px rgba(8,20,60,.09)!important}
+.sec.lt .certcard .ct{background:linear-gradient(135deg,#eef4ff,#e2ecff)!important;border-bottom:1px solid rgba(11,26,74,.10)!important}
+.sec.lt .certcard .cc,.sec.lt .certcard .ct *{color:#0b1a4a!important}
+.sec.lt .certcard .cbd *{color:#2b3a63!important}
+.sec.lt .certcard .cbd b,.sec.lt .certcard .cbd strong{color:#08194a!important}
+.sec.lt .certcard .cp{color:#0a7a46!important}
+.sec.lt .chk{color:#33436e!important}
+.sec.lt .testbadge{background:#e9fbf1!important;border-color:rgba(37,208,122,.5)!important;color:#0a7a46!important}
+.sec.lt .note,.sec.lt .tiny{color:#5a6786!important}
+.sec.lt .form input,.sec.lt .form select,.sec.lt .form textarea{background:#fff!important;border:1px solid rgba(11,26,74,.18)!important;color:#0b1a4a!important}
+.sec.lt .form input::placeholder,.sec.lt .form textarea::placeholder{color:#8b97b3!important}
+.sec.lt .form label{color:#2b3a63!important}
+.sec.lt .ok{background:#e9fbf1!important;border-color:rgba(37,208,122,.45)!important;color:#0a7a46!important}

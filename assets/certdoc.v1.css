@@ -1,0 +1,69 @@
+/* masar — certificate document mockup (HTML/CSS, faithful to the real design) */
+.cert{
+  position:relative;overflow:hidden;background:#FFFFFF;color:#0F2A55;
+  border:clamp(6px,1.1vw,11px) solid transparent;border-radius:14px;
+  border-image:linear-gradient(140deg,#2F7AE0 0%,#1C56B4 45%,#0F2A55 100%) 1;
+  padding:clamp(14px,2.6vw,30px);box-shadow:0 30px 70px -40px rgba(8,23,51,.5);
+  font-size:clamp(9px,1.15vw,13px);line-height:1.55;
+}
+.cert::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;
+  background-image:
+    repeating-linear-gradient(45deg,rgba(15,42,85,.05) 0 1px,transparent 1px 14px),
+    repeating-linear-gradient(-45deg,rgba(15,42,85,.05) 0 1px,transparent 1px 14px);
+}
+.cert::after{content:"";position:absolute;top:0;right:0;width:30%;height:26%;
+  background:linear-gradient(215deg,#3B86EA 0%,#1C56B4 55%,#123A86 100%);
+  clip-path:polygon(100% 0,34% 0,100% 100%)}
+.cert *{position:relative;z-index:1}
+
+.cert-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:clamp(10px,1.8vw,20px)}
+.cert-head img{width:clamp(56px,7vw,92px);height:auto}
+.cert-title{text-align:center;flex:1;padding-inline-end:clamp(6px,3vw,40px)}
+.cert-title b{display:block;font-size:clamp(19px,2.9vw,34px);line-height:1.1;color:#123A86;font-weight:800}
+.cert-title span{display:block;font-size:clamp(10px,1.4vw,15px);color:#1C56B4;margin-top:2px}
+
+.cert-cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,2vw,26px);direction:ltr}
+.cert-col.ar{direction:rtl;text-align:right}
+.cert-col.en{direction:ltr;text-align:left}
+.cert-lab{font-weight:800;letter-spacing:.02em;font-size:clamp(9px,1.15vw,12.5px);margin:0 0 6px}
+.cert-name{margin:0 0 2px;padding-bottom:4px;border-bottom:2px solid #0F2A55;
+  font-size:clamp(13px,1.9vw,21px);font-weight:800;color:#1C56B4;letter-spacing:.01em}
+.cert-sub{margin:clamp(8px,1.4vw,16px) 0 4px;font-size:clamp(8.5px,1.05vw,11.5px);font-weight:700;color:#243B66}
+.cert-prog{margin:0 0 6px;font-size:clamp(10px,1.4vw,15px);font-weight:800;color:#1C56B4;letter-spacing:.01em}
+.cert-desc{margin:0;font-size:clamp(8px,1vw,11px);color:#2B3F68;line-height:1.7}
+
+.cert-table{width:100%;margin:clamp(10px,1.8vw,20px) auto 0;max-width:560px;border-collapse:collapse;
+  border:1px solid rgba(15,42,85,.55);font-size:clamp(8.5px,1.05vw,11.5px)}
+.cert-table td{border:1px solid rgba(15,42,85,.45);padding:clamp(3px,.6vw,6px) clamp(5px,.9vw,10px)}
+.cert-table td.k{color:#1B2E55;font-weight:600;text-align:left;width:30%}
+.cert-table td.k.ar{text-align:right;direction:rtl}
+.cert-table td.v{color:#1C56B4;font-weight:700;text-align:center;background:rgba(28,86,180,.06)}
+
+.cert-foot{display:grid;grid-template-columns:auto auto 1fr auto;align-items:center;
+  gap:clamp(8px,1.6vw,20px);margin-top:clamp(10px,1.8vw,22px)}
+.cert-iso{display:flex;gap:8px;align-items:center}
+.cert-iso img{width:clamp(30px,3.4vw,46px);height:auto}
+.cert-wf{display:flex;align-items:center;gap:6px;font-size:clamp(7.5px,.95vw,10.5px);font-weight:700;color:#8C1D2C}
+.cert-wf img{width:clamp(22px,2.6vw,34px);height:auto}
+.cert-qr{width:clamp(38px,4.6vw,62px);height:clamp(38px,4.6vw,62px);justify-self:center;
+  background:
+    repeating-conic-gradient(#0F2A55 0 25%,#fff 0 50%) 0 0/16% 16%,
+    #fff;
+  border:2px solid #0F2A55;border-radius:3px}
+.cert-stamp{width:clamp(48px,6vw,78px);height:clamp(48px,6vw,78px);border-radius:50%;
+  border:1.5px solid #1C56B4;display:grid;place-items:center;color:#1C56B4;font-size:clamp(5px,.7vw,8px);
+  font-weight:800;text-align:center;line-height:1.25;padding:4px;background:rgba(28,86,180,.04)}
+.cert-stamp b{display:block;font-size:clamp(7px,1vw,11px)}
+.cert-found{grid-column:1/-1;text-align:center;font-size:clamp(6.5px,.8vw,9px);color:#40527A;letter-spacing:.08em;margin-top:4px}
+
+@media (max-width:620px){
+  .cert{font-size:11px;padding:14px 12px}
+  .cert-cols{grid-template-columns:1fr;gap:10px}
+  .cert-col.ar{border-top:1px dashed rgba(15,42,85,.25);padding-top:8px}
+  .cert-name{font-size:15px}
+  .cert-prog{font-size:12.5px}
+  .cert-table{max-width:none}
+  .cert-foot{grid-template-columns:1fr 1fr;justify-items:center;row-gap:10px}
+  .cert-wf{grid-column:1/-1;justify-self:center}
+  .cert-stamp{grid-column:1/-1}
+}

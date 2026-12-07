@@ -1,0 +1,38 @@
+/* masar — luxe v6: certificate on paper, centred verify form, mint ink, clean divider */
+
+/* 1. certificate mockup = white paper with navy ink */
+.specimen,.stack3d .c3d{
+  background:#FFFFFF!important;background-image:none!important;
+  border:1px solid rgba(43,224,140,.55)!important;
+  box-shadow:0 30px 70px -38px rgba(8,23,51,.45),0 1px 0 #fff inset!important;
+}
+.specimen :is(div,span,b,strong,small,p,li){color:#0F2A55!important}
+.specimen :is(.sp-name){color:#08142E!important;font-weight:800!important}
+.specimen :is(.sp-sub,.sp-meta,.sp-sign,.sp-serial){color:#40527A!important}
+.specimen :is(.sp-top){background:#0F2A55!important}
+.specimen :is(.sp-top) :is(div,span,b,small){color:#FFFFFF!important}
+.specimen :is(.sp-qr,.sp-serial){border-color:rgba(15,42,85,.28)!important;background:#F6F9FF!important}
+.specimen :is(.sp-qr) img{filter:none!important}
+
+/* 2. verify: one centred column instead of a half-empty section */
+body[data-p="verify"] section.sec .wrap{max-width:720px!important;margin-inline:auto!important}
+body[data-p="verify"] section.sec .form{max-width:640px!important;margin-inline:auto!important}
+body[data-p="verify"] section.sec>.wrap>h2,
+body[data-p="verify"] section.sec>.wrap>.lead{text-align:center!important}
+
+/* 3. mint surfaces carry navy ink, never white */
+.hero :is(.tag,.pill,.chip,.mi,.pchip),.ph :is(.tag,.pill,.chip,.mi,.pchip),
+section.sec :is(.tag,.pill,.chip,.mi,.pchip),.btn.p{
+  background:linear-gradient(120deg,#2BE08C,#12A866)!important;
+  color:#04231A!important;border-color:transparent!important;
+}
+.hero :is(.tag,.pill,.chip,.mi,.pchip) *,.ph :is(.tag,.pill,.chip,.mi,.pchip) *,
+section.sec :is(.tag,.pill,.chip,.mi,.pchip) *,.btn.p *{color:#04231A!important}
+.hero :is(.btn.p){box-shadow:0 16px 34px -18px rgba(43,224,140,.6)!important}
+
+/* 4. stat cards: keep number and unit on balanced lines */
+.hero .stat,.cstats>div{text-wrap:balance}
+.hero .stat :is(small,span,p),.cstats>div :is(small,span,p){text-wrap:balance;line-height:1.5}
+
+/* 5. no stray divider where the head panel floats over it */
+body:has(.phband) .sart{display:none!important}

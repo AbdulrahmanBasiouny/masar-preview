@@ -1,0 +1,175 @@
+/* masar — per-program cover system v2
+   Designed covers only: navy field, lit panel, Najdi pattern, discipline line-art.
+   No photography, no people. Text stays real HTML (Cairo) so it renders sharp at any width. */
+
+/* ---------- the cover tile ---------- */
+.pcov{
+  position:relative;display:block;overflow:hidden;isolation:isolate;
+  aspect-ratio:16/10;border-radius:18px;
+  background-color:#12306B;
+  background-image:
+    radial-gradient(120% 100% at 84% -10%,rgba(196,226,255,.40),transparent 58%),
+    radial-gradient(90% 90% at 6% 108%,rgba(58,120,235,.34),transparent 60%),
+    linear-gradient(120deg,rgba(255,255,255,.12) 0%,rgba(255,255,255,0) 34%),
+    linear-gradient(155deg,#153A78 0%,#1B4A93 55%,#215DAE 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.30),0 18px 40px -18px rgba(3,12,40,.75);
+  flex:0 0 auto;
+}
+.pcov .art{
+  position:absolute;inset:0;z-index:1;pointer-events:none;
+  background-repeat:no-repeat;background-position:left 46%;background-size:112% auto;
+}
+.pcov .art::before{ /* stage light behind the artwork */
+  content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(52% 74% at 26% 46%,rgba(255,255,255,.17),transparent 72%),
+    linear-gradient(112deg,rgba(255,255,255,.10) 0%,rgba(255,255,255,0) 42%);
+}
+.pcov .art::after{ /* fine technical hairlines */
+  content:"";position:absolute;inset:0;opacity:.5;
+  background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.055) 0 1px,transparent 1px 46px);
+  mask-image:linear-gradient(90deg,#000 0%,transparent 62%);
+  -webkit-mask-image:linear-gradient(90deg,#000 0%,transparent 62%);
+}
+.pcov::before{ /* najdi ground */
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.5;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='84' viewBox='0 0 84 84'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.10' stroke-width='1'%3E%3Cpath d='M0 42 21 21 42 42 21 63Z'/%3E%3Cpath d='M42 42 63 21 84 42 63 63Z'/%3E%3Cpath d='M21 21 42 0 63 21 42 42Z'/%3E%3Cpath d='M21 63 42 42 63 63 42 84Z'/%3E%3C/g%3E%3C/svg%3E");
+  background-size:84px 84px;
+}
+.pcov::after{ /* text scrim on the reading side (RTL: right) */
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:
+    linear-gradient(270deg,rgba(8,22,56,.86) 0%,rgba(8,22,56,.58) 32%,rgba(8,22,56,0) 64%),
+    linear-gradient(0deg,rgba(6,16,44,.55) 0%,rgba(6,16,44,0) 42%);
+}
+.pcov .pchip{
+  position:absolute;z-index:3;inset-inline-end:12px;inset-block-start:12px;
+  font-family:'Tajawal',sans-serif;font-size:11.5px;font-weight:700;line-height:1;
+  color:rgba(255,255,255,.88);background:rgba(6,18,48,.58);
+  border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:6px 11px;
+  backdrop-filter:blur(6px);white-space:nowrap;
+}
+.pcov .pkey{
+  position:absolute;z-index:3;inset-inline-start:16px;inset-block-end:14px;
+  font-family:'Cairo',sans-serif;font-weight:900;font-size:29px;line-height:1.1;
+  letter-spacing:.05em;color:#fff;text-shadow:0 2px 16px rgba(4,12,36,.65);
+  max-width:64%;
+}
+.pcov .pkey.k-sm{font-size:18px;letter-spacing:0;line-height:1.4;max-width:70%}
+.pcov .ptitle{
+  position:absolute;z-index:3;inset-inline-start:16px;inset-block-end:14px;
+  font-family:'Cairo',sans-serif;font-weight:900;font-size:24px;line-height:1.3;
+  color:#fff;text-shadow:0 2px 18px rgba(4,12,36,.7);max-width:62%;
+}
+.pcov .pmark{
+  position:absolute;z-index:3;inset-inline-start:16px;inset-block-start:14px;
+  font-family:'Cairo',sans-serif;font-weight:900;font-size:12px;letter-spacing:.22em;
+  color:rgba(214,232,255,.86);
+}
+
+/* ---------- hero cover (course page) ---------- */
+.pcov.xl{aspect-ratio:auto;border-radius:22px;width:100%;min-height:330px;height:100%}
+.pcov.xl .art{background-position:left center;background-size:cover}
+.pcov.xl .pkey{
+  inset-block-end:auto;inset-block-start:16px;font-size:13px;letter-spacing:.2em;
+  background:rgba(6,18,48,.5);border:1px solid rgba(255,255,255,.18);
+  border-radius:8px;padding:6px 10px;max-width:none;
+}
+.pcov.xl .ptitle{inset-inline-start:22px;inset-block-end:20px;font-size:30px;max-width:64%}
+.pghost{
+  position:absolute;z-index:2;pointer-events:none;inset-inline-end:14px;inset-block-start:-8px;
+  font-family:'Cairo',sans-serif;font-weight:900;font-size:84px;line-height:1;letter-spacing:.02em;
+  color:rgba(255,255,255,.11);
+}
+.pcov.xl .pchip{inset-block-start:auto;inset-block-end:18px;inset-inline-end:18px}
+
+/* ---------- course hero layout ---------- */
+.phgrid{display:grid;grid-template-columns:1.02fr .98fr;gap:40px;align-items:stretch}
+.phcopy{min-width:0}
+.phgrid .pcov{margin:0}
+
+/* ---------- supporting block: program blueprint band ---------- */
+.facts.pblue{
+  position:relative;overflow:hidden;isolation:isolate;
+  padding:20px 20px 20px;border-radius:22px;gap:14px;
+  background-color:#12306B;
+  background-image:
+    radial-gradient(120% 120% at 88% -20%,rgba(186,220,255,.30),transparent 62%),
+    linear-gradient(150deg,#14356F 0%,#1B4A93 58%,#1F55A4 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 20px 46px -20px rgba(3,12,40,.7);
+}
+.facts.pblue .frieze{
+  position:absolute;inset:0;z-index:0;pointer-events:none;
+  background-repeat:no-repeat;background-position:left center;background-size:auto 118%;
+  opacity:.55;
+}
+.facts.pblue::after{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:linear-gradient(270deg,rgba(9,24,60,.78) 0%,rgba(9,24,60,.42) 46%,rgba(9,24,60,.05) 78%);
+}
+.facts.pblue .vcap{
+  position:relative;z-index:2;grid-column:1/-1;display:flex;align-items:center;gap:10px;
+  font-family:'Cairo',sans-serif;font-weight:800;font-size:12.5px;letter-spacing:.14em;
+  color:rgba(214,232,255,.82);margin-bottom:2px;
+}
+.facts.pblue .vcap::before{content:"";width:22px;height:2px;background:#8FC4FF;display:block}
+.facts.pblue .fact{
+  position:relative;z-index:2;
+  background:rgba(255,255,255,.085);border:1px solid rgba(255,255,255,.20);
+  border-radius:16px;padding:16px 18px;backdrop-filter:blur(3px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22);
+}
+.facts.pblue .fact span{color:rgba(232,240,255,.78);font-size:12px}
+.facts.pblue .fact b{font-size:22px;line-height:1.35;display:block;margin-top:4px;color:#fff}
+
+/* ---------- responsive ---------- */
+@media (max-width:1000px){
+  .phgrid{grid-template-columns:1fr;gap:24px}
+  .pcov.xl{aspect-ratio:16/9}
+}
+@media (max-width:620px){
+  .pcov{aspect-ratio:16/11;border-radius:16px}
+  .pcov .pkey{font-size:23px;inset-inline-start:14px;inset-block-end:12px}
+  .pcov .pkey.k-sm{font-size:16px}
+  .pcov .pchip{font-size:10.5px;padding:5px 9px;inset-inline-end:10px;inset-block-start:10px}
+  .pcov.xl{aspect-ratio:4/3;height:auto;min-height:0;border-radius:18px}
+  .pcov .art{background-size:cover;background-position:left center}
+  .pghost{font-size:56px;inset-inline-end:10px}
+  .pcov.xl .ptitle{font-size:20px;inset-inline-start:14px;inset-block-end:14px;max-width:70%}
+  .pcov.xl .pkey{font-size:11px;inset-block-start:12px;inset-inline-start:14px}
+  .pcov.xl .pchip{inset-block-end:auto;inset-block-start:12px;inset-inline-end:12px}
+  .facts.pblue{padding:16px;border-radius:18px}
+  .facts.pblue .fact{padding:14px 14px}
+  .facts.pblue .fact b{font-size:18px}
+  .facts.pblue .frieze{background-position:center;background-size:cover;opacity:.35}
+}
+
+/* ---------- discipline motifs ---------- */
+.m-fin .art{background-image:url("covers/m-fin.svg")}
+.m-fin .frieze{background-image:url("covers/m-fin.svg")}
+.m-hr .art{background-image:url("covers/m-hr.svg")}
+.m-hr .frieze{background-image:url("covers/m-hr.svg")}
+.m-proj .art{background-image:url("covers/m-proj.svg")}
+.m-proj .frieze{background-image:url("covers/m-proj.svg")}
+.m-risk .art{background-image:url("covers/m-risk.svg")}
+.m-risk .frieze{background-image:url("covers/m-risk.svg")}
+.m-qual .art{background-image:url("covers/m-qual.svg")}
+.m-qual .frieze{background-image:url("covers/m-qual.svg")}
+.m-scm .art{background-image:url("covers/m-scm.svg")}
+.m-scm .frieze{background-image:url("covers/m-scm.svg")}
+.m-mkt .art{background-image:url("covers/m-mkt.svg")}
+.m-mkt .frieze{background-image:url("covers/m-mkt.svg")}
+.m-law .art{background-image:url("covers/m-law.svg")}
+.m-law .frieze{background-image:url("covers/m-law.svg")}
+.m-gov .art{background-image:url("covers/m-gov.svg")}
+.m-gov .frieze{background-image:url("covers/m-gov.svg")}
+.m-mind .art{background-image:url("covers/m-mind.svg")}
+.m-mind .frieze{background-image:url("covers/m-mind.svg")}
+.m-safety .art{background-image:url("covers/m-safety.svg")}
+.m-safety .frieze{background-image:url("covers/m-safety.svg")}
+.m-comms .art{background-image:url("covers/m-comms.svg")}
+.m-comms .frieze{background-image:url("covers/m-comms.svg")}
+.m-lead .art{background-image:url("covers/m-lead.svg")}
+.m-lead .frieze{background-image:url("covers/m-lead.svg")}
+.m-biz .art{background-image:url("covers/m-biz.svg")}
+.m-biz .frieze{background-image:url("covers/m-biz.svg")}

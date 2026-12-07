@@ -1,0 +1,8 @@
+/* masar — certificate document v2: left-aligned head, LTR footer, isolated values */
+.cert-head{direction:ltr}
+.cert-head img{margin-top:2px;flex:0 0 auto}
+.cert-title{padding-inline:0 clamp(4px,3vw,44px)}
+.cert-foot{direction:ltr}
+.cert-table td.v{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.cert-table td.k{white-space:nowrap}
+@media (max-width:620px){.cert-table td.k,.cert-table td.v{white-space:normal}}

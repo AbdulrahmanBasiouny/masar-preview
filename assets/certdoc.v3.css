@@ -1,0 +1,3 @@
+/* masar — certificate document v3: the wordmark is white for the navy header, so darken it on paper */
+.cert-head img{filter:brightness(0) saturate(100%) invert(11%) sepia(38%) saturate(1600%) hue-rotate(202deg) brightness(92%) contrast(104%)}
+.cert-wf img{filter:none}

@@ -1,0 +1,72 @@
+/* masar — Saudi character + colour balance layer v1
+   Najdi geometry, mud-brick architecture and skyline drawn as line art.
+   Adds no new hue to the identity: same navy field, same green for actions,
+   Saudi character comes from geometry and light. */
+
+:root{
+  --sand:236,201,160;         /* warm Najdi sand, used only at low opacity */
+  --sky-art:rgba(255,255,255,.30);
+}
+
+/* ---------- decorative art band ---------- */
+.sart{
+  position:relative;width:100%;height:186px;margin:0;pointer-events:none;
+  overflow:hidden;isolation:isolate;
+  background-color:#0F2A60;
+  background-image:
+    radial-gradient(70% 120% at 22% 0%,rgba(196,226,255,.20),transparent 62%),
+    linear-gradient(180deg,rgba(10,28,66,.0) 0%,rgba(10,28,66,.55) 100%);
+}
+.sart::before{ /* najdi triangle rhythm along the top edge */
+  content:"";position:absolute;inset:0 0 auto 0;height:10px;opacity:.55;
+  background-image:url("art/najdi-band.svg");background-size:34px 34px;background-repeat:repeat-x;
+}
+.sart::after{ /* scene artwork, cropped like a photograph */
+  content:"";position:absolute;inset:0;
+  background-repeat:no-repeat;background-position:right bottom;background-size:auto 100%;
+  opacity:.85;
+}
+.sart.s-diriyah::after{background-image:url("art/scene-diriyah.svg")}
+.sart.s-arch::after{background-image:url("art/scene-arch.svg")}
+.sart.s-skyline::after{background-image:url("art/scene-skyline.svg")}
+.sart.s-palm::after{background-image:url("art/scene-palm.svg")}
+.sart.flip::after{background-position:left bottom;transform:scaleX(-1)}
+
+/* ---------- sand hairline accent (used sparingly) ---------- */
+.sec > .wrap > h2,
+.sec > .wrap > .lead{position:relative}
+
+/* ---------- colour balance: one band rhythm everywhere ---------- */
+.sec{padding-block:88px}
+.sec.tight{padding-block:62px}
+.sec:nth-of-type(2n){background-color:rgba(255,255,255,.030)}
+.sec:nth-of-type(2n)::before{
+  background:
+    radial-gradient(700px 420px at 12% 6%,rgba(124,240,180,.10),transparent 62%),
+    radial-gradient(620px 340px at 90% 64%,rgba(90,208,255,.14),transparent 60%);
+}
+/* panels keep one radius scale so pages stop drifting apart */
+.card,.prog,.q,.fact,.pcard,.relc,.cstats>div,.cfilter,.pricebox,.specimen,.plan,.paysum,.paystep,.cstep,.dstat,.les{border-radius:18px}
+
+/* ---------- reveal states (JS adds .jm to <html>; no JS means nothing hides) ---------- */
+html.jm .rv{opacity:0;transform:translateY(20px);transition:opacity .7s cubic-bezier(.22,.61,.36,1),transform .7s cubic-bezier(.22,.61,.36,1)}
+html.jm .rv.in{opacity:1;transform:none}
+html.jm .rv-d1{transition-delay:.06s}
+html.jm .rv-d2{transition-delay:.12s}
+html.jm .rv-d3{transition-delay:.18s}
+html.jm .rv-d4{transition-delay:.24s}
+
+/* tilt cards get a perspective wrapper */
+html.jm .tilt{transform-style:preserve-3d;will-change:transform}
+
+@media (max-width:620px){
+  .sart{height:132px}
+  .sart::after{background-size:auto 92%;background-position:center bottom;opacity:.7}
+  .sec{padding-block:56px}
+  .sec.tight{padding-block:44px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  html.jm .rv{opacity:1!important;transform:none!important;transition:none!important}
+  .sart::after{transform:none!important}
+}

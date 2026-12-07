@@ -1,0 +1,137 @@
+/* masar — luxe layer v1
+   One shape language for every page: glass panels, light bloom, layered depth.
+   Replaces the thin outline art (tiled chevrons, hairline arches/trees/buildings,
+   photo bands) with a floating glass ribbon, and rebalances white against navy. */
+
+:root{
+  --lx-navy1:#07193F; --lx-navy2:#0B2A63; --lx-navy3:#123E8A;
+  --lx-ink:#081733; --lx-ink2:#25334F; --lx-mut:#5A6884;
+  --lx-blue:#0F5BE0; --lx-green:#22C877;
+  --lx-r:22px;
+  --lx-edge:inset 0 1px 0 rgba(255,255,255,.32), inset 0 0 0 1px rgba(255,255,255,.09);
+  --lx-shadow:0 30px 64px -30px rgba(2,10,32,.85);
+}
+
+/* ---------- page field: deeper navy, less haze ---------- */
+body{
+  background-color:#07193F!important;
+  background-image:
+    radial-gradient(1200px 720px at 84% -12%,rgba(64,128,255,.34),transparent 60%),
+    radial-gradient(900px 620px at 0% 20%,rgba(24,86,200,.28),transparent 62%),
+    radial-gradient(880px 560px at 98% 84%,rgba(34,200,119,.09),transparent 62%),
+    linear-gradient(165deg,#07193F 0%,#0B2A63 50%,#123E8A 100%)!important;
+  background-repeat:no-repeat!important;
+}
+
+/* ---------- the old decorative bands become one floating glass ribbon ---------- */
+.sart{
+  height:126px!important;margin:0!important;padding:0!important;
+  background:none!important;background-color:transparent!important;
+  overflow:visible!important;isolation:auto!important;
+}
+.sart::after{display:none!important}
+.sart::before{
+  content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:min(1140px,calc(100% - 48px));height:100px;border-radius:28px;
+  background:
+    radial-gradient(120% 200% at 84% -60%,rgba(150,196,255,.34),transparent 62%),
+    radial-gradient(80% 180% at 8% 130%,rgba(34,200,119,.12),transparent 60%),
+    linear-gradient(150deg,rgba(255,255,255,.15) 0%,rgba(120,170,255,.07) 42%,rgba(8,26,66,.52) 100%);
+  border:1px solid rgba(160,200,255,.20);
+  box-shadow:0 28px 64px -32px rgba(2,10,32,.92),inset 0 1px 0 rgba(255,255,255,.30);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+}
+/* the old generated photo strips on home must not come back */
+body .sec::after{background-image:none!important}
+body[data-p="home"] .sec:nth-of-type(4n+1)::after,
+body[data-p="home"] .sec:nth-of-type(4n+2)::after,
+body[data-p="home"] .sec:nth-of-type(4n+3)::after,
+body[data-p="home"] .sec:nth-of-type(4n)::after{background-image:none!important;opacity:0!important}
+
+/* ---------- glass panels on navy ---------- */
+section.sec:not(.lt) :is(.card,.q,.prog,.pcard,.relc,.stat,.fact,.cstats>div,.cfilter,
+ .specimen,.pricebox,.plan,.paysum,.paystep,.cstep,.dstat,.les,.acc .t,.sover .box,.c3d,.tcard,.tcard2,.tres){
+  border-radius:var(--lx-r)!important;
+  background-image:
+    radial-gradient(130% 120% at 86% -12%,rgba(186,216,255,.24),transparent 56%),
+    linear-gradient(158deg,#1E58BE 0%,#17489E 54%,#0C2C66 100%)!important;
+  border:1px solid rgba(160,200,255,.26)!important;
+  box-shadow:var(--lx-edge),var(--lx-shadow)!important;
+  transition:transform .4s cubic-bezier(.22,.61,.36,1),box-shadow .4s ease,border-color .4s ease;
+}
+section.sec:not(.lt) :is(.card,.q,.prog,.pcard,.relc,.stat,.fact,.acc .t,.tcard,.tcard2):hover{
+  transform:translateY(-4px);
+  border-color:rgba(170,210,255,.5)!important;
+  box-shadow:var(--lx-edge),0 38px 74px -30px rgba(2,10,32,.95)!important;
+}
+
+/* ---------- light sections: crisp white, real elevation ---------- */
+section.sec.lt{
+  background:linear-gradient(180deg,#FFFFFF 0%,#F4F8FF 100%)!important;
+  border-top:1px solid rgba(255,255,255,.55)!important;
+  border-bottom:1px solid rgba(8,23,51,.07)!important;
+}
+section.sec.lt::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(760px 420px at 94% -14%,rgba(15,91,224,.11),transparent 62%),
+    radial-gradient(620px 360px at 2% 112%,rgba(34,200,119,.09),transparent 62%);
+}
+section.sec.lt :is(.card,.q,.prog,.relc,.stat,.fact,.cstats>div,.specimen,.plan,.paystep,.cstep,.dstat,
+ .acc .t,.tcard,.tcard2,.faq details,.paysteps .ps,.steps .step,.tblwrap,.certcard){
+  border-radius:var(--lx-r)!important;
+  background:#fff!important;
+  border:1px solid rgba(8,23,51,.075)!important;
+  box-shadow:0 24px 52px -32px rgba(9,26,70,.42),0 1px 0 #fff inset!important;
+  transition:transform .4s cubic-bezier(.22,.61,.36,1),box-shadow .4s ease,border-color .4s ease;
+}
+section.sec.lt :is(.card,.q,.prog,.relc,.stat,.fact,.acc .t,.tcard,.tcard2):hover{
+  transform:translateY(-4px);
+  border-color:rgba(15,91,224,.28)!important;
+  box-shadow:0 32px 64px -30px rgba(9,26,70,.5),0 1px 0 #fff inset!important;
+}
+
+/* ---------- hierarchy: headings land, eyebrows become glass chips ---------- */
+.sec h2,.shead h2{font-size:clamp(26px,2.4vw,40px)!important;line-height:1.24!important;letter-spacing:-.3px}
+section.sec.lt h2,section.sec.lt h3{color:var(--lx-ink)!important}
+.sec .shead{margin-bottom:34px!important}
+.kick{
+  display:inline-flex!important;align-items:center!important;gap:8px!important;
+  padding:7px 15px!important;border-radius:999px!important;
+  background:rgba(255,255,255,.10)!important;border:1px solid rgba(255,255,255,.18)!important;
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  font-size:12.5px!important;letter-spacing:.2px!important;
+}
+section.sec.lt .kick{background:rgba(15,91,224,.07)!important;border-color:rgba(15,91,224,.18)!important;color:var(--lx-blue)!important}
+
+/* ---------- imagery: accreditation marks keep their own size ---------- */
+.acc .t img,.acc img{max-width:190px!important;height:auto!important;object-fit:contain!important}
+
+/* ---------- hero: one slow light bloom, nothing that judders ---------- */
+.hero::after,.ph::after{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(560px 320px at 22% 34%,rgba(130,184,255,.18),transparent 70%);
+  animation:lxbreathe 16s ease-in-out infinite alternate;
+}
+@keyframes lxbreathe{from{transform:translate3d(-2%,0,0);opacity:.65}to{transform:translate3d(4%,1%,0);opacity:1}}
+.hero>.wrap,.ph>.wrap{position:relative;z-index:1}
+
+/* ---------- reveal (JS adds .lx) ---------- */
+html.lx .lxrev{opacity:0;transform:translateY(18px);
+  transition:opacity .75s cubic-bezier(.22,.61,.36,1),transform .75s cubic-bezier(.22,.61,.36,1)}
+html.lx .lxrev.lxin{opacity:1;transform:none}
+html.lx .lxrev:nth-child(2){transition-delay:.07s}
+html.lx .lxrev:nth-child(3){transition-delay:.14s}
+html.lx .lxrev:nth-child(4){transition-delay:.21s}
+html.lx .lxrev:nth-child(5){transition-delay:.28s}
+
+@media (max-width:620px){
+  .sart{height:96px!important}
+  .sart::before{height:74px;border-radius:22px;width:calc(100% - 32px)}
+  .sec{padding-block:54px}
+  .hero::after,.ph::after{animation:none;opacity:.8}
+}
+@media (prefers-reduced-motion:reduce){
+  .hero::after,.ph::after{animation:none!important}
+  html.lx .lxrev{opacity:1!important;transform:none!important;transition:none!important}
+}

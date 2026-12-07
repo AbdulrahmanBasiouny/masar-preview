@@ -1,0 +1,118 @@
+/* masar — lifted blue gradient surface system v5
+   Layered gradients everywhere, 1px light top edge on cards, green kept for actions only. */
+
+:root{
+  --ink:#12306B; --ink2:#173F86; --ink3:#2159AC;
+  --mut:#D7E2F8; --line:rgba(255,255,255,.17);
+  --gloss:linear-gradient(165deg,rgba(255,255,255,.16) 0%,rgba(96,160,255,.13) 30%,rgba(16,44,97,.42) 100%);
+  --shadow:0 24px 54px -26px rgba(3,10,36,.55);
+  --edge:inset 0 1px 0 rgba(255,255,255,.22);
+}
+
+/* ---------- page field ---------- */
+body{
+  background-color:#122F6E;
+  background-image:
+    radial-gradient(1100px 620px at 78% -8%, rgba(126,178,255,.30), transparent 62%),
+    radial-gradient(900px 560px at 4% 24%, rgba(58,120,235,.24), transparent 60%),
+    radial-gradient(820px 520px at 92% 74%, rgba(37,208,122,.10), transparent 62%),
+    linear-gradient(158deg,#12306B 0%,#173F86 46%,#2159AC 100%);
+  background-repeat:no-repeat;
+  color:#fff;
+}
+
+/* ---------- section bands: each one gets a wash + a glow ---------- */
+.sec{position:relative;background-image:none;background-color:transparent}
+.sec::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(760px 380px at 84% 0%,rgba(126,178,255,.22),transparent 66%);
+}
+.sec:nth-of-type(2n){background-image:none;background-color:rgba(255,255,255,.032)}
+.sec:nth-of-type(2n)::before{
+  background:radial-gradient(700px 420px at 10% 8%,rgba(124,240,180,.12),transparent 62%),
+             radial-gradient(620px 340px at 92% 62%,rgba(90,208,255,.16),transparent 60%);
+}
+.sec>.wrap{position:relative;z-index:1}
+.sec[style*="background"]{
+  background-image:radial-gradient(720px 380px at 78% 0%,rgba(126,178,255,.20),transparent 64%),
+                   linear-gradient(165deg,#153A7D 0%,#1B4A97 100%)!important;
+}
+
+/* ---------- hero + page heads ---------- */
+.hero,.ph{
+  background-image:
+    radial-gradient(900px 560px at 76% -6%, rgba(126,178,255,.40), transparent 62%),
+    radial-gradient(700px 440px at 6% 6%, rgba(58,120,235,.30), transparent 60%),
+    linear-gradient(160deg,#0D2559 0%,#153F84 52%,#1C4E9A 100%)!important;
+}
+.ph{padding-top:150px}
+
+/* ---------- header ---------- */
+.hd{background:rgba(13,37,89,.74);border-bottom-color:rgba(255,255,255,.16)}
+
+/* ---------- band ---------- */
+.band{
+  background-image:
+    radial-gradient(700px 320px at 82% 0%,rgba(126,178,255,.28),transparent 66%),
+    linear-gradient(120deg,#12306B 0%,#1A4B94 55%,#1E56A6 100%)!important;
+  border-top-color:rgba(255,255,255,.18);border-bottom-color:rgba(255,255,255,.18);
+}
+
+/* ---------- glossy layers ---------- */
+.card,.prog,.q,.acc .t,.dstat,.les,.paysum,.pricebox,.specimen,.paystep,.cstep,
+.stat,.fact,.pcard,.relc,.cstats>div,.cfilter,.sover .box,.c3d,.specimen,.dsum,.plan{
+  background-image:
+    radial-gradient(140% 120% at 88% -10%,rgba(150,196,255,.26),transparent 62%),
+    linear-gradient(165deg,rgba(255,255,255,.15) 0%,rgba(96,160,255,.12) 28%,rgba(16,44,97,.44) 100%),
+    linear-gradient(160deg,#1C4E9E 0%,#143C7F 58%,#102C61 100%);
+  border-color:rgba(255,255,255,.19);
+  box-shadow:var(--edge),var(--shadow);
+}
+.card:hover,.prog:hover,.acc .t:hover,.pcard:hover,.relc:hover{border-color:rgba(150,196,255,.55)}
+.stat,.fact{border-radius:18px}
+
+/* designed tiles lift with everything else */
+.dzn{filter:brightness(1.5) saturate(1.06);box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+.pmono{filter:brightness(1.22) saturate(1.03)}
+
+/* ---------- text ---------- */
+.lead{color:#DCE7FB}
+.card p,.pbody p,.relc span,.cstats span,.pmeta .mi{color:#D3E0F8}
+.stat span,.help{color:#D7E2F8}
+.pbody h3,.relc b,.pmono b{color:#fff}
+
+/* ---------- green stays for actions and confirmation only ---------- */
+.kick{color:#C6DCFF}
+.kick::before{background:#8FC4FF}
+.prog .tag,.card .num{color:#CFE0FF}
+.card .ico{background:rgba(120,175,255,.20);color:#D6E6FF}
+.prog .go span{color:#CFE2FF}
+.pprice,.relc i{color:#EAF2FF}
+.ccount b{color:#CFE4FF}
+.stack3d .c3d{background-image:radial-gradient(140% 120% at 88% -10%,rgba(150,196,255,.26),transparent 62%),linear-gradient(160deg,#1C4E9E 0%,#143C7F 58%,#102C61 100%)!important;border-color:rgba(255,255,255,.2)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 26px 60px -26px rgba(3,10,36,.55)!important}
+[style*="#7CF0B4"]{color:#CFE4FF!important}
+[style*="#25D07A"]{color:#CFE4FF!important}
+.pmeta .mi{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.16)}
+.pmono span{background:rgba(10,30,72,.62)}
+
+/* buttons keep their colour: green = act */
+.btn.p{background-image:linear-gradient(120deg,#25D07A,#12b6c9);color:#04231A;box-shadow:0 16px 44px rgba(37,208,122,.34)}
+.btn.p:hover{box-shadow:0 22px 56px rgba(37,208,122,.46)}
+.hd .cta{background-image:linear-gradient(120deg,#25D07A,#12b6c9);color:#04231A}
+.pricebox .btn.p{background-image:linear-gradient(120deg,#25D07A,#12b6c9);color:#04231A}
+
+/* ---------- form fields ---------- */
+input,textarea,select{background-color:#122E68;border-color:rgba(255,255,255,.22)}
+.csearch input,.csel select{background-color:#122E68;border-color:rgba(255,255,255,.22)}
+.hsearch form{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.22)}
+.sover{background:rgba(10,26,64,.82)}
+
+/* ---------- footer ---------- */
+footer{background-image:linear-gradient(180deg,rgba(14,36,82,.55),rgba(14,36,82,.85))}
+
+@media (max-width:620px){
+  body{background-image:
+    radial-gradient(620px 380px at 82% -6%,rgba(126,178,255,.28),transparent 64%),
+    radial-gradient(520px 320px at 4% 18%,rgba(58,120,235,.22),transparent 62%),
+    linear-gradient(162deg,#12306B 0%,#173F86 50%,#2159AC 100%)}
+}

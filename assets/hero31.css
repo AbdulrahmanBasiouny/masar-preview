@@ -1,0 +1,8 @@
+/* v31: mobile hero — one floating card over the arc art so the fold is not empty */
+@media (max-width:900px){
+ .hero .stack3d{display:block}
+ .c3d{width:196px;padding:12px 14px;border-radius:16px}
+ .c3d.a{top:8%;inset-inline-end:6%;transform:rotateY(-8deg) rotateX(4deg)}
+ .c3d.b{display:none}
+ .c3d.c{bottom:6%;inset-inline-start:4%;inset-inline-end:auto;transform:rotateY(8deg) rotateX(-3deg);width:172px}
+}

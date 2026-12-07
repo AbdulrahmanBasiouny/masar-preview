@@ -1,0 +1,118 @@
+/* masar — luxe v2: light body, navy confined to the hero band
+   Reference language: white / very light grey sections, white cards with soft
+   large shadows and 20px radii, one mint accent used sparingly, a card that
+   straddles the hero boundary, generous air, bigger type, pill badges. */
+
+:root{
+  --lx-ink:#081733; --lx-ink2:#1B2A4A; --lx-mut:#5A6884;
+  --lx-line:rgba(8,23,51,.09); --lx-mint:#2BE08C; --lx-mint-deep:#12A866;
+  --lx-navy:#0A2A66; --lx-blue:#0F5BE0;
+  --lx-r:20px;
+  --lx-card:0 26px 56px -34px rgba(8,23,51,.40), 0 2px 6px -2px rgba(8,23,51,.06);
+  --lx-card-hover:0 36px 70px -34px rgba(8,23,51,.48), 0 2px 6px -2px rgba(8,23,51,.08);
+}
+
+/* ---------- page field: light ---------- */
+html,body{background:#F4F7FC!important;background-image:none!important;color:var(--lx-ink)!important}
+
+/* ---------- navy is confined to header, hero, page head, band, footer ---------- */
+.hero,.ph{
+  background-image:
+    radial-gradient(900px 560px at 78% -10%,rgba(96,160,255,.34),transparent 62%),
+    radial-gradient(700px 460px at 4% 4%,rgba(24,86,200,.34),transparent 60%),
+    linear-gradient(160deg,#08204E 0%,#0C2F6E 54%,#12448F 100%)!important;
+}
+.hd{background:rgba(8,32,78,.96)!important}
+.band{background-image:linear-gradient(120deg,#08204E 0%,#0C2F6E 55%,#12448F 100%)!important}
+.hero,.hero :is(h1,h2,h3,p,span,li,b,strong,small),.ph,.ph :is(h1,h2,h3,p,span,li,b,strong,small){color:#fff!important}
+.hero .lead,.ph .lead{color:#CFE0FF!important}
+
+/* ---------- every content section is light ---------- */
+section.sec{background:#FFFFFF!important;border-top:1px solid rgba(8,23,51,.06)!important}
+section.sec.lt{background:linear-gradient(180deg,#F7FAFF 0%,#F1F6FE 100%)!important}
+section.sec::before{background:radial-gradient(720px 400px at 96% -10%,rgba(15,91,224,.06),transparent 62%)!important}
+
+/* ---------- type on light ---------- */
+section.sec,section.sec p,section.sec li,section.sec span,section.sec div,section.sec small,
+section.sec b,section.sec strong,section.sec td,section.sec th,section.sec label,section.sec summary,
+section.sec time,section.sec figcaption{color:var(--lx-ink2)!important}
+section.sec :is(h1,h2,h3,h4){color:var(--lx-ink)!important}
+section.sec :is(.lead,.mut,.tiny,.note,.sub){color:var(--lx-mut)!important}
+section.sec :is(.kick,.eyebrow){color:var(--lx-mint-deep)!important}
+
+/* dark products keep white type: programme cards, price panels, certificate mockups */
+section.sec :is(.pcard,.pcov,.pricebox,.c3d,.specimen,.pblue,.dsum,.sover .box,.band,.card.dark){color:#fff!important}
+section.sec :is(.pcard,.pcov,.pricebox,.c3d,.specimen,.pblue,.dsum,.sover .box) :is(h1,h2,h3,h4,p,li,span,b,strong,small,div){color:#fff!important}
+section.sec .pcard :is(.mut,.tiny,small),section.sec .pricebox .k{color:#CFE0FF!important}
+
+/* ---------- cards: white, 20px radius, soft large shadow ---------- */
+section.sec :is(.card,.q,.prog,.relc,.stat,.fact,.cstats>div,.plan,.paystep,.cstep,.dstat,.acc .t,
+ .tcard,.tcard2,.tres,.faq details,.paysteps .ps,.steps .step,.tblwrap,.certcard,.cfilter,.pcov2){
+  border-radius:var(--lx-r)!important;
+  background:#fff!important;
+  border:1px solid var(--lx-line)!important;
+  box-shadow:var(--lx-card)!important;
+  transition:transform .4s cubic-bezier(.22,.61,.36,1),box-shadow .4s ease,border-color .4s ease;
+}
+section.sec :is(.card,.q,.prog,.relc,.stat,.fact,.acc .t,.tcard,.tcard2,.tres):hover{
+  transform:translateY(-5px);box-shadow:var(--lx-card-hover)!important;border-color:rgba(15,91,224,.22)!important;
+}
+
+/* ---------- mint accent: actions, one highlighted word, small badges ---------- */
+section.sec .btn.p,.hero .btn.p,.ph .btn.p{background:linear-gradient(120deg,#2BE08C,#12A866)!important;
+  color:#04231A!important;box-shadow:0 16px 34px -16px rgba(43,224,140,.55)!important}
+section.sec .btn.s{border-color:rgba(8,23,51,.20)!important;color:var(--lx-ink)!important;background:#fff!important}
+section.sec .btn.s:hover{border-color:var(--lx-mint-deep)!important;color:var(--lx-mint-deep)!important}
+.hero h1 :is(b,em,span,mark),.ph h1 :is(b,em,span,mark){color:var(--lx-mint)!important}
+section.sec h1 :is(b,em,span,mark),section.sec h2 :is(b,em,span,mark){color:var(--lx-mint-deep)!important}
+section.sec :is(.chip,.pchip,.tag,.mi,.pill){background:#EAF7F1!important;color:#0B7A4C!important;
+  border:1px solid rgba(18,168,102,.22)!important;border-radius:999px!important}
+
+/* ---------- pill badges for eyebrows ---------- */
+.kick{display:inline-flex!important;align-items:center!important;gap:8px!important;padding:7px 15px!important;
+  border-radius:999px!important;background:#EAF7F1!important;border:1px solid rgba(18,168,102,.20)!important;
+  color:#0B7A4C!important;font-size:12.5px!important}
+
+/* ---------- the divider bands retire into a light hairline ---------- */
+.sart{height:64px!important;background:none!important;background-color:transparent!important;overflow:visible!important}
+.sart::after{display:none!important}
+.sart::before{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:min(1100px,calc(100% - 48px));height:1px;
+  background:linear-gradient(90deg,transparent,rgba(15,91,224,.18) 18%,rgba(43,224,140,.45) 50%,rgba(15,91,224,.18) 82%,transparent);
+  box-shadow:0 0 26px rgba(43,224,140,.22)}
+
+/* ---------- air + type scale ---------- */
+.sec{padding-block:96px!important}
+.sec.tight{padding-block:70px!important}
+.sec h2,.shead h2{font-size:clamp(28px,2.6vw,44px)!important;line-height:1.2!important;letter-spacing:-.5px!important}
+.sec .shead{margin-bottom:36px!important}
+.sec .lead{font-size:17px!important;line-height:1.9!important}
+
+/* ---------- a white slab straddles the hero boundary on every page ---------- */
+.ph + section.sec{padding-top:0!important}
+.ph + section.sec>.wrap{
+  position:relative;z-index:3;margin-top:-64px;background:#fff;border-radius:26px;
+  box-shadow:0 40px 80px -44px rgba(8,23,51,.45),0 1px 0 #fff inset;
+  padding:38px 34px 30px;max-width:1180px;
+}
+.ph + section.sec>.wrap>:first-child{margin-top:0!important}
+
+/* ---------- header, nav, footer stay legible ---------- */
+.hd :is(a,span,button){color:#EAF2FF!important}
+.hd .btn.p{background:linear-gradient(120deg,#2BE08C,#12A866)!important;color:#04231A!important}
+.ft,.ft :is(a,p,span,b,strong,div,li){color:#D7E4FF!important}
+.ft{background:#08204E!important}
+.ft :is(h3,h4){color:#fff!important}
+
+/* ---------- images keep their own shape ---------- */
+section.sec img{border-radius:14px}
+section.sec .pcard img,section.sec .art img{border-radius:0}
+.acc .t img,.acc img{max-width:190px!important;height:auto!important;object-fit:contain!important;border-radius:0}
+
+@media (max-width:620px){
+  .sec{padding-block:56px!important}
+  .sec.tight{padding-block:46px!important}
+  .ph + section.sec>.wrap{margin-top:-40px;border-radius:20px;padding:24px 18px 20px}
+  .sart{height:44px!important}
+  .sec h2,.shead h2{font-size:26px!important}
+}

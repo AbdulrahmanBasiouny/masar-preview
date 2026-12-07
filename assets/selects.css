@@ -1,0 +1,4 @@
+/* v1: readable selects in both directions — dark control + dark native list */
+select{color-scheme:dark;background-color:#0B1226 !important;color:#fff !important;border:1px solid rgba(255,255,255,.16)}
+select option,select optgroup{background-color:#0B1226;color:#fff;font-family:'Cairo',sans-serif}
+select option:checked,select option:hover{background-color:#123;color:#fff}

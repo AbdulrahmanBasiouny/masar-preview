@@ -1,0 +1,111 @@
+/* masar — generated imagery layer v1
+   AI-generated, no people, no faces, Saudi/Gulf context, navy + royal-blue identity.
+   One distinct image per programme and per home band. */
+
+/* ---------- programme cards ---------- */
+.pcov .art{background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important;
+  filter:saturate(1.03) contrast(1.05) brightness(.94)}
+.pcard[href="p/mba"] .art{background-image:url("../photos/gen/mba-v2-card.webp")!important}
+.pcard[href="p/pmp"] .art{background-image:url("../photos/gen/pmp-v2-card.webp")!important}
+.pcard[href="p/rmp"] .art{background-image:url("../photos/gen/rmp-v2-card.webp")!important}
+.pcard[href="p/grcp"] .art{background-image:url("../photos/gen/grcp-v2-card.webp")!important}
+
+/* ---------- programme heroes ---------- */
+body[data-p="mba"] .pcov.xl .art{background-image:url("../photos/gen/mba-v2-hero.webp")!important;background-position:center 58%!important}
+body[data-p="pmp"] .pcov.xl .art{background-image:url("../photos/gen/pmp-v2-hero.webp")!important;background-position:center 52%!important}
+body[data-p="rmp"] .pcov.xl .art{background-image:url("../photos/gen/rmp-v2-hero.webp")!important;background-position:center 50%!important}
+body[data-p="grcp"] .pcov.xl .art{background-image:url("../photos/gen/grcp-v2-hero.webp")!important;background-position:center 50%!important}
+
+/* ---------- section bands: generated, on every page that loads this layer ---------- */
+.sart::after{opacity:1;background-size:cover;background-position:center;
+  filter:saturate(1.03) contrast(1.05) brightness(.9);
+  box-shadow:inset 0 0 0 2000px rgba(11,35,88,.34)}
+.sart.s-skyline::after{background-image:url("../photos/gen/home-band.webp")!important;background-position:center 55%}
+.sart.s-diriyah::after{background-image:url("../photos/gen/najdi-band.webp")!important;background-position:center 50%}
+.sart.s-palm::after{background-image:url("../photos/gen/oasis-band.webp")!important;background-position:center 55%}
+.sart.s-arch::after{background-image:url("../photos/gen/study-band.webp")!important;background-position:center 45%}
+
+/* ---------- home: soft section edges ---------- */
+body[data-p="home"] .sec:nth-of-type(4n+1)::after{background-image:url("../photos/gen/najdi-band.webp");background-size:cover;background-position:center;opacity:.10}
+body[data-p="home"] .sec:nth-of-type(4n+2)::after{background-image:url("../photos/gen/study-band.webp");background-size:cover;background-position:center;opacity:.09}
+body[data-p="home"] .sec:nth-of-type(4n+3)::after{background-image:url("../photos/gen/home-band.webp");background-size:cover;background-position:center;opacity:.10}
+body[data-p="home"] .sec:nth-of-type(4n)::after{background-image:url("../photos/gen/oasis-band.webp");background-size:cover;background-position:center;opacity:.09}
+
+@media (max-width:620px){
+  .sart::after{box-shadow:inset 0 0 0 2000px rgba(11,35,88,.30)}
+}
+
+/* the generated set is already navy: lighter scrim so the image reads */
+body[data-p] .pcov.xl::after{
+  background:
+    linear-gradient(270deg,rgba(8,22,56,.92) 0%,rgba(9,28,68,.62) 40%,rgba(10,32,78,.24) 100%),
+    linear-gradient(0deg,rgba(6,16,44,.55) 0%,rgba(6,16,44,0) 48%)!important;
+}
+body[data-p] .pcov.xl .art::before{
+  background:radial-gradient(60% 80% at 26% 44%,rgba(120,170,255,.10),transparent 72%)!important;
+}
+
+/* ---------- no stock anywhere: un-generated cards fall back to the navy identity ---------- */
+.pcard .art{background-image:linear-gradient(135deg,#0a1f52 0%,#123a86 58%,#0b2a66 100%)!important}
+
+/* ---------- one generated image per programme ---------- */
+.pcard[href="p/phri"] .art{background-image:url("../photos/gen/phri-card.webp")!important}
+.pcard[href="p/aphri"] .art{background-image:url("../photos/gen/aphri-card.webp")!important}
+.pcard[href="p/job-interview-skills"] .art{background-image:url("../photos/gen/job-interview-skills-card.webp")!important}
+.pcard[href="p/risk-management-workshop"] .art{background-image:url("../photos/gen/risk-management-workshop-card.webp")!important}
+.pcard[href="p/business-administration"] .art{background-image:url("../photos/gen/business-administration-card.webp")!important}
+.pcard[href="p/marketing-management"] .art{background-image:url("../photos/gen/marketing-management-card.webp")!important}
+.pcard[href="p/quality-management"] .art{background-image:url("../photos/gen/quality-management-card.webp")!important}
+.pcard[href="p/risk-management"] .art{background-image:url("../photos/gen/risk-management-card.webp")!important}
+.pcard[href="p/project-management"] .art{background-image:url("../photos/gen/project-management-card.webp")!important}
+.pcard[href="p/human-resources-management"] .art{background-image:url("../photos/gen/human-resources-management-card.webp")!important}
+.pcard[href="p/supply-chain-management"] .art{background-image:url("../photos/gen/supply-chain-management-card.webp")!important}
+.pcard[href="p/financial-management"] .art{background-image:url("../photos/gen/financial-management-card.webp")!important}
+.pcard[href="p/occupational-safety-health"] .art{background-image:url("../photos/gen/occupational-safety-health-card.webp")!important}
+.pcard[href="p/public-relations"] .art{background-image:url("../photos/gen/public-relations-card.webp")!important}
+.pcard[href="p/administrative-leadership"] .art{background-image:url("../photos/gen/administrative-leadership-card.webp")!important}
+.pcard[href="p/organizational-behavior"] .art{background-image:url("../photos/gen/organizational-behavior-card.webp")!important}
+.pcard[href="p/diplomatic-relations"] .art{background-image:url("../photos/gen/diplomatic-relations-card.webp")!important}
+.pcard[href="p/international-law"] .art{background-image:url("../photos/gen/international-law-card.webp")!important}
+.pcard[href="p/tot"] .art{background-image:url("../photos/gen/tot-card.webp")!important}
+.pcard[href="p/family-counseling"] .art{background-image:url("../photos/gen/family-counseling-card.webp")!important}
+.pcard[href="p/mental-health"] .art{background-image:url("../photos/gen/mental-health-card.webp")!important}
+.pcard[href="p/behavior-modification"] .art{background-image:url("../photos/gen/behavior-modification-card.webp")!important}
+.pcard[href="p/mba"] .art{background-image:url("../photos/gen/mba-v2-card.webp")!important}
+.pcard[href="p/pmp"] .art{background-image:url("../photos/gen/pmp-v2-card.webp")!important}
+.pcard[href="p/rmp"] .art{background-image:url("../photos/gen/rmp-v2-card.webp")!important}
+.pcard[href="p/grcp"] .art{background-image:url("../photos/gen/grcp-v2-card.webp")!important}
+
+/* ---------- generated heroes on programme pages ---------- */
+body[data-p="phri"] .pcov.xl .art{background-image:url("../photos/gen/phri-hero.webp")!important;background-position:center 54%!important}
+body[data-p="aphri"] .pcov.xl .art{background-image:url("../photos/gen/aphri-hero.webp")!important;background-position:center 54%!important}
+body[data-p="job-interview-skills"] .pcov.xl .art{background-image:url("../photos/gen/job-interview-skills-hero.webp")!important;background-position:center 54%!important}
+body[data-p="risk-management-workshop"] .pcov.xl .art{background-image:url("../photos/gen/risk-management-workshop-hero.webp")!important;background-position:center 54%!important}
+body[data-p="business-administration"] .pcov.xl .art{background-image:url("../photos/gen/business-administration-hero.webp")!important;background-position:center 54%!important}
+body[data-p="marketing-management"] .pcov.xl .art{background-image:url("../photos/gen/marketing-management-hero.webp")!important;background-position:center 54%!important}
+body[data-p="quality-management"] .pcov.xl .art{background-image:url("../photos/gen/quality-management-hero.webp")!important;background-position:center 54%!important}
+body[data-p="risk-management"] .pcov.xl .art{background-image:url("../photos/gen/risk-management-hero.webp")!important;background-position:center 54%!important}
+body[data-p="project-management"] .pcov.xl .art{background-image:url("../photos/gen/project-management-hero.webp")!important;background-position:center 54%!important}
+body[data-p="human-resources-management"] .pcov.xl .art{background-image:url("../photos/gen/human-resources-management-hero.webp")!important;background-position:center 54%!important}
+body[data-p="supply-chain-management"] .pcov.xl .art{background-image:url("../photos/gen/supply-chain-management-hero.webp")!important;background-position:center 54%!important}
+body[data-p="financial-management"] .pcov.xl .art{background-image:url("../photos/gen/financial-management-hero.webp")!important;background-position:center 54%!important}
+body[data-p="occupational-safety-health"] .pcov.xl .art{background-image:url("../photos/gen/occupational-safety-health-hero.webp")!important;background-position:center 54%!important}
+body[data-p="public-relations"] .pcov.xl .art{background-image:url("../photos/gen/public-relations-hero.webp")!important;background-position:center 54%!important}
+body[data-p="administrative-leadership"] .pcov.xl .art{background-image:url("../photos/gen/administrative-leadership-hero.webp")!important;background-position:center 54%!important}
+body[data-p="organizational-behavior"] .pcov.xl .art{background-image:url("../photos/gen/organizational-behavior-hero.webp")!important;background-position:center 54%!important}
+body[data-p="diplomatic-relations"] .pcov.xl .art{background-image:url("../photos/gen/diplomatic-relations-hero.webp")!important;background-position:center 54%!important}
+body[data-p="international-law"] .pcov.xl .art{background-image:url("../photos/gen/international-law-hero.webp")!important;background-position:center 54%!important}
+body[data-p="tot"] .pcov.xl .art{background-image:url("../photos/gen/tot-hero.webp")!important;background-position:center 54%!important}
+body[data-p="family-counseling"] .pcov.xl .art{background-image:url("../photos/gen/family-counseling-hero.webp")!important;background-position:center 54%!important}
+body[data-p="mental-health"] .pcov.xl .art{background-image:url("../photos/gen/mental-health-hero.webp")!important;background-position:center 54%!important}
+body[data-p="behavior-modification"] .pcov.xl .art{background-image:url("../photos/gen/behavior-modification-hero.webp")!important;background-position:center 54%!important}
+body[data-p="mba"] .pcov.xl .art{background-image:url("../photos/gen/mba-v2-hero.webp")!important;background-position:center 54%!important}
+body[data-p="pmp"] .pcov.xl .art{background-image:url("../photos/gen/pmp-v2-hero.webp")!important;background-position:center 54%!important}
+body[data-p="rmp"] .pcov.xl .art{background-image:url("../photos/gen/rmp-v2-hero.webp")!important;background-position:center 54%!important}
+body[data-p="grcp"] .pcov.xl .art{background-image:url("../photos/gen/grcp-v2-hero.webp")!important;background-position:center 54%!important}
+
+.pcard[href="p/strategic-planning"] .art{background-image:url("../photos/gen/strategic-planning-card.webp")!important}
+body[data-p="strategic-planning"] .pcov.xl .art{background-image:url("../photos/gen/strategic-planning-hero.webp")!important}
+
+/* ---------- programme pages: no generic Saudi bands under the hero ---------- */
+body[data-p]:not([data-p="home"]):not([data-p="catalog"]) .sart{display:none!important}

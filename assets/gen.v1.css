@@ -1,0 +1,46 @@
+/* masar — generated imagery layer v1
+   AI-generated, no people, no faces, Saudi/Gulf context, navy + royal-blue identity.
+   One distinct image per programme and per home band. */
+
+/* ---------- programme cards ---------- */
+.pcov .art{background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important;
+  filter:saturate(1.03) contrast(1.05) brightness(.94)}
+.pcard[href="p/mba"] .art{background-image:url("../photos/gen/mba-card.webp")!important}
+.pcard[href="p/pmp"] .art{background-image:url("../photos/gen/pmp-card.webp")!important}
+.pcard[href="p/rmp"] .art{background-image:url("../photos/gen/rmp-card.webp")!important}
+.pcard[href="p/grcp"] .art{background-image:url("../photos/gen/grcp-card.webp")!important}
+
+/* ---------- programme heroes ---------- */
+body[data-p="mba"] .pcov.xl .art{background-image:url("../photos/gen/mba-hero.webp")!important;background-position:center 58%!important}
+body[data-p="pmp"] .pcov.xl .art{background-image:url("../photos/gen/pmp-hero.webp")!important;background-position:center 52%!important}
+body[data-p="rmp"] .pcov.xl .art{background-image:url("../photos/gen/rmp-hero.webp")!important;background-position:center 50%!important}
+body[data-p="grcp"] .pcov.xl .art{background-image:url("../photos/gen/grcp-hero.webp")!important;background-position:center 50%!important}
+
+/* ---------- section bands: generated, on every page that loads this layer ---------- */
+.sart::after{opacity:1;background-size:cover;background-position:center;
+  filter:saturate(1.03) contrast(1.05) brightness(.9);
+  box-shadow:inset 0 0 0 2000px rgba(11,35,88,.34)}
+.sart.s-skyline::after{background-image:url("../photos/gen/home-band.webp")!important;background-position:center 55%}
+.sart.s-diriyah::after{background-image:url("../photos/gen/najdi-band.webp")!important;background-position:center 50%}
+.sart.s-palm::after{background-image:url("../photos/gen/oasis-band.webp")!important;background-position:center 55%}
+.sart.s-arch::after{background-image:url("../photos/gen/study-band.webp")!important;background-position:center 45%}
+
+/* ---------- home: soft section edges ---------- */
+body[data-p="home"] .sec:nth-of-type(4n+1)::after{background-image:url("../photos/gen/najdi-band.webp");background-size:cover;background-position:center;opacity:.10}
+body[data-p="home"] .sec:nth-of-type(4n+2)::after{background-image:url("../photos/gen/study-band.webp");background-size:cover;background-position:center;opacity:.09}
+body[data-p="home"] .sec:nth-of-type(4n+3)::after{background-image:url("../photos/gen/home-band.webp");background-size:cover;background-position:center;opacity:.10}
+body[data-p="home"] .sec:nth-of-type(4n)::after{background-image:url("../photos/gen/oasis-band.webp");background-size:cover;background-position:center;opacity:.09}
+
+@media (max-width:620px){
+  .sart::after{box-shadow:inset 0 0 0 2000px rgba(11,35,88,.30)}
+}
+
+/* the generated set is already navy: lighter scrim so the image reads */
+body[data-p] .pcov.xl::after{
+  background:
+    linear-gradient(270deg,rgba(8,22,56,.92) 0%,rgba(9,28,68,.62) 40%,rgba(10,32,78,.24) 100%),
+    linear-gradient(0deg,rgba(6,16,44,.55) 0%,rgba(6,16,44,0) 48%)!important;
+}
+body[data-p] .pcov.xl .art::before{
+  background:radial-gradient(60% 80% at 26% 44%,rgba(120,170,255,.10),transparent 72%)!important;
+}

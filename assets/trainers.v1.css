@@ -1,0 +1,7 @@
+/* trainers photos: force the real portraits over any placeholder gradient */
+.trg .tr .ph{background-image:none!important;background-color:#0b1440!important;background-size:cover!important;background-position:50% 22%!important;background-repeat:no-repeat!important;overflow:hidden!important}
+.trg .tr:nth-child(1) .ph{background-image:url('../img/t1.webp')!important}
+.trg .tr:nth-child(2) .ph{background-image:url('../img/t2.webp')!important}
+.trg .tr:nth-child(3) .ph{background-image:url('../img/t3.webp')!important}
+.trg .tr:nth-child(4) .ph{background-image:url('../img/t4.webp')!important}
+.trg .tr .ph{aspect-ratio:1/1;width:100%;border-radius:18px 18px 0 0;min-height:0!important;height:auto!important;padding:0!important}

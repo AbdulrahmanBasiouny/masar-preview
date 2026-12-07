@@ -1,0 +1,30 @@
+/* masar — mobile pass v2 (max 620px): header action, hero rhythm, course page density */
+
+@media (max-width:620px){
+  .hd .in{gap:10px;padding:10px 16px}
+  .hd .cta{
+    display:inline-flex;align-items:center;justify-content:center;
+    padding:9px 14px;font-size:13.5px;border-radius:999px;margin-inline-start:4px;
+  }
+  .hd .sopen{width:36px;height:36px;margin-inline-start:0}
+  .hd .cartb{display:none}                 /* shop pill crowds the bar on a phone */
+  .hd img{height:30px;width:auto}
+  .hd .cta{padding:8px 12px;font-size:13px}
+  .burger{padding:7px 9px;font-size:17px;margin-inline-start:auto}
+
+  .hero{padding:104px 0 46px}
+  .hero .grid{gap:22px}
+  .pathwrap{height:232px}
+  .hero .hsearch{margin:18px 0 4px}
+
+  .ph{padding-top:112px;padding-bottom:44px}
+
+  .facts.pblue{grid-template-columns:1fr 1fr;gap:10px}
+  .facts.pblue .vcap{font-size:11.5px;letter-spacing:.1em}
+
+  .cfilter{gap:8px;padding:10px;border-radius:16px}
+  .cstats{gap:10px}
+  .cstats>div{padding:14px}
+  .pbody{padding:14px 16px 16px}
+  .pbody h3{font-size:16.5px}
+}

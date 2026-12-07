@@ -1,0 +1,13 @@
+/* masar — luxe v9: hero product cards back to navy glass; verify form centred */
+.hero .c3d{
+  background-color:#1C56B4!important;
+  background-image:radial-gradient(120% 100% at 84% -6%,rgba(176,212,255,.30),transparent 58%),
+                   linear-gradient(160deg,#2663C9 0%,#1C56B4 55%,#11407F 100%)!important;
+  border:1px solid rgba(255,255,255,.28)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.42),0 26px 60px -26px rgba(3,12,40,.75)!important;
+}
+.hero .c3d :is(div,span,b,strong,small,p,li,i,em,h3,h4){color:#FFFFFF!important}
+.hero .c3d :is(.sp-sub,.sp-meta,.sp-serial,.mut,.tiny){color:#CFE0FF!important}
+.hero .c3d :is(.pill,.tag,.chip,.mi){background:linear-gradient(120deg,#2BE08C,#12A866)!important;color:#04231A!important}
+.hero .c3d :is(.pill,.tag,.chip,.mi) *{color:#04231A!important}
+section.sec>.wrap>.form{max-width:660px!important;margin-inline:auto!important}

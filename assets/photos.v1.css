@@ -1,0 +1,52 @@
+/* masar — photography layer v1
+   Real photographs, no people, tinted into the navy/blue identity.
+   Sources and licences: photos/CREDITS.md (Pexels License). */
+
+/* ---------- program covers become photographs ---------- */
+.pcov .art{filter:saturate(.72) contrast(1.06) brightness(.9)}
+.m-fin .art{background-image:url("photos/finance.webp")}
+.m-hr .art{background-image:url("photos/office.webp")}
+.m-proj .art{background-image:url("photos/construction.webp")}
+.m-risk .art{background-image:url("photos/industrial.webp")}
+.m-qual .art{background-image:url("photos/lab.webp")}
+.m-scm .art{background-image:url("photos/warehouse.webp")}
+.m-mkt .art{background-image:url("photos/finance.webp")}
+.m-law .art{background-image:url("photos/library.webp")}
+.m-gov .art{background-image:url("photos/boardroom.webp")}
+.m-mind .art{background-image:url("photos/office.webp")}
+.m-safety .art{background-image:url("photos/industrial.webp")}
+.m-comms .art{background-image:url("photos/boardroom.webp")}
+.m-lead .art{background-image:url("photos/construction.webp")}
+.m-biz .art{background-image:url("photos/boardroom.webp")}
+.pcov .art{background-size:cover;background-position:center}
+
+/* the artwork's stage light now reads as a light wash over the photo */
+.pcov .art::before{
+  background:
+    radial-gradient(60% 80% at 30% 40%,rgba(30,86,166,.30),transparent 72%),
+    linear-gradient(112deg,rgba(9,24,60,.34) 0%,rgba(9,24,60,.05) 46%,rgba(9,24,60,.28) 100%);
+}
+.pcov .art::after{opacity:.22}
+
+/* ---------- section bands become photographs ---------- */
+.sart::after{
+  filter:saturate(.68) contrast(1.05) brightness(.82);
+  box-shadow:inset 0 0 0 2000px rgba(11,35,88,.34);
+}
+.sart.s-skyline::after{background-image:url("photos/riyadh.webp");background-size:cover;background-position:center 38%}
+.sart.s-diriyah::after{background-image:url("photos/diriyah.webp");background-size:cover;background-position:center 42%}
+.sart.s-arch::after{background-image:url("photos/office.webp");background-size:cover;background-position:center 45%}
+.sart.s-palm::after{background-image:url("photos/desert.webp");background-size:cover;background-position:center 55%}
+.sart::after{opacity:1}
+
+/* ---------- per-section edge artwork: photographs, very low so text stays readable ---------- */
+.sec:nth-of-type(4n+1)::after{background-image:url("photos/diriyah.webp");background-size:cover;background-position:center;opacity:.20}
+.sec:nth-of-type(4n+2)::after{background-image:url("photos/office.webp");background-size:cover;background-position:center;opacity:.18}
+.sec:nth-of-type(4n+3)::after{background-image:url("photos/riyadh.webp");background-size:cover;background-position:center;opacity:.20}
+.sec:nth-of-type(4n)::after{background-image:url("photos/desert.webp");background-size:cover;background-position:center;opacity:.18}
+
+@media (max-width:620px){
+  .sart.s-skyline::after,.sart.s-diriyah::after,.sart.s-arch::after,.sart.s-palm::after{background-position:center 45%}
+  .sec:nth-of-type(4n+1)::after,.sec:nth-of-type(4n+3)::after{opacity:.15}
+  .sec:nth-of-type(4n+2)::after,.sec:nth-of-type(4n)::after{opacity:.13}
+}

@@ -1,0 +1,109 @@
+/* Masar preview — shop, cart and checkout state machine (localStorage only). */
+(function () {
+  var KEY = 'masar_cart_v1';
+  var fmt = function (n) { return n.toLocaleString('en-US'); };
+  function read() { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } }
+  function write(v) { localStorage.setItem(KEY, JSON.stringify(v)); }
+
+  /* add to cart */
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('.add');
+    if (!b) return;
+    var cart = read();
+    var id = b.dataset.id;
+    var found = cart.filter(function (x) { return x.id === id; })[0];
+    if (found) found.qty += 1;
+    else cart.push({ id: id, name: b.dataset.name, price: +b.dataset.price, qty: 1 });
+    write(cart);
+    var old = b.textContent;
+    b.textContent = 'تمت الإضافة ✓';
+    b.disabled = true;
+    setTimeout(function () { b.textContent = old; b.disabled = false; }, 1200);
+  });
+
+  function rows(cart) {
+    return cart.map(function (it) {
+      return '<div class="les" data-id="' + it.id + '" style="justify-content:space-between">' +
+        '<div><b>' + it.name + '</b><small>' + fmt(it.price) + ' ر.س × ' + it.qty + '</small></div>' +
+        '<div style="display:flex;gap:8px;align-items:center">' +
+        '<button class="qty" data-d="-1" aria-label="تقليل">−</button>' +
+        '<b style="min-width:18px;text-align:center">' + it.qty + '</b>' +
+        '<button class="qty" data-d="1" aria-label="زيادة">+</button>' +
+        '<button class="rm" aria-label="حذف">✕</button></div></div>';
+    }).join('');
+  }
+
+  function totals(cart) {
+    var t = cart.reduce(function (s, x) { return s + x.price * x.qty; }, 0);
+    return { total: t, now: Math.round(t * 0.2), later: t - Math.round(t * 0.2) };
+  }
+
+  function renderCart() {
+    var list = document.getElementById('cartList');
+    if (!list) return;
+    var cart = read();
+    var empty = document.getElementById('cartEmpty');
+    if (!cart.length) { list.innerHTML = ''; if (empty) empty.hidden = false; }
+    else { list.innerHTML = rows(cart); if (empty) empty.hidden = true; }
+    var t = totals(cart);
+    var set = function (id, v) { var el = document.getElementById(id); if (el) el.textContent = fmt(v) + ' ر.س'; };
+    set('sumTotal', t.total); set('sumNow', t.now); set('sumLater', t.later);
+    var go = document.getElementById('toCheckout');
+    if (go) go.style.pointerEvents = cart.length ? 'auto' : 'none', go.style.opacity = cart.length ? 1 : .5;
+  }
+
+  document.addEventListener('click', function (e) {
+    var row = e.target.closest('.les[data-id]');
+    if (!row) return;
+    var id = row.dataset.id, cart = read();
+    var it = cart.filter(function (x) { return x.id === id; })[0];
+    if (!it) return;
+    if (e.target.classList.contains('rm')) cart = cart.filter(function (x) { return x.id !== id; });
+    else if (e.target.classList.contains('qty')) {
+      it.qty += +e.target.dataset.d;
+      if (it.qty < 1) cart = cart.filter(function (x) { return x.id !== id; });
+    } else return;
+    write(cart); renderCart();
+  });
+
+  /* checkout state machine */
+  function checkout() {
+    var form = document.getElementById('coForm');
+    if (!form) return;
+    var cart = read();
+    var t = totals(cart);
+    var set = function (id, v) { var el = document.getElementById(id); if (el) el.textContent = fmt(v) + ' ر.س'; };
+    set('coTotal', t.total); set('coNow', t.now); set('coLater', t.later);
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var step = function (n) {
+        ['st1', 'st2', 'st3'].forEach(function (id, i) {
+          var el = document.getElementById(id);
+          if (el) el.classList.toggle('on', i === n - 1);
+        });
+      };
+      step(2);
+      var btn = form.querySelector('button[type=submit]');
+      var label = btn.textContent;
+      btn.textContent = 'جارٍ تنفيذ الدفعة التجريبية…';
+      btn.setAttribute('aria-busy', 'true');
+      setTimeout(function () {
+        step(3);
+        form.hidden = true;
+        var done = document.getElementById('coDone');
+        var msg = document.getElementById('coMsg');
+        var order = 'MSR-' + new Date().getFullYear() + '-' + String(Math.floor(Math.random() * 9000) + 1000);
+        if (msg) msg.textContent = 'رقم الطلب ' + order + ' · دفعت الآن ' + fmt(t.now) + ' ر.س · المتبقي ' + fmt(t.later) +
+          ' ر.س قبل الجلسة الأولى. هذا طلب تجريبي ولم يُحصّل أي مبلغ.';
+        if (done) done.classList.add('show');
+        btn.textContent = label;
+        btn.removeAttribute('aria-busy');
+        write([]);
+      }, 1100);
+    });
+  }
+
+  renderCart();
+  checkout();
+})();

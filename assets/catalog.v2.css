@@ -1,0 +1,110 @@
+/* masar catalogue + designed tiles + search — v2 */
+:root{--trk:#7CF0B4}
+
+/* ---------- Najdi pattern tile ---------- */
+.dzn{
+  position:relative;overflow:hidden;border-radius:14px;
+  background-color:#16346B;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='84' viewBox='0 0 84 84'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.10' stroke-width='1'%3E%3Cpath d='M0 42 21 21 42 42 21 63Z'/%3E%3Cpath d='M42 42 63 21 84 42 63 63Z'/%3E%3Cpath d='M21 21 42 0 63 21 42 42Z'/%3E%3Cpath d='M21 63 42 42 63 63 42 84Z'/%3E%3C/g%3E%3C/svg%3E"),
+    linear-gradient(135deg,#16346B 0%,#1B4C93 55%,#175F49 100%);
+  background-size:84px 84px,cover;
+}
+.dzn::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 85% 10%,rgba(124,240,180,.20),transparent 62%)}
+.dzn.t-business{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='84' viewBox='0 0 84 84'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.10' stroke-width='1'%3E%3Cpath d='M0 42 21 21 42 42 21 63Z'/%3E%3Cpath d='M42 42 63 21 84 42 63 63Z'/%3E%3Cpath d='M21 21 42 0 63 21 42 42Z'/%3E%3Cpath d='M21 63 42 42 63 63 42 84Z'/%3E%3C/g%3E%3C/svg%3E"),linear-gradient(135deg,#16346B,#1B4E96 60%,#146B4F)}
+.dzn.t-law{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='84' viewBox='0 0 84 84'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.09' stroke-width='1'%3E%3Cpath d='M0 42 21 21 42 42 21 63Z'/%3E%3Cpath d='M42 42 63 21 84 42 63 63Z'/%3E%3Cpath d='M21 21 42 0 63 21 42 42Z'/%3E%3Cpath d='M21 63 42 42 63 63 42 84Z'/%3E%3C/g%3E%3C/svg%3E"),linear-gradient(135deg,#16346B,#1A5480 60%,#1A5A73)}
+.dzn.t-edu{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='84' viewBox='0 0 84 84'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.09' stroke-width='1'%3E%3Cpath d='M0 42 21 21 42 42 21 63Z'/%3E%3Cpath d='M42 42 63 21 84 42 63 63Z'/%3E%3Cpath d='M21 21 42 0 63 21 42 42Z'/%3E%3Cpath d='M21 63 42 42 63 63 42 84Z'/%3E%3C/g%3E%3C/svg%3E"),linear-gradient(135deg,#16346B,#155C46 60%,#1B6B4E)}
+.dzn.t-cert{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='84' viewBox='0 0 84 84'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.10' stroke-width='1'%3E%3Cpath d='M0 42 21 21 42 42 21 63Z'/%3E%3Cpath d='M42 42 63 21 84 42 63 63Z'/%3E%3Cpath d='M21 21 42 0 63 21 42 42Z'/%3E%3Cpath d='M21 63 42 42 63 63 42 84Z'/%3E%3C/g%3E%3C/svg%3E"),linear-gradient(135deg,#16346B,#1E4E8E 60%,#14614A)}
+.dzn.t-masar{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='84' viewBox='0 0 84 84'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.09' stroke-width='1'%3E%3Cpath d='M0 42 21 21 42 42 21 63Z'/%3E%3Cpath d='M42 42 63 21 84 42 63 63Z'/%3E%3Cpath d='M21 21 42 0 63 21 42 42Z'/%3E%3Cpath d='M21 63 42 42 63 63 42 84Z'/%3E%3C/g%3E%3C/svg%3E"),linear-gradient(135deg,#16346B,#14507A 60%,#1B5C48)}
+
+/* ---------- counts strip ---------- */
+.cstats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:26px}
+.cstats>div{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:16px 18px}
+.cstats b{display:block;font-family:Cairo,sans-serif;font-weight:900;font-size:22px;color:#fff;line-height:1.25}
+.cstats span{display:block;margin-top:4px;font-size:13px;color:rgba(255,255,255,.62)}
+
+/* ---------- filter bar ---------- */
+.cfilter{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:26px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:12px}
+.csearch{flex:1 1 260px;min-width:200px;display:block}
+.csearch input{width:100%;background:#0B1226;border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 16px;color:#fff;font-family:Tajawal,sans-serif;font-size:15px;outline:none}
+.csearch input:focus{border-color:rgba(124,240,180,.55);box-shadow:0 0 0 3px rgba(124,240,180,.12)}
+.csel select{background:#0B1226;border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:11px 14px;color:#fff;font-family:Tajawal,sans-serif;font-size:14px;min-width:150px}
+.ccount{font-size:14px;color:rgba(255,255,255,.66);padding-inline:8px}
+.ccount b{color:#7CF0B4;font-family:Cairo,sans-serif;font-weight:900}
+
+/* ---------- catalogue cards ---------- */
+.pgrid2{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.pcard{display:flex;flex-direction:column;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);border-radius:20px;overflow:hidden;text-decoration:none;color:inherit;transition:transform .25s ease,border-color .25s ease,background .25s ease}
+.pcard:hover{transform:translateY(-3px);border-color:rgba(124,240,180,.38);background:rgba(255,255,255,.07)}
+.pmono{height:96px;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:0 16px;position:relative}
+.pmono b{position:relative;font-family:Cairo,sans-serif;font-weight:900;font-size:29px;color:rgba(255,255,255,.94);letter-spacing:.04em;line-height:1;max-width:46%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:0 0 auto}
+.pmono span{position:relative;font-size:12px;color:rgba(255,255,255,.78);background:rgba(4,7,24,.55);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:5px 10px;max-width:48%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:0 0 auto}
+.pbody{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
+.pbody h3{font-family:Cairo,sans-serif;font-weight:800;font-size:17.5px;line-height:1.45;margin:0 0 8px;color:#fff}
+.pbody p{margin:0 0 12px;font-size:13.5px;line-height:1.75;color:rgba(255,255,255,.62);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pmeta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.pmeta .mi{font-size:12px;color:rgba(255,255,255,.72);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:4px 9px}
+.pfoot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:12px;border-top:1px solid rgba(255,255,255,.08)}
+.pprice{font-family:Cairo,sans-serif;font-weight:900;font-size:17px;color:#7CF0B4;white-space:nowrap}
+.pgo{font-size:13px;color:rgba(255,255,255,.78);white-space:nowrap}
+.cempty{text-align:center;padding:48px 20px;border:1px dashed rgba(255,255,255,.16);border-radius:20px}
+.cempty b{display:block;font-family:Cairo,sans-serif;font-size:18px;margin-bottom:6px}
+.cempty span{display:block;color:rgba(255,255,255,.6);margin-bottom:18px;font-size:14px}
+
+/* ---------- related programs ---------- */
+.relgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.relc{display:flex;flex-direction:column;gap:6px;padding:18px;border-radius:16px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);text-decoration:none;transition:border-color .25s,transform .25s}
+.relc:hover{border-color:rgba(124,240,180,.4);transform:translateY(-2px)}
+.relc b{font-family:Cairo,sans-serif;font-weight:800;font-size:15.5px;color:#fff;line-height:1.45}
+.relc span{font-size:12.5px;color:rgba(255,255,255,.6)}
+.relc i{font-style:normal;margin-top:6px;font-family:Cairo,sans-serif;font-weight:900;font-size:15px;color:#7CF0B4}
+
+/* ---------- hero search ---------- */
+.hsearch{margin:22px 0 6px;max-width:560px}
+.hsearch form{display:flex;gap:8px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:6px}
+.hsearch input{flex:1;background:transparent;border:0;outline:none;color:#fff;font-family:Tajawal,sans-serif;font-size:15px;padding:10px 12px}
+.hsearch input::placeholder{color:rgba(255,255,255,.5)}
+.hsearch button{border:0;border-radius:10px;background:#7CF0B4;color:#08130c;font-family:Cairo,sans-serif;font-weight:900;font-size:14px;padding:10px 18px;cursor:pointer}
+.hchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.hchips button{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.8);border-radius:999px;padding:6px 13px;font-size:12.5px;cursor:pointer;font-family:Tajawal,sans-serif}
+.hchips button:hover{border-color:rgba(124,240,180,.45);color:#fff}
+
+/* ---------- header search ---------- */
+.sopen{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:#fff;border-radius:11px;width:40px;height:40px;display:grid;place-items:center;cursor:pointer;margin-inline-start:8px}
+.sopen:hover{border-color:rgba(124,240,180,.5)}
+.sover{position:fixed;inset:0;z-index:9999;background:rgba(4,7,24,.86);backdrop-filter:blur(10px);display:none;padding:12vh 20px 20px}
+.sover.on{display:block}
+.sover .box{max-width:680px;margin:0 auto;background:#0B1226;border:1px solid rgba(255,255,255,.14);border-radius:20px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.sover input{width:100%;background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.1);color:#fff;font-family:Tajawal,sans-serif;font-size:17px;padding:20px 22px;outline:none}
+.sover .res{max-height:52vh;overflow:auto}
+.sover a{display:flex;justify-content:space-between;gap:14px;padding:14px 22px;text-decoration:none;color:#fff;border-bottom:1px solid rgba(255,255,255,.06);font-size:14.5px}
+.sover a:hover{background:rgba(124,240,180,.08)}
+.sover a i{font-style:normal;color:rgba(255,255,255,.5);font-size:12.5px;white-space:nowrap}
+.sover .none{padding:20px 22px;color:rgba(255,255,255,.6);font-size:14px}
+.sover .hint{padding:12px 22px;color:rgba(255,255,255,.42);font-size:12px;border-top:1px solid rgba(255,255,255,.06)}
+
+/* ---------- blog designed tiles ---------- */
+.bimg{aspect-ratio:16/9;display:flex;align-items:flex-end;padding:16px;position:relative}
+.bimg span{position:relative;font-family:Cairo,sans-serif;font-weight:900;font-size:15px;color:rgba(255,255,255,.9);line-height:1.4;text-shadow:0 2px 12px rgba(0,0,0,.5)}
+
+@media (max-width:1000px){
+  .pgrid2{grid-template-columns:repeat(2,1fr)}
+  .cstats{grid-template-columns:repeat(2,1fr)}
+  .relgrid{grid-template-columns:1fr}
+}
+@media (max-width:620px){
+  .pgrid2{grid-template-columns:1fr}
+  .cfilter{padding:10px}
+  .csel select{min-width:0;width:100%}
+  .csel{flex:1 1 45%}
+  .csearch{flex:1 1 100%}
+  .ccount{flex:1 1 100%;text-align:center}
+  .pmono{height:84px}
+}
+
+/* designed tile inside legacy .prog cards */
+.prog .im.dzn{display:grid;place-items:center;aspect-ratio:700/470;background-color:#16346B}
+.prog .im.dzn b{position:relative;font-family:Cairo,sans-serif;font-weight:900;font-size:36px;letter-spacing:.06em;color:rgba(255,255,255,.95)}
+.prog:hover .im.dzn b{transform:scale(1.03);transition:.4s}
+.pmono.arab{height:auto;min-height:112px;display:block;padding:36px 16px 16px}
+.pmono.arab span{position:absolute;top:10px;inset-inline-start:12px;max-width:calc(100% - 24px)}
+.pmono.arab b{display:block;max-width:100%;white-space:normal;text-align:center;font-size:17px;line-height:1.45;letter-spacing:0;margin:0 auto;overflow:visible;text-overflow:clip}

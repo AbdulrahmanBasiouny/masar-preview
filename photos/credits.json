@@ -1,0 +1,79 @@
+{
+ "riyadh": {
+  "file": "photos/riyadh.webp",
+  "source": "Pexels",
+  "photo_id": 31849530,
+  "page": "https://www.pexels.com/photo/31849530/",
+  "license": "Pexels License (free for commercial use, no attribution required)"
+ },
+ "diriyah": {
+  "file": "photos/diriyah.webp",
+  "source": "Pexels",
+  "photo_id": 14118408,
+  "page": "https://www.pexels.com/photo/14118408/",
+  "license": "Pexels License (free for commercial use, no attribution required)"
+ },
+ "desert": {
+  "file": "photos/desert.webp",
+  "source": "Pexels",
+  "photo_id": 28639370,
+  "page": "https://www.pexels.com/photo/28639370/",
+  "license": "Pexels License (free for commercial use, no attribution required)"
+ },
+ "office": {
+  "file": "photos/office.webp",
+  "source": "Pexels",
+  "photo_id": 8477444,
+  "page": "https://www.pexels.com/photo/8477444/",
+  "license": "Pexels License (free for commercial use, no attribution required)"
+ },
+ "boardroom": {
+  "file": "photos/boardroom.webp",
+  "source": "Pexels",
+  "photo_id": 29397977,
+  "page": "https://www.pexels.com/photo/29397977/",
+  "license": "Pexels License (free for commercial use, no attribution required)"
+ },
+ "construction": {
+  "file": "photos/construction.webp",
+  "source": "Pexels",
+  "photo_id": 5505125,
+  "page": "https://www.pexels.com/photo/5505125/",
+  "license": "Pexels License (free for commercial use, no attribution required)"
+ },
+ "warehouse": {
+  "file": "photos/warehouse.webp",
+  "source": "Pexels",
+  "photo_id": 4481327,
+  "page": "https://www.pexels.com/photo/4481327/",
+  "license": "Pexels License (free for commercial use, no attribution required)"
+ },
+ "lab": {
+  "file": "photos/lab.webp",
+  "source": "Pexels",
+  "photo_id": 3735718,
+  "page": "https://www.pexels.com/photo/3735718/",
+  "license": "Pexels License (free for commercial use, no attribution required)"
+ },
+ "library": {
+  "file": "photos/library.webp",
+  "source": "Pexels",
+  "photo_id": 18713701,
+  "page": "https://www.pexels.com/photo/18713701/",
+  "license": "Pexels License (free for commercial use, no attribution required)"
+ },
+ "finance": {
+  "file": "photos/finance.webp",
+  "source": "Pexels",
+  "photo_id": 669613,
+  "page": "https://www.pexels.com/photo/669613/",
+  "license": "Pexels License (free for commercial use, no attribution required)"
+ },
+ "industrial": {
+  "file": "photos/industrial.webp",
+  "source": "Pexels",
+  "photo_id": 15970032,
+  "page": "https://www.pexels.com/photo/15970032/",
+  "license": "Pexels License (free for commercial use, no attribution required)"
+ }
+}

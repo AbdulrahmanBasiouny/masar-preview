@@ -1,0 +1,4 @@
+/* masar — luxe v5: accent contrast on light sections */
+section.sec :is(.kick,.eyebrow){color:#0B7A4C!important}
+section.sec h1 :is(b,em,span,mark),section.sec h2 :is(b,em,span,mark){color:#0B7A4C!important}
+section.sec.lt h1 :is(b,em,span,mark),section.sec.lt h2 :is(b,em,span,mark){color:#0B7A4C!important}

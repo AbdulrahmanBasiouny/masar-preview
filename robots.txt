@@ -1,0 +1,5 @@
+# Preview build of the Masar redesign. Not for indexing.
+# Crawling stays allowed on purpose so search engines can read the noindex
+# meta tag on every page. No sitemap is advertised from this folder.
+User-agent: *
+Allow: /

@@ -1,0 +1,23 @@
+/* masar — certificate document v4: a credibility row you can actually read */
+.cert-foot{grid-template-columns:auto auto 1fr auto auto!important;align-items:end!important;
+  gap:clamp(10px,2.2vw,28px)!important;margin-top:clamp(14px,2.4vw,28px)!important}
+.cert-iso{display:flex!important;flex-direction:column!important;align-items:center!important;gap:3px!important}
+.cert-iso img{width:clamp(46px,4.7vw,62px)!important;height:auto!important}
+.cert-iso span{font-size:clamp(6.5px,.82vw,9.5px);color:#0F2A55;font-weight:700;letter-spacing:.02em;white-space:nowrap}
+.cert-wf{display:flex!important;align-items:center!important;gap:8px!important;
+  font-size:clamp(9px,1.1vw,13px)!important;color:#8C1D2C!important;font-weight:800!important;line-height:1.2}
+.cert-wf img{width:clamp(24px,2.5vw,34px)!important;height:auto!important}
+.cert-qr{width:clamp(50px,5.2vw,70px)!important;height:clamp(50px,5.2vw,70px)!important}
+.cert-stamp{width:clamp(62px,6.6vw,92px)!important;height:clamp(62px,6.6vw,92px)!important;
+  font-size:clamp(6px,.78vw,9px)!important}
+.cert-stamp b{font-size:clamp(8px,1.1vw,13px)!important}
+.cert-found{margin-top:6px!important;font-size:clamp(6.5px,.8vw,9px)!important}
+@media (max-width:620px){
+  .cert-foot{grid-template-columns:1fr 1fr!important;justify-items:center!important;row-gap:14px!important}
+  .cert-iso img{width:56px!important}
+  .cert-iso span{font-size:9px}
+  .cert-wf{grid-column:1/-1!important;justify-self:center!important}
+  .cert-wf img{width:30px!important}
+  .cert-qr{width:64px!important;height:64px!important}
+  .cert-stamp{width:76px!important;height:76px!important}
+}
