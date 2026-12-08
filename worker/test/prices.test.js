@@ -9,7 +9,7 @@ test("prices: confirmed programs resolve from programs.json (no hardcoded prices
   assert.equal(getPrice(programs, "pmp", "self").priceSar, 600);
   assert.equal(getPrice(programs, "mba", "live").priceSar, 5000);
   assert.equal(getPrice(programs, "aphri", "self").priceSar, 1700);
-  assert.equal(getPrice(programs, "rmp", "live").priceSar, 3000);
+  assert.equal(getPrice(programs, "rmp", "live").priceSar, 1250);
   assert.equal(getProgram(programs, "nope"), null);
 });
 
@@ -18,7 +18,7 @@ test("prices: install plan is 20% now / 80% later from the file", () => {
   assert.deepEqual(computeAmount(programs, "pmp", "self", "install"), { total: 600, now: 120, later: 480 });
   assert.deepEqual(computeAmount(programs, "mba", "live", "install"), { total: 5000, now: 1000, later: 4000 });
   assert.deepEqual(computeAmount(programs, "aphri", "self", "install"), { total: 1700, now: 340, later: 1360 });
-  assert.deepEqual(computeAmount(programs, "rmp", "live", "install"), { total: 3000, now: 600, later: 2400 });
+  assert.deepEqual(computeAmount(programs, "rmp", "live", "install"), { total: 1250, now: 250, later: 1000 });
 });
 
 test("prices: full plan charges 100% now", () => {

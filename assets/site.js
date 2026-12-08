@@ -36,13 +36,13 @@ document.addEventListener('DOMContentLoaded',()=>{
        pricing-page prices (SAR). The inline PROGRAMS below is a verbatim
        fallback copy, used only if the JSON cannot be fetched (e.g. file://
        or a blocked request). Keep it in sync with assets/data/programs.json.
-       Confirmed: MBA 5000, aPHRi 1700, RMP 3000, PMP Live 1150 / Self 600
+       Confirmed: MBA 5000, aPHRi 1700, RMP 1250, PMP Live 1150 / Self 600
        (PMP modes are owner-confirmed 2026-12-08; they were a flagged
        assumption in the Package 0 report).
        null = price to be determined before payment. 0 = confirmed free
        (Risk Workshop, owner decision 2026-12-08, A4 closed) — show
        «مجانًا», never «0 ر.س». */
-    let PROGRAMS={mba:5000,aphri:1700,rmp:3000,'pmp-live':1150,'pmp-self':600,grcp:null,phri:null,'project-management':null,'risk-management':null,'risk-management-workshop':0,'business-administration':null,'marketing-management':null,'quality-management':null,'human-resources-management':null,'supply-chain-management':null,'financial-management':null,'strategic-planning':null,'occupational-safety-health':null,'public-relations':null,'administrative-leadership':null,'organizational-behavior':null,'diplomatic-relations':null,'international-law':null,tot:null,'family-counseling':null,'mental-health':null,'behavior-modification':null,'job-interview-skills':null};
+    let PROGRAMS={mba:5000,aphri:1700,rmp:1250,'pmp-live':1150,'pmp-self':600,grcp:null,phri:null,'project-management':null,'risk-management':null,'risk-management-workshop':0,'business-administration':null,'marketing-management':null,'quality-management':null,'human-resources-management':null,'supply-chain-management':null,'financial-management':null,'strategic-planning':null,'occupational-safety-health':null,'public-relations':null,'administrative-leadership':null,'organizational-behavior':null,'diplomatic-relations':null,'international-law':null,tot:null,'family-counseling':null,'mental-health':null,'behavior-modification':null,'job-interview-skills':null};
     /* Load programs.json and re-apply: the JSON wins when it loads; the
        fallback above already holds identical values, so totals never flicker
        and the ?p= tests stay deterministic. Only keys already in the
@@ -133,7 +133,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 document.addEventListener('DOMContentLoaded',()=>{
   const rf=document.querySelector('#regForm');
   if(!rf)return;
-  let PROGRAMS={mba:5000,aphri:1700,rmp:3000,'pmp-live':1150,'pmp-self':600,grcp:null,phri:null,'project-management':null,'risk-management':null,'risk-management-workshop':0,'business-administration':null,'marketing-management':null,'quality-management':null,'human-resources-management':null,'supply-chain-management':null,'financial-management':null,'strategic-planning':null,'occupational-safety-health':null,'public-relations':null,'administrative-leadership':null,'organizational-behavior':null,'diplomatic-relations':null,'international-law':null,tot:null,'family-counseling':null,'mental-health':null,'behavior-modification':null,'job-interview-skills':null};
+  let PROGRAMS={mba:5000,aphri:1700,rmp:1250,'pmp-live':1150,'pmp-self':600,grcp:null,phri:null,'project-management':null,'risk-management':null,'risk-management-workshop':0,'business-administration':null,'marketing-management':null,'quality-management':null,'human-resources-management':null,'supply-chain-management':null,'financial-management':null,'strategic-planning':null,'occupational-safety-health':null,'public-relations':null,'administrative-leadership':null,'organizational-behavior':null,'diplomatic-relations':null,'international-law':null,tot:null,'family-counseling':null,'mental-health':null,'behavior-modification':null,'job-interview-skills':null};
   const loadProgramsJSON=async()=>{
     try{
       if(!MASAR_SITE_SRC)return;
