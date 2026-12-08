@@ -1,0 +1,28 @@
+# .dev.vars.example — TEMPLATE ONLY. Placeholders, never real values.
+# Copy to .dev.vars (NEVER commit .dev.vars — it is gitignored) and fill
+# in the STAGING values from your Fawaterk staging account at
+# https://staging.fawaterk.com. For local `wrangler dev` only.
+# For a deployed Worker, set these as secrets instead:
+#   wrangler secret put FAWATERK_CLIENT_ID
+#   wrangler secret put FAWATERK_CLIENT_SECRET
+#   wrangler secret put FAWATERK_WEBHOOK_SECRET
+# NEVER use the live (app.fawaterk.com) key here. Staging only, no real
+# transactions. FAWATERK_BASE_URL defaults to staging in wrangler.toml;
+# FAWATERK_MOCK must be "0" for staging (mock mode is local-dev only).
+
+# OAuth client ID for API v3.
+# Where: staging dashboard -> Integrations -> OAuth client credentials.
+# (If API v3 is not enabled on the account, ask the Fawaterk account
+# manager to enable it and issue the OAuth client credentials.)
+FAWATERK_CLIENT_ID=PASTE_STAGING_CLIENT_ID_HERE
+
+# OAuth client secret for API v3 (same place as the client ID above).
+FAWATERK_CLIENT_SECRET=PASTE_STAGING_CLIENT_SECRET_HERE
+
+# Webhook HMAC secret — this is the Fawaterk VENDOR API KEY, not the
+# OAuth client secret. The Worker uses it to verify webhook signatures
+# (HMAC-SHA256 over InvoiceId/InvoiceKey/PaymentMethod, or the v3
+# TransactionId/TransactionKey/PaymentMethod form).
+# Where: staging dashboard -> Integrations -> Fawaterak -> Get API Key
+# (shown as "API Key"; generate one first if none exists).
+FAWATERK_WEBHOOK_SECRET=PASTE_STAGING_VENDOR_API_KEY_HERE

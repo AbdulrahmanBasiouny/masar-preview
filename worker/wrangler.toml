@@ -1,0 +1,27 @@
+# Cloudflare Worker configuration for the Masar Preview backend.
+# NO secrets in this file. Secrets are set only via `wrangler secret put`
+# (or the Cloudflare dashboard) — see README.md for the variable NAMES.
+name = "masar-preview-worker"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+# D1 database binding (create first: wrangler d1 create masar-preview-db,
+# then paste its database_id here — the id is not a secret, but do not
+# commit a live id until the owner approves deployment).
+[[d1_databases]]
+binding = "DB"
+database_name = "masar-preview-db"
+database_id = "REPLACE-WITH-D1-DATABASE-ID"
+
+# KV is NOT required: sessions live in D1. This binding is optional and
+# unused by the current code; uncomment only if a KV use is approved later.
+# [[kv_namespaces]]
+# binding = "SESSIONS"
+# id = "REPLACE-WITH-KV-NAMESPACE-ID"
+
+[vars]
+# Staging by default. Production only after staging verification + owner approval.
+FAWATERK_BASE_URL = "https://staging.fawaterk.com"
+# Local-dev mock mode: "0" (default, real Fawaterk calls) or "1" (fake
+# payment URL, no network). Never "1" in production.
+FAWATERK_MOCK = "0"

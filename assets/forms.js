@@ -81,7 +81,7 @@
     if (!f || f.tagName !== 'FORM') return;
     if (!validate(f)) { e.preventDefault(); e.stopImmediatePropagation(); return; }
     var btn = f.querySelector('button[type=submit]');
-    if (btn && !btn.dataset.busy) {
+    if (f.id !== 'verifyForm' && btn && !btn.dataset.busy) {
       btn.dataset.busy = '1';
       btn.dataset.label = btn.textContent;
       btn.textContent = 'جارٍ الإرسال…';

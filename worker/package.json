@@ -1,0 +1,1 @@
+{"description":"Cloudflare Worker backend for the Masar Preview commercial site (local code only — not deployed).","name":"masar-preview-worker","private":true,"scripts":{"test":"node --test test/*.test.js"},"type":"module","version":"0.1.0"}

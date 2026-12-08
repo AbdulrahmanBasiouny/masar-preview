@@ -1,0 +1,28 @@
+/* Package 2: mode cards (Live / Self) on program pages + rich catalog cards.
+   Reuses the site palette (white cards on light sections, navy ink). */
+.modegrid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:640px){.modegrid{grid-template-columns:1fr}}
+.modecard{background:#fff;border:1px solid #E3EAF6;border-radius:20px;padding:26px;box-shadow:0 10px 26px rgba(15,42,85,.07)}
+.modecard h3{margin:0 0 8px;color:#0F2A55}
+.modecard p{margin:0 0 10px}
+.modecard .modeprice{font-size:26px;font-weight:900;color:#0F2A55;margin:14px 0 4px}
+.modecard .modeprice small{font-size:14px;font-weight:700;color:#5A6B8C}
+.modecard .modesplit{font-size:14px;color:#33415E}
+.modecard .modesplit b{color:#0F2A55}
+.modesched{background:#F2F7FF;border:1px dashed #B9D2F5;border-radius:12px;padding:10px 12px;font-size:14px;color:#33415E}
+.modesched b{color:#0F2A55}
+.modecard .mbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.modecard .mbtns .btn{flex:1 1 auto;justify-content:center;white-space:nowrap}
+/* Rich catalog cards (programs.html): per-mode price rows + register row. */
+.pcard h3 a{color:inherit;text-decoration:none}
+.pmode{margin:4px 0 12px;border-top:1px solid #E3EAF6}
+.pmode>div{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #E3EAF6;font-size:14px}
+.pmode>div span{color:#33415E}
+.pmode>div b{color:#0F2A55;font-size:16px;white-space:nowrap}
+.preg{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.preg .btn{flex:1 1 auto;justify-content:center;padding:10px 14px;font-size:14px;width:auto;white-space:nowrap}
+.preg .pgo{align-self:center}
+/* Catalog section blocks (the three live-site sections). */
+.csec{margin-top:34px}
+.csec>h2{margin:0 0 6px;color:#0F2A55}
+.csec>.lead{margin:0 0 18px;color:#33415E}

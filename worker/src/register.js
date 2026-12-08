@@ -1,0 +1,187 @@
+// register.js — POST /api/register + POST /api/lead.
+// Registration: validates, looks the program up in programs.json, rejects
+// TBD programs (400, "price to be determined before payment"), handles the
+// free program (amount 0, status "free"), otherwise stores a registration
+// with the total amount from programs.json (plan defaults to "install").
+// No email is sent. No CRM write happens. The CRM payload is prepared via
+// crm.js and the forward stub is NOT called; crm_forward='not-connected'.
+//
+// ONE REGISTRATION PER TRAINEE+PROGRAM+MODE: a second POST /api/register
+// for the same trainee (or same email while anonymous) + program + mode
+// returns the EXISTING registration (201, reused: true) instead of a
+// second row — the same rule POST /api/pay/create uses, so one journey
+// produces exactly one registration. (Front-end contract: register.html
+// treats any non-201 as an error, so the reuse response is 201.)
+//
+// FREE PROGRAMS: a free registration creates the ACTIVE enrolment right
+// here when the caller is logged in (previously only the free path of
+// POST /api/pay/create did, so a register-only journey showed no
+// enrolment). POST /api/pay/create's free path is idempotent against
+// this — it reuses the registration and the enrolment.
+//
+// Lead (POST /api/lead): for the TBD programs only. A lead is a request to
+// be notified when the price is set — it invents no price and blocks no
+// payment. A program with a confirmed price (or free) is rejected with an
+// error directing the caller to register instead.
+
+import { dbInsert, isUniqueViolation } from "./db.js";
+import { computeAmount, getProgram, isFree, isTBD } from "./prices.js";
+import { formatRegistrationForCRM } from "./crm.js";
+import { errorResponse, generateReference, jsonResponse, nowIso, randomId } from "./util.js";
+import { sanitizeMarketerId, validateLead, validateRegistration } from "./validation.js";
+import { optionalAuthenticate } from "./auth.js";
+import { buildRegistration, ensureEnrolment, findRegistration, linkRegistrationToTrainee } from "./registrations.js";
+
+async function readJson(request) {
+  try {
+    return await request.json();
+  } catch {
+    return null;
+  }
+}
+
+function registrationResponse(registration, amount, reused = false) {
+  return {
+    reference: registration.reference,
+    status: registration.status,
+    amountSar: registration.amount_sar,
+    totalSar: amount.total,
+    firstPaymentSar: amount.now,
+    remainingSar: amount.later,
+    plan: registration.plan,
+    programSlug: registration.program_slug,
+    mode: registration.mode,
+    ...(reused ? { reused: true } : {}),
+  };
+}
+
+export async function handleRegister(request, env, programs) {
+  const body = await readJson(request);
+  if (!body || typeof body !== "object") return errorResponse(400, "invalid_json");
+  const errors = validateRegistration(body);
+  if (errors.length) return jsonResponse({ error: "validation_failed", errors }, 400);
+
+  // Optional auth: if a Bearer token is supplied it must be valid, and a
+  // valid session links the registration to that trainee (dashboard).
+  let trainee = null;
+  try {
+    trainee = await optionalAuthenticate(request, env);
+  } catch (e) {
+    return errorResponse(e.status || 401, "unauthorized");
+  }
+
+  const mode = body.mode || "live";
+  const plan = body.plan || "install";
+  const program = getProgram(programs, body.programSlug);
+  if (!program) return errorResponse(404, "program_not_found", `unknown program: ${body.programSlug}`);
+  if (isTBD(programs, body.programSlug, mode)) {
+    return errorResponse(400, "price_not_determined", "price to be determined before payment");
+  }
+  let amount;
+  try {
+    amount = computeAmount(programs, body.programSlug, mode, plan);
+  } catch (e) {
+    if (e.code === "TBD") return errorResponse(400, "price_not_determined", "price to be determined before payment");
+    return errorResponse(400, "invalid_plan");
+  }
+
+  const free = isFree(programs, body.programSlug, mode);
+  const email = body.email.trim().toLowerCase();
+
+  // ---- Reuse: one registration per trainee/email + program + mode.
+  let registration = await findRegistration(env, {
+    traineeId: trainee ? trainee.id : null,
+    email,
+    programSlug: body.programSlug,
+    mode,
+  });
+  if (registration) {
+    registration = await linkRegistrationToTrainee(env, registration, trainee ? trainee.id : null);
+    // A free re-registration still grants the enrolment if it is missing
+    // (e.g. the first call was anonymous and this one is logged in).
+    if (free && trainee) {
+      await ensureEnrolment(env, { traineeId: trainee.id, programSlug: body.programSlug, mode, source: "free" });
+    }
+    return jsonResponse(registrationResponse(registration, amount, true), 201);
+  }
+
+  registration = buildRegistration({
+    reference: generateReference("REG"),
+    traineeId: trainee ? trainee.id : null,
+    name: body.name,
+    phone: body.phone,
+    email,
+    programSlug: body.programSlug,
+    mode,
+    marketerId: sanitizeMarketerId(body.marketerId),
+    amountSar: amount.total,
+    plan,
+    status: free ? "free" : "pending",
+  });
+  try {
+    await dbInsert(env.DB, "registrations", registration);
+  } catch (e) {
+    if (isUniqueViolation(e)) {
+      // Concurrent double-submit: the other call won the insert.
+      const existing = await findRegistration(env, {
+        traineeId: trainee ? trainee.id : null,
+        email,
+        programSlug: body.programSlug,
+        mode,
+      });
+      if (existing) {
+        if (free && trainee) {
+          await ensureEnrolment(env, { traineeId: trainee.id, programSlug: body.programSlug, mode, source: "free" });
+        }
+        return jsonResponse(registrationResponse(existing, amount, true), 201);
+      }
+    }
+    throw e;
+  }
+
+  // Free program: enrolment is created HERE (not only by pay/create).
+  if (free && trainee) {
+    await ensureEnrolment(env, { traineeId: trainee.id, programSlug: body.programSlug, mode, source: "free" });
+  }
+
+  // CRM payload is PREPARED only — forwardToCRM is NOT called (not connected).
+  const crmPayload = formatRegistrationForCRM(registration);
+  void crmPayload;
+
+  return jsonResponse(registrationResponse(registration, amount, false), 201);
+}
+
+export async function handleLead(request, env, programs) {
+  const body = await readJson(request);
+  if (!body || typeof body !== "object") return errorResponse(400, "invalid_json");
+  const errors = validateLead(body);
+  if (errors.length) return jsonResponse({ error: "validation_failed", errors }, 400);
+  const program = getProgram(programs, body.programSlug);
+  if (!program) return errorResponse(404, "program_not_found", `unknown program: ${body.programSlug}`);
+  // Leads are ONLY for TBD programs. Confirmed-price and free programs
+  // must go through registration instead. A lead has no mode, so the
+  // program counts as TBD only when BOTH modes are TBD.
+  if (!isTBD(programs, body.programSlug, "live") || !isTBD(programs, body.programSlug, "self")) {
+    return errorResponse(
+      400,
+      "program_has_price",
+      "this program already has a confirmed price — please register instead of leaving a lead",
+    );
+  }
+  const lead = {
+    id: randomId(),
+    reference: generateReference("LEAD"),
+    name: body.name.trim(),
+    phone: body.phone.trim(),
+    email: body.email.trim().toLowerCase(),
+    program_slug: body.programSlug,
+    // Free-text note from checkout/register (stored verbatim, may be
+    // null when the caller sent none — the column is added in
+    // migration 0003 and is nullable, so old rows stay valid).
+    notes: typeof body.notes === "string" && body.notes.trim() !== "" ? body.notes.trim().slice(0, 1000) : null,
+    notified: 0,
+    created_at: nowIso(),
+  };
+  await dbInsert(env.DB, "leads", lead);
+  return jsonResponse({ reference: lead.reference, status: "lead", programSlug: body.programSlug }, 201);
+}

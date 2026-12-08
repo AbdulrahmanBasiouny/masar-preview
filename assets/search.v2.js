@@ -22,7 +22,7 @@
     var t = (input.value || '').trim().toLowerCase();
     if (!t) { res.innerHTML = ''; return; }
     var hits = (data || []).filter(function (it) {
-      return (it.k || '').indexOf(t) > -1 || it.t.toLowerCase().indexOf(t) > -1;
+      return (it.k || '').toLowerCase().indexOf(t) > -1 || it.t.toLowerCase().indexOf(t) > -1;
     }).slice(0, 9);
     if (!hits.length) { res.innerHTML = '<div class="none">لا نتائج مطابقة. جرّب رمز البرنامج مثل PMP أو GRCP.</div>'; return; }
     res.innerHTML = hits.map(function (it) {
@@ -47,6 +47,13 @@
 
   window.masarSearch = open;
 
+  /* ?q= on direct open: on programs.html the catalogue filters for real;
+     anywhere else the overlay opens with the term. */
+  document.addEventListener('DOMContentLoaded', function () {
+    var q = new URLSearchParams(location.search).get('q');
+    if (q && location.pathname.indexOf('programs.html') === -1) open(q);
+  });
+
   document.addEventListener('click', function (e) {
     var b = e.target.closest ? e.target.closest('.sopen') : null;
     if (b) { e.preventDefault(); open(''); }
@@ -56,7 +63,9 @@
     if (e.target.classList && e.target.classList.contains('hsearch-form')) {
       e.preventDefault();
       var v = e.target.querySelector('input');
-      open(v ? v.value : '');
+      var term = (v ? v.value : '').trim();
+      if (!term) { open(''); return; }
+      location.href = base + 'programs.html?q=' + encodeURIComponent(term);
     }
   });
 

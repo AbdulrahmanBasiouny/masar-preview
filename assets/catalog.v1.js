@@ -30,7 +30,7 @@
     cards.forEach(function (c) {
       var ok = (tr === 'all' || c.getAttribute('data-track') === tr) &&
                priceOk(c) &&
-               (!term || (c.getAttribute('data-search') || '').indexOf(term) > -1);
+               (!term || (c.getAttribute('data-search') || '').toLowerCase().indexOf(term) > -1);
       c.hidden = !ok;
       if (ok) shown.push(c);
     });
@@ -61,5 +61,8 @@
   if (reset) reset.addEventListener('click', function () {
     q.value = ''; track.value = 'all'; price.value = 'all'; sort.value = 'def'; apply();
   });
+  /* ?q= from the site search (or a shared link) filters the catalogue on load. */
+  var qq = new URLSearchParams(location.search).get('q');
+  if (qq) q.value = qq;
   apply();
 })();
