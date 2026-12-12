@@ -29,14 +29,18 @@ function parseWhere(whereSql, params) {
   if (!whereSql) return [];
   const parts = whereSql.split(/\s+AND\s+/i);
   return parts.map((part, i) => {
-    const m = /^\s*([\w.]+)\s*=\s*\?\s*$/.exec(part);
+    const m = /^\s*([\w.]+)\s*(=|<|>)\s*\?\s*$/.exec(part);
     if (!m) throw new Error(`MockD1: unsupported WHERE condition: ${part}`);
-    return { col: m[1].split(".").pop(), value: params[i] };
+    return { col: m[1].split(".").pop(), op: m[2], value: params[i] };
   });
 }
 
 function rowMatches(row, conditions) {
-  return conditions.every(({ col, value }) => row[col] === value);
+  return conditions.every(({ col, op, value }) => {
+    if (op === "<") return row[col] < value;
+    if (op === ">") return row[col] > value;
+    return row[col] === value;
+  });
 }
 
 // Single-column UNIQUE constraints from the real schema.
@@ -113,6 +117,35 @@ export class MockD1 {
   // unsupported SQL or UNIQUE violations (async run() turns it into a
   // rejected promise, exactly like real D1).
   _runSync(text, params) {
+    // Atomic counter upsert (rate_limits, migration 0005): mirrors the
+    // SQLite/D1 statement
+    //   INSERT INTO t (cols) VALUES (?, ?, 1)
+    //   ON CONFLICT(a, b) DO UPDATE SET count = count + 1 RETURNING count
+    // Synchronous here, so concurrent callers cannot interleave inside
+    // the increment — the same atomicity the single statement gives on D1.
+    const upsert = /^INSERT INTO (\w+) \(([^)]+)\) VALUES \(([^)]+)\) ON CONFLICT\(([^)]+)\) DO UPDATE SET (\w+) = \5 \+ 1 RETURNING (\w+)$/i.exec(text);
+    if (upsert) {
+      const [, table, colsSql, valsSql, conflictSql, incCol, retCol] = upsert;
+      const cols = colsSql.split(",").map((c) => c.trim());
+      const vals = valsSql.split(",").map((v) => v.trim());
+      let p = 0;
+      const row = {};
+      cols.forEach((c, i) => { row[c] = vals[i] === "?" ? params[p++] : Number(vals[i]); });
+      const conflictCols = conflictSql.split(",").map((c) => c.trim());
+      const t = this._table(table);
+      let existing = null;
+      for (const r of t.values()) {
+        if (conflictCols.every((c) => r[c] === row[c])) { existing = r; break; }
+      }
+      if (existing) {
+        existing[incCol] = (existing[incCol] || 0) + 1;
+        return { success: true, meta: { changes: 1 }, _returning: { [retCol]: existing[incCol] } };
+      }
+      const key = conflictCols.map((c) => row[c]).join("|");
+      if (!t.has(key)) this.order.get(table).push(key);
+      t.set(key, structuredClone(row));
+      return { success: true, meta: { changes: 1 }, _returning: { [retCol]: row[retCol] } };
+    }
     const insert = /^INSERT INTO (\w+) \(([^)]+)\) VALUES \(([^)]+)\)$/i.exec(text);
     if (insert) {
       const [, table, colsSql] = insert;
@@ -209,6 +242,10 @@ export class MockD1 {
             return { results: rows };
           },
           async first() {
+            if (/ON CONFLICT/i.test(text)) {
+              const res = self._runSync(text, params);
+              return res._returning ?? null;
+            }
             const res = await this.all();
             return res.results[0] ?? null;
           },

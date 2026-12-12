@@ -19,16 +19,23 @@
 // enrolment). POST /api/pay/create's free path is idempotent against
 // this — it reuses the registration and the enrolment.
 //
-// Lead (POST /api/lead): for the TBD programs only. A lead is a request to
-// be notified when the price is set — it invents no price and blocks no
-// payment. A program with a confirmed price (or free) is rejected with an
-// error directing the caller to register instead.
+// Lead (POST /api/lead): two kinds share the leads table.
+// 1. TBD price-notification lead (no source): for the TBD programs only.
+//    A lead is a request to be notified when the price is set — it
+//    invents no price and blocks no payment. A program with a confirmed
+//    price (or free) is rejected with an error directing the caller to
+//    register instead.
+// 2. Contact/corporate inquiry (source "contact" | "corporate", from
+//    contact.html / for-companies.html): a general inquiry with a
+//    required message (stored in notes). It may name any program —
+//    priced, free, TBD — or none at all (program_slug NULL).
 
 import { dbInsert, isUniqueViolation } from "./db.js";
 import { computeAmount, getProgram, isFree, isTBD } from "./prices.js";
 import { formatRegistrationForCRM } from "./crm.js";
 import { errorResponse, generateReference, jsonResponse, nowIso, randomId } from "./util.js";
 import { sanitizeMarketerId, validateLead, validateRegistration } from "./validation.js";
+import { checkLeadRateLimit, clientIp } from "./ratelimit.js";
 import { optionalAuthenticate } from "./auth.js";
 import { buildRegistration, ensureEnrolment, findRegistration, linkRegistrationToTrainee } from "./registrations.js";
 
@@ -156,16 +163,35 @@ export async function handleLead(request, env, programs) {
   if (!body || typeof body !== "object") return errorResponse(400, "invalid_json");
   const errors = validateLead(body);
   if (errors.length) return jsonResponse({ error: "validation_failed", errors }, 400);
-  const program = getProgram(programs, body.programSlug);
-  if (!program) return errorResponse(404, "program_not_found", `unknown program: ${body.programSlug}`);
-  // Leads are ONLY for TBD programs. Confirmed-price and free programs
-  // must go through registration instead. A lead has no mode, so the
-  // program counts as TBD only when BOTH modes are TBD.
-  if (!isTBD(programs, body.programSlug, "live") || !isTBD(programs, body.programSlug, "self")) {
+  const source = body.source === "contact" || body.source === "corporate" ? body.source : null;
+  const slug = typeof body.programSlug === "string" && body.programSlug.trim() !== "" ? body.programSlug.trim() : null;
+  if (slug) {
+    const program = getProgram(programs, slug);
+    if (!program) return errorResponse(404, "program_not_found", `unknown program: ${slug}`);
+    // Price-notification leads are ONLY for TBD programs. Confirmed-price
+    // and free programs must go through registration instead. A lead has
+    // no mode, so the program counts as TBD only when BOTH modes are TBD.
+    // Contact/corporate inquiries skip this check: asking about a priced
+    // program is a legitimate inquiry, not a price-notification lead.
+    if (!source && (!isTBD(programs, slug, "live") || !isTBD(programs, slug, "self"))) {
+      return errorResponse(
+        400,
+        "program_has_price",
+        "this program already has a confirmed price — please register instead of leaving a lead",
+      );
+    }
+  }
+  // Spam guard (D1 fixed-window counters, migration 0005): counts only
+  // would-be-accepted leads — validation/program failures above do not
+  // consume quota, and a denied attempt inserts nothing (429 +
+  // Retry-After). Limits configurable via LEAD_RATE_LIMIT_* env vars.
+  const rate = await checkLeadRateLimit(env, { ip: clientIp(request), email: body.email });
+  if (!rate.allowed) {
     return errorResponse(
-      400,
-      "program_has_price",
-      "this program already has a confirmed price — please register instead of leaving a lead",
+      429,
+      "rate_limited",
+      "too many requests — please wait a little and try again, or contact us directly",
+      { "retry-after": String(rate.retryAfterSec) },
     );
   }
   const lead = {
@@ -174,14 +200,19 @@ export async function handleLead(request, env, programs) {
     name: body.name.trim(),
     phone: body.phone.trim(),
     email: body.email.trim().toLowerCase(),
-    program_slug: body.programSlug,
-    // Free-text note from checkout/register (stored verbatim, may be
-    // null when the caller sent none — the column is added in
-    // migration 0003 and is nullable, so old rows stay valid).
+    program_slug: slug,
+    // Free-text note from checkout/register, or the inquiry message from
+    // contact/corporate (stored verbatim, may be null when the caller
+    // sent none — the column is added in migration 0003 and is nullable,
+    // so old rows stay valid). Source is migration 0004, also nullable.
     notes: typeof body.notes === "string" && body.notes.trim() !== "" ? body.notes.trim().slice(0, 1000) : null,
+    source,
     notified: 0,
     created_at: nowIso(),
   };
   await dbInsert(env.DB, "leads", lead);
-  return jsonResponse({ reference: lead.reference, status: "lead", programSlug: body.programSlug }, 201);
+  return jsonResponse(
+    { reference: lead.reference, status: "lead", programSlug: slug, ...(source ? { source } : {}) },
+    201,
+  );
 }

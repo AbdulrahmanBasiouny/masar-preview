@@ -138,14 +138,50 @@ export function validateLead(body = {}) {
     const e = fn();
     if (e) errors.push(e);
   }
-  const slugErr = validateProgramSlug(body.programSlug);
-  if (slugErr) errors.push(slugErr);
+  // Contact/corporate inquiries (source set) may name any program or
+  // none at all; TBD price-notification leads must name their program.
+  const isInquiry = body.source === "contact" || body.source === "corporate";
+  if (body.source !== undefined && body.source !== null && !isInquiry) {
+    errors.push({ field: "source", message: 'source must be "contact" or "corporate"' });
+  }
+  if (isInquiry) {
+    if (body.programSlug !== undefined && body.programSlug !== null && body.programSlug !== "") {
+      const slugErr = validateProgramSlug(body.programSlug);
+      if (slugErr) errors.push(slugErr);
+    }
+  } else {
+    const slugErr = validateProgramSlug(body.programSlug);
+    if (slugErr) errors.push(slugErr);
+  }
   // Optional free-text note from checkout/register (e.g. "I want the
   // live mode / call me in the evening"). Stored verbatim, max 1000.
   if (body.notes !== undefined && body.notes !== null && typeof body.notes !== "string") {
     errors.push({ field: "notes", message: "notes must be a string" });
   } else if (typeof body.notes === "string" && body.notes.length > 1000) {
     errors.push({ field: "notes", message: "notes must be at most 1000 characters" });
+  }
+  if (isInquiry && (typeof body.notes !== "string" || body.notes.trim() === "")) {
+    errors.push({ field: "notes", message: "message is required" });
+  }
+  return errors;
+}
+
+export function validateProfileUpdate(body = {}) {
+  const errors = [];
+  if (!isPlainObject(body)) return [{ field: "body", message: "request body must be a JSON object" }];
+  const hasName = body.name !== undefined;
+  const hasPhone = body.phone !== undefined;
+  if (!hasName && !hasPhone) {
+    errors.push({ field: "body", message: "nothing to update: send name and/or phone" });
+    return errors;
+  }
+  if (hasName) {
+    const e = validateName(body.name);
+    if (e) errors.push(e);
+  }
+  if (hasPhone) {
+    const e = validatePhone(body.phone);
+    if (e) errors.push(e);
   }
   return errors;
 }

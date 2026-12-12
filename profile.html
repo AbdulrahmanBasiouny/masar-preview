@@ -32,15 +32,15 @@
     <form id="profileForm" class="form" novalidate style="margin-top:22px">
       <h3 style="margin-bottom:6px">تعديل البيانات</h3>
       <div><label for="profileName">الاسم الكامل</label><input id="profileName" name="fullName" type="text" required placeholder="اسمك كما في الهوية"></div>
-      <div><label for="profileEmail">البريد الإلكتروني</label><input id="profileEmail" name="email" type="email" required placeholder="name@example.com"></div>
+      <div><label for="profileEmail">البريد الإلكتروني</label><input id="profileEmail" name="email" type="email" readonly placeholder="name@example.com"></div>
       <div><label for="profilePhone">الجوال</label><input id="profilePhone" name="phone" type="tel" placeholder="05xxxxxxxx" inputmode="tel"></div>
       <button class="btn p" type="submit">حفظ التعديلات</button>
-      <p class="note">تعديل بياناتك (الاسم والبريد والجوال) غير متاح من هنا بعد — لا توجد واجهة تحديث للملف الشخصي في هذه النسخة. بياناتك المعروضة أعلاه هي بيانات حسابك الحقيقية، وإن أردت تعديل أيٍّ منها راسل فريق مسار عبر <a href="contact.html">نموذج التواصل</a> وسيُحدِثها لك.</p>
+      <p class="note">يمكنك تعديل الاسم والجوال من هنا ويُحفظان في حسابك فورًا. البريد الإلكتروني هو وسيلة دخولك ولا يتغير من هنا؛ لتغييره راسل فريق مسار عبر <a href="contact.html">نموذج التواصل</a>.</p>
     </form>
     <div id="profileSaved" hidden>
-      <span class="testbadge">تنبيه</span>
-      <h3 style="margin:16px 0 8px">التعديل غير متاح بعد</h3>
-      <p style="margin-top:10px">تعديل بياناتك غير متاح من هنا بعد — لا توجد واجهة تحديث للملف الشخصي في هذه النسخة، ولم يُحفظ أي تعديل. بياناتك المعروضة هي بيانات حسابك الحقيقية، وإن أردت تعديل أيٍّ منها راسل فريق مسار عبر <a href="contact.html">نموذج التواصل</a> وسيُحدِثها لك.</p>
+      <span class="testbadge">تم الحفظ</span>
+      <h3 style="margin:16px 0 8px">تم حفظ تعديلاتك</h3>
+      <p style="margin-top:10px">بياناتك المحدّثة محفوظة في حسابك الآن: الاسم والجوال كما يظهران أعلاه.</p>
       <p style="margin-top:18px"><a class="btn p" href="dashboard.html">العودة إلى لوحة المتدرب</a> &nbsp; <a class="btn s" href="profile.html">عرض الملف مجددًا</a></p>
     </div>
   </div>

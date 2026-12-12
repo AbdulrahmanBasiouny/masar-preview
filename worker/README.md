@@ -1,17 +1,22 @@
 # Masar Preview — Cloudflare Worker backend
 
-Local, tested code only. **Not deployed, not committed by the builder, no
-live site / DB / payment gateway touched.** The Worker is additive: no
-existing preview file outside `worker/` was modified.
+Local, tested code only. **Not deployed; no live site / DB / payment
+gateway touched.** Development happens on the `dev/safe-fixes` branch
+(push held pending owner approval). The static preview pages are
+connected to these APIs locally via `assets/api.v1.js` (registration,
+checkout lead panel, contact/corporate inquiries, dashboard, profile);
+nothing is published live.
 
 ## What it is
 
 A Cloudflare Worker (D1 database) that turns the preview's simulated flows
 into real, tested server-side APIs — registration, trainee auth, Fawaterk
-payment (API v3), leads for TBD programs, an ownership-enforced
-dashboard, and single, individually-approved admin grants of study
-access. It does **not** write to the CRM, and does **not** send email.
-Those are separate, blocked steps (see "What is blocked" below).
+payment (API v3), leads for TBD programs, contact/corporate inquiries,
+profile editing, D1-backed rate limiting on the public lead endpoint, an
+ownership-enforced dashboard, and single, individually-approved admin
+grants of study access. It does **not** write to the CRM, and does **not**
+send email. Those are separate, blocked steps (see "What is blocked"
+below).
 
 Prices come from one source of truth: `assets/data/programs.json`.
 No price is duplicated in code. Price logic lives in one pure module,
@@ -43,8 +48,9 @@ worker/
   src/prices.js          pure price logic (takes programs.json data as a parameter)
   src/validation.js      name / phone / email / password validation; marketer-id sanitising
   src/db.js              thin D1 wrapper (prepare/bind/run/all/first)
-  src/register.js        POST /api/register, POST /api/lead
-  src/auth.js            auth handlers + PBKDF2 + sessions + /api/me/* dashboard
+  src/register.js        POST /api/register, POST /api/lead (TBD leads + contact/corporate inquiries)
+  src/ratelimit.js       D1 fixed-window rate limiting for POST /api/lead (IP + email buckets)
+  src/auth.js            auth handlers + PBKDF2 + sessions + /api/me/* dashboard + profile update
   src/pay.js             POST /api/pay/create, POST /api/pay/webhook
   src/fawaterk.js        Fawaterk API v3 client + webhook HMAC verify + mock mode
   src/reconcile.js       POST /api/admin/reconcile (lost-webhook recovery)
@@ -59,6 +65,8 @@ worker/
   migrations/0001_init.sql   D1 schema
   migrations/0002_refunds_audit.sql   refunds + audit_log + uniqueness indexes
   migrations/0003_grants_lead_notes.sql   grants table + leads.notes column
+  migrations/0004_lead_source.sql   leads.source column (contact/corporate inquiries)
+  migrations/0005_rate_limits.sql   rate_limits fixed-window counters
   test/                  one test file per area (Node built-in runner)
 ```
 
@@ -68,7 +76,7 @@ worker/
 |---|---|---|---|
 | GET | `/api/health` | — | `{ok:true}` |
 | POST | `/api/register` | optional | `{name, phone, email, programSlug, mode, marketerId?, plan?}` → 201 `{reference, status, amountSar, totalSar, firstPaymentSar, remainingSar, plan, programSlug, mode}`. TBD → 400 `price_not_determined`. Unknown program → 404. Free → status `free`, amount 0. **Reuses** the existing registration for the same trainee/email + program + mode (201, `reused: true`) — never a second row. A free registration creates the ACTIVE enrolment immediately when logged in. |
-| POST | `/api/lead` | — | TBD programs **only**. `{name, phone, email, programSlug}` → 201 `{reference, status:"lead", programSlug}`. Confirmed/free program → 400 `program_has_price` (register instead). |
+| POST | `/api/lead` | — | Two kinds share the `leads` table. **TBD lead** (no `source`): TBD programs **only**, `{name, phone, email, programSlug, notes?}` → 201 `{reference, status:"lead", programSlug}`; confirmed/free program → 400 `program_has_price`. **Contact/corporate inquiry** (`source:"contact"\|"corporate"`, from contact.html / for-companies.html): message required (`notes`, ≤1000 chars), `programSlug` optional (any known program or none), priced programs accepted → 201 with `source`. Rate-limited (see "Rate limiting"): over limit → 429 `rate_limited` + `Retry-After`, nothing inserted. |
 | POST | `/api/auth/register` | — | `{name, phone, email, password}` → 201 trainee profile (never the hash). Duplicate email → 409. |
 | POST | `/api/auth/login` | — | `{email, password}` → `{token, trainee}`. Wrong password → 401. A hash stored at fewer than 600,000 PBKDF2 iterations is upgraded to 600,000 on successful login. |
 | POST | `/api/auth/logout` | Bearer | Revokes ONLY the session used for this call. Afterwards the token → 401 everywhere. |
@@ -77,6 +85,7 @@ worker/
 | POST | `/api/auth/forgot` | — | Always 200 generic (never reveals whether the email exists). Stores a SHA-256-hashed reset token, 1-hour expiry. Email is **not sent** (stub). |
 | POST | `/api/auth/reset` | — | `{token, newPassword}` → validates hash + expiry + unused, sets the new hash, marks the token used, invalidates all sessions. |
 | GET | `/api/me/dashboard` | Bearer | `{trainee, registrations, orders, enrolments}` for the authenticated trainee only. |
+| POST | `/api/me/profile` | Bearer | `{name?, phone?}` partial update of the signed-in trainee (at least one required, validated server-side) → 200 `{trainee}`. Identity from the session only: `id`/`email`/`password` body fields are ignored, never applied — email is the login identity and is not editable here. Invalid → 400, no token → 401. |
 | GET | `/api/me/registrations` | Bearer | Own registrations only. |
 | GET | `/api/me/orders` | Bearer | Own orders only. |
 | GET | `/api/me/enrolments` | Bearer | Own enrolments only. |
@@ -225,6 +234,27 @@ in the `grants` table (`terms`, `amount_due` + currency, `total_amount`
   (any source) for one trainee+programme+mode — the same entitlement
   reversal a full refund performs, without any money movement.
 
+## Rate limiting
+
+`POST /api/lead` is the only public write endpoint, so it is guarded by
+D1-backed fixed-window counters (`rate_limits` table, migration 0005;
+`src/ratelimit.js`). D1 — never in-memory counters — so limits hold
+across requests and Worker instances. Each attempt increments two
+buckets with a single atomic upsert: `lead:ip:<ip>` (default 10 per
+10 minutes) and `lead:email:<email>` (default 5 per 60 minutes). The
+IP bucket is checked first and short-circuits, so an IP-blocked flood
+does not burn a victim email's quota. Only would-be-accepted leads
+count: validation/program failures do not consume quota. Over limit →
+429 `rate_limited` with a `Retry-After` header; no lead row is
+inserted and the fixed window end does not move. Client IP comes from
+`cf-connecting-ip` (set by Cloudflare in production); `x-forwarded-for`
+is a local/proxy fallback only. Limits are configurable via
+`LEAD_RATE_LIMIT_IP_MAX`, `LEAD_RATE_LIMIT_IP_WINDOW_SEC`,
+`LEAD_RATE_LIMIT_EMAIL_MAX`, `LEAD_RATE_LIMIT_EMAIL_WINDOW_SEC`
+(invalid values fall back to the defaults). Expired windows are
+deleted opportunistically. Cloudflare's native rate-limiting binding
+remains an alternative at deploy time.
+
 ## Environment variables (NAMES only — never values)
 
 Set secrets only via `wrangler secret put <NAME>` (or the Cloudflare
@@ -239,6 +269,7 @@ dashboard). Never put them in `wrangler.toml`, code, tests, or Git.
 | `ADMIN_SECRET` | Operator secret for `POST /api/admin/*` (reconcile, refund, grant, revoke), sent as `Bearer <secret>`. If unset, those endpoints answer 503. No default, no trainee-session path. |
 | `FAWATERK_BASE_URL` | `https://staging.fawaterk.com` (default) or `https://app.fawaterk.com` — a var in `wrangler.toml`, not a secret |
 | `FAWATERK_MOCK` | `0` (default) or `1` (local-dev fake payment URL, no network) — a var, not a secret |
+| `LEAD_RATE_LIMIT_IP_MAX` / `LEAD_RATE_LIMIT_IP_WINDOW_SEC` / `LEAD_RATE_LIMIT_EMAIL_MAX` / `LEAD_RATE_LIMIT_EMAIL_WINDOW_SEC` | Optional `POST /api/lead` rate-limit tuning (defaults 10/600s per IP, 5/3600s per email) — vars, not secrets |
 
 ## Configure wrangler.toml bindings
 
@@ -259,5 +290,4 @@ dashboard). Never put them in `wrangler.toml`, code, tests, or Git.
 | Fawaterk query/reconcile + Fawaterk-side refunds (live) | Needs **staging credentials** (client id/secret for `staging.fawaterk.com`) to confirm (a) `GET /api/v2/getInvoiceData/{invoiceId}` reflects v3-created invoices and its exact `paid`/status values, (b) the webhook timestamp field, and (c) the refund API/endpoint. The query path is built and tested ONLY against the mock client — do not trust reconcile for live orders until staging confirms it. The refund endpoint records refunds in our books; returning money through Fawaterk itself is a separate, unverified step. |
 | CRM write | The CRM has no public API. Needs a new CRM read/write action or import + owner approval. Payloads are formatted in `src/crm.js`; `forwardToCRM` is a stub that returns `not-connected` and is never called. See `CRM_INTEGRATION.md`. |
 | Email sending (reset emails, lead notifications, marketer emails) | No email service is connected. Needs an email service + owner approval. `POST /api/auth/forgot` prepares the reset token only; nothing is sent. |
-| Migration of existing WordPress enrolments | Needs the owner's entitlement decision for the 97 enrolments with no order and the 28 with an unpaid/cancelled/on-hold/draft order. See `MIGRATION_NOTES.md`. Nothing was migrated. |
-| Connecting the preview pages to these APIs | Later step: the APIs exist and are tested, but the static preview pages still use their simulations. Connecting them is a separate, approved change. |
+| Migration of existing WordPress enrolments | Needs the owner's entitlement batch approvals for the 96 enrolments with no order and the 29 with an unpaid/cancelled/on-hold/draft order (corrected figures, 2026-12-08; grant queue prepared: 36 completed Risk Workshop registrations + 6 payment-evidence cases, nothing activated). See `MIGRATION_NOTES.md`. Nothing was migrated. |

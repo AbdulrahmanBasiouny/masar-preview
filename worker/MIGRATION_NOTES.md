@@ -11,24 +11,29 @@ From the Phase 0 / follow-up audit of the live WordPress site:
 
 - **121 users**
 - **131 enrolments**
-- **97 enrolments with no order**
-- **28 enrolments with an unpaid / cancelled / on-hold / draft order**
+- **96 enrolments with no order**
+- **29 enrolments with an unpaid / cancelled / on-hold / draft order**
 
 These counts are **unresolved**: they are audit findings, not a migration
 decision. Do not treat them as migrated, and do not silently resolve them
-in code.
+in code. (Correction, 2026-12-08: order #5840 was re-checked and matches
+a cancelled enrolment, so the figures are 96 + 29, not the earlier
+97 + 28. The grant queue is prepared — 36 completed Risk Workshop
+registrations + 6 payment-evidence cases — but nothing is activated
+without the owner's batch approval after test results.)
 
 ## Entitlement decision (pending the owner)
 
 The Worker denies study access by default (`isEntitled` is true only for
-an `active` enrolment with source `payment` or `free` in its own D1).
+an `active` enrolment with source `payment`, `free` or `grant` in its
+own D1).
 Migrated enrolments would carry source `"migration"` — which
 `isEntitled` currently **denies** — deliberately, until the owner decides:
 
-- **Do not assume rights for the 97** enrolments with no order: there is
+- **Do not assume rights for the 96** enrolments with no order: there is
   no payment evidence for them. Assuming they paid would grant study
   access without proof.
-- **Do not revoke proven rights for the 28** enrolments with an
+- **Do not revoke proven rights for the 29** enrolments with an
   unpaid/cancelled/on-hold/draft order: an order in one of those states
   does not by itself prove the trainee did not pay (payment may have
   been made outside WooCommerce, e.g. by bank transfer, or the order
@@ -46,9 +51,9 @@ blocker for migration.
    amount, currency, status, payment method, transaction reference)
    into a read-only audit file. No writes to WordPress.
 2. **Match** each enrolment to its order(s) by user + program + amount.
-   Classify every enrolment: paid-and-matched / no order (97) /
-   order-not-paid (28) / ambiguous.
-3. **Owner decides** the 97 and the 28 (and any ambiguous cases),
+   Classify every enrolment: paid-and-matched / no order (96) /
+   order-not-paid (29) / ambiguous.
+3. **Owner decides** the 96 and the 29 (and any ambiguous cases),
    client by client where needed, and records the decision.
 4. **Import** only the decided enrolments into the Worker's D1 as
    `enrolments` rows with `source: "migration"`, `status: "active"`

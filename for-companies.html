@@ -19,16 +19,16 @@
       <div class="crumb"><a href="index.html">الرئيسية</a> / <a href="corporate.html">مسار للشركات</a> / اطلب عرضًا</div>
       <span class="kick">مسار للشركات</span><h1 style="margin:14px 0 18px">اطلب عرضًا لمؤسستك</h1>
       <p class="lead" style="max-width:720px">برامج مصممة على احتياج مؤسستك، بمحتوى وتطبيقات من واقع قطاعك، وتقارير تتابع بها الأثر.</p></div></section><div class="sart s-arch" aria-hidden="true"></div><div class="phband" aria-hidden="true" style="background-image:url('photos/head/corporate-v1.webp')"></div><section class="sec lt"><div class="wrap split">
- <form class="form" data-demo>
-   <div class="row"><div><label>اسم المسؤول</label><input required placeholder="اسمك الكامل"></div>
-   <div><label>اسم المؤسسة</label><input required placeholder="اسم الشركة أو الجهة"></div></div>
-   <div><label>البريد الإلكتروني للعمل</label><input type="email" required placeholder="name@company.com"></div>
-   <div><label>الجوال</label><input required placeholder="05xxxxxxxx" inputmode="tel"></div>
-   <div><label>عدد المتدربين</label><select><option>1–10</option><option>11–50</option><option>51–200</option><option>أكثر من 200</option></select></div>
-   <div><label>المجال</label><select><option>الإدارة والقيادة</option><option>إدارة المشاريع</option><option>الموارد البشرية</option><option>الحوكمة والمخاطر</option><option>أخرى</option></select></div>
-   <div><label>رسالتك</label><textarea required placeholder="اكتب احتياج مؤسستك"></textarea></div>
+ <form class="form" id="corpForm">
+   <div class="row"><div><label>اسم المسؤول</label><input id="corpName" required placeholder="اسمك الكامل"></div>
+   <div><label>اسم المؤسسة</label><input id="corpOrg" required placeholder="اسم الشركة أو الجهة"></div></div>
+   <div><label>البريد الإلكتروني للعمل</label><input id="corpEmail" type="email" required placeholder="name@company.com"></div>
+   <div><label>الجوال</label><input id="corpPhone" required placeholder="05xxxxxxxx" inputmode="tel"></div>
+   <div><label>عدد المتدربين</label><select id="corpCount"><option>1–10</option><option>11–50</option><option>51–200</option><option>أكثر من 200</option></select></div>
+   <div><label>المجال</label><select id="corpField"><option>الإدارة والقيادة</option><option>إدارة المشاريع</option><option>الموارد البشرية</option><option>الحوكمة والمخاطر</option><option>أخرى</option></select></div>
+   <div><label>رسالتك</label><textarea id="corpMessage" required maxlength="800" placeholder="اكتب احتياج مؤسستك"></textarea></div>
    <button class="btn p" type="submit">أرسل الطلب</button>
-   <div class="ok">طلبك لم يُرسل بعد — النموذج غير متصل بخدمة البريد في هذه المعاينة، فلم يصلنا شيء. للرد السريع راسل فريق الشركات على <a href="mailto:support@masar-academy.org">support@masar-academy.org</a> أو اتصل على <a href="tel:+966577480348" dir="ltr">+966 57 748 0348</a>، وسيتواصل معك مستشار مسار لإعداد عرض مؤسستك.</div>
+   <div class="ok" role="status"></div>
  </form>
  <div>
    <div class="card rv" style="margin-bottom:16px"><h3 style="font-size:20px">الإدارة العامة — السعودية</h3><p dir="ltr" style="text-align:right">+966 57 748 0348</p></div>
@@ -56,4 +56,5 @@
 <script src="assets/site.js?v=16"></script><script src="assets/forms.js?v=17" defer></script><script src="assets/search.v2.js" defer></script>
 <script src="assets/motion.v21.js" defer></script>
 <script src="assets/shop.v16.js" defer></script>
+<script src="assets/api.v1.js" defer></script>
 </body></html>

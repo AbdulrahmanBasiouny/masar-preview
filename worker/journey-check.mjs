@@ -222,5 +222,32 @@ r = await get("/api/me/dashboard", tokenJ);
 const dashJ2 = await j(r);
 check("(j) dashboard AFTER revoke: PMP enrolment revoked, MBA grant enrolment still active", (dashJ2.enrolments || []).find((e) => e.program_slug === "pmp")?.status === "revoked" && (dashJ2.enrolments || []).some((e) => e.program_slug === "mba" && e.status === "active"), `enrolments=${JSON.stringify(dashJ2.enrolments)}`);
 
+// (k) profile editing: update name+phone, /me reflects, guards hold.
+r = await post("/api/me/profile", { name: "Journey Profile Updated", phone: "+966557654321" }, tokenJ);
+const profK = await j(r);
+check("(k) profile update name+phone -> 200 updated trainee", r.status === 200 && profK.trainee?.name === "Journey Profile Updated" && profK.trainee?.phone === "+966557654321", `status=${r.status} ${JSON.stringify(profK)}`);
+r = await get("/api/auth/me", tokenJ);
+const meK = await j(r);
+check("(k) /me reflects profile update", meK.trainee?.name === "Journey Profile Updated" && meK.trainee?.phone === "+966557654321", JSON.stringify(meK.trainee));
+r = await post("/api/me/profile", { name: "No Token Update" });
+check("(k) profile update without token -> 401", r.status === 401, `status=${r.status}`);
+r = await post("/api/me/profile", { phone: "123" }, tokenJ);
+check("(k) profile update invalid phone -> 400", r.status === 400, `status=${r.status}`);
+
+// (l) rate limiting on the public lead endpoint: same-email flood -> 429.
+// Default email limit is 5/hour; the 6th identical-email lead is denied
+// and inserts nothing. Runs last so buckets cannot affect earlier steps.
+let firstL = null;
+let lastL = null;
+let lastLBody = null;
+for (let i = 0; i < 6; i++) {
+  r = await post("/api/lead", { source: "contact", name: "Journey Rate", phone: "+966501234567", email: "journey-ratelimit@example.com", programSlug: "pmp", notes: "rate limit journey check" });
+  if (i === 0) firstL = r.status;
+  lastL = r.status;
+  lastLBody = await j(r);
+}
+check("(l) first lead accepted under rate limit", firstL === 201, `first=${firstL}`);
+check("(l) sixth same-email lead -> 429 rate_limited", lastL === 429 && lastLBody.error === "rate_limited", `last=${lastL} ${JSON.stringify(lastLBody)}`);
+
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

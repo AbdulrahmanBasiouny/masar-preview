@@ -26,3 +26,11 @@ FAWATERK_CLIENT_SECRET=PASTE_STAGING_CLIENT_SECRET_HERE
 # Where: staging dashboard -> Integrations -> Fawaterak -> Get API Key
 # (shown as "API Key"; generate one first if none exists).
 FAWATERK_WEBHOOK_SECRET=PASTE_STAGING_VENDOR_API_KEY_HERE
+
+# Optional: POST /api/lead rate limits (D1 fixed-window counters,
+# migration 0005). Defaults shown; uncomment to override. Normal
+# customers never approach these. Invalid values fall back to defaults.
+#LEAD_RATE_LIMIT_IP_MAX=10
+#LEAD_RATE_LIMIT_IP_WINDOW_SEC=600
+#LEAD_RATE_LIMIT_EMAIL_MAX=5
+#LEAD_RATE_LIMIT_EMAIL_WINDOW_SEC=3600

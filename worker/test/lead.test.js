@@ -80,3 +80,92 @@ test("lead: unknown program -> 404", async () => {
   const res = await handleLead(req("/api/lead", { method: "POST", body: { ...valid, programSlug: "nope" } }), env, programs);
   assert.equal(res.status, 404);
 });
+
+test("lead: contact inquiry for a priced program is accepted and stored with source", async () => {
+  const env = makeEnv();
+  const res = await handleLead(
+    req("/api/lead", {
+      method: "POST",
+      body: { name: "Sara Ahmed", phone: "+966501234567", email: "sara@example.com", programSlug: "pmp", source: "contact", notes: "أريد تفاصيل PMP المباشر" },
+    }),
+    env, programs,
+  );
+  assert.equal(res.status, 201);
+  const data = await json(res);
+  assert.equal(data.source, "contact");
+  assert.equal(data.programSlug, "pmp");
+  const stored = await env.DB.prepare("SELECT * FROM leads WHERE reference = ?").bind(data.reference).first();
+  assert.equal(stored.source, "contact");
+  assert.equal(stored.program_slug, "pmp");
+  assert.equal(stored.notes, "أريد تفاصيل PMP المباشر");
+});
+
+test("lead: general contact inquiry without a program stores null slug", async () => {
+  const env = makeEnv();
+  const res = await handleLead(
+    req("/api/lead", {
+      method: "POST",
+      body: { name: "Sara Ahmed", phone: "+966501234567", email: "sara@example.com", source: "contact", notes: "استفسار عام عن الأكاديمية" },
+    }),
+    env, programs,
+  );
+  assert.equal(res.status, 201);
+  const data = await json(res);
+  assert.equal(data.programSlug, null);
+  const stored = await env.DB.prepare("SELECT * FROM leads WHERE reference = ?").bind(data.reference).first();
+  assert.equal(stored.program_slug, null);
+  assert.equal(stored.source, "contact");
+});
+
+test("lead: corporate inquiry stored with source=corporate", async () => {
+  const env = makeEnv();
+  const res = await handleLead(
+    req("/api/lead", {
+      method: "POST",
+      body: { name: "Omar Khaled", phone: "+966501234567", email: "omar@company.com", source: "corporate", notes: "المؤسسة: شركة | عدد المتدربين: 11–50 | المجال: إدارة المشاريع | الرسالة: نريد عرضًا" },
+    }),
+    env, programs,
+  );
+  assert.equal(res.status, 201);
+  const data = await json(res);
+  assert.equal(data.source, "corporate");
+  const stored = await env.DB.prepare("SELECT * FROM leads WHERE reference = ?").bind(data.reference).first();
+  assert.equal(stored.source, "corporate");
+});
+
+test("lead: contact inquiry with unknown program -> 404", async () => {
+  const env = makeEnv();
+  const res = await handleLead(
+    req("/api/lead", {
+      method: "POST",
+      body: { name: "Sara Ahmed", phone: "+966501234567", email: "sara@example.com", programSlug: "nope", source: "contact", notes: "رسالة" },
+    }),
+    env, programs,
+  );
+  assert.equal(res.status, 404);
+});
+
+test("lead: contact inquiry without a message -> 400", async () => {
+  const env = makeEnv();
+  const res = await handleLead(
+    req("/api/lead", {
+      method: "POST",
+      body: { name: "Sara Ahmed", phone: "+966501234567", email: "sara@example.com", source: "contact" },
+    }),
+    env, programs,
+  );
+  assert.equal(res.status, 400);
+  const data = await json(res);
+  assert.ok(data.errors.some((e) => e.field === "notes"));
+});
+
+test("lead: invalid source -> 400", async () => {
+  const env = makeEnv();
+  const res = await handleLead(
+    req("/api/lead", { method: "POST", body: { ...valid, source: "spam", notes: "رسالة" } }),
+    env, programs,
+  );
+  assert.equal(res.status, 400);
+  const data = await json(res);
+  assert.ok(data.errors.some((e) => e.field === "source"));
+});

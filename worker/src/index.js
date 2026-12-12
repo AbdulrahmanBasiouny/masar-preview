@@ -15,6 +15,7 @@ import {
   handleMeDashboard,
   handleMeEnrolments,
   handleMeOrders,
+  handleMeProfileUpdate,
   handleMeRegistrations,
 } from "./auth.js";
 import { handlePayCreate, handlePayWebhook } from "./pay.js";
@@ -34,6 +35,7 @@ const routes = [
   ["POST", "/api/auth/forgot", (req, env) => handleAuthForgot(req, env)],
   ["POST", "/api/auth/reset", (req, env) => handleAuthReset(req, env)],
   ["GET", "/api/me/dashboard", (req, env) => handleMeDashboard(req, env)],
+  ["POST", "/api/me/profile", (req, env) => handleMeProfileUpdate(req, env)],
   ["GET", "/api/me/registrations", (req, env) => handleMeRegistrations(req, env)],
   ["GET", "/api/me/orders", (req, env) => handleMeOrders(req, env)],
   ["GET", "/api/me/enrolments", (req, env) => handleMeEnrolments(req, env)],

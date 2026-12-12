@@ -3,17 +3,17 @@
 // `node:*` imports, so this file runs in Cloudflare Workers as-is.
 // No secrets here. All secrets come from env at call time.
 
-export function jsonResponse(data, status = 200) {
+export function jsonResponse(data, status = 200, headers = {}) {
   return new Response(JSON.stringify(data), {
     status,
-    headers: { "content-type": "application/json; charset=utf-8" },
+    headers: { "content-type": "application/json; charset=utf-8", ...headers },
   });
 }
 
-export function errorResponse(status, error, detail) {
+export function errorResponse(status, error, detail, headers) {
   const body = { error };
   if (detail) body.detail = detail;
-  return jsonResponse(body, status);
+  return jsonResponse(body, status, headers);
 }
 
 function randomBytes(n) {

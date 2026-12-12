@@ -19,14 +19,14 @@
       <span class="kick">تواصل معنا</span><h1 style="margin:14px 0 18px">نحن قريبون… اسأل ونحن نجيب</h1>
       <p class="lead" style="max-width:720px">فريق مسار جاهز للرد على استفساراتك ومساعدتك في اختيار البرنامج الأنسب لمسارك.</p></div></section><div class="sart s-skyline" aria-hidden="true"></div><div class="phband" aria-hidden="true" style="background-image:url('photos/head/contact-v1.webp')"></div>
 <section class="sec lt"><div class="wrap split">
- <form class="form" data-demo>
-   <div class="row"><div><label>الاسم</label><input required placeholder="اسمك الكامل"></div>
-   <div><label>الجوال</label><input required placeholder="05xxxxxxxx" inputmode="tel"></div></div>
-   <div><label>البريد الإلكتروني</label><input type="email" required placeholder="name@example.com"></div>
-   <div><label>البرنامج المهتم به</label><select><option>غير محدد</option><option>MBA</option><option>DBA</option><option>GRCP</option><option>PMP</option><option>PHRi</option><option>أخرى</option></select></div>
-   <div><label>رسالتك</label><textarea required placeholder="اكتب استفسارك"></textarea></div>
+ <form class="form" id="contactForm">
+   <div class="row"><div><label>الاسم</label><input id="contactName" required placeholder="اسمك الكامل"></div>
+   <div><label>الجوال</label><input id="contactPhone" required placeholder="05xxxxxxxx" inputmode="tel"></div></div>
+   <div><label>البريد الإلكتروني</label><input id="contactEmail" type="email" required placeholder="name@example.com"></div>
+   <div><label>البرنامج المهتم به</label><select id="contactProgram"><option value="">غير محدد</option><option value="mba">MBA</option><option value="dba">DBA</option><option value="grcp">GRCP</option><option value="pmp">PMP</option><option value="phri">PHRi</option><option value="">أخرى</option></select></div>
+   <div><label>رسالتك</label><textarea id="contactMessage" required maxlength="1000" placeholder="اكتب استفسارك"></textarea></div>
    <button class="btn p" type="submit">إرسال</button>
-   <div class="ok">رسالتك لم تُرسل بعد — نموذج التواصل غير متصل بخدمة البريد في هذه المعاينة، فلم يصلنا شيء. للرد السريع راسلنا مباشرة على <a href="mailto:support@masar-academy.org">support@masar-academy.org</a> أو اتصل على <a href="tel:+966577480348" dir="ltr">+966 57 748 0348</a>، وسيساعدك فريق مسار في اختيار البرنامج الأنسب.</div>
+   <div class="ok" role="status"></div>
  </form>
  <div>
    <div class="card rv" style="margin-bottom:16px"><h3 style="font-size:20px">الإدارة العامة — السعودية</h3><p dir="ltr" style="text-align:right">+966 57 748 0348</p></div>
@@ -51,4 +51,5 @@
 <script src="assets/site.js?v=16"></script><script src="assets/forms.js?v=17" defer></script><script src="assets/search.v2.js" defer></script>
 <script src="assets/motion.v21.js" defer></script>
 <script src="assets/shop.v16.js" defer></script>
+<script src="assets/api.v1.js" defer></script>
 </body></html>

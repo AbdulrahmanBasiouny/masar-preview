@@ -28,7 +28,7 @@ import {
   sha256Hex,
   timingSafeCompare,
 } from "./util.js";
-import { validateAuthRegister, validateChangePassword, validateEmail, validateLogin, validateName, validatePassword, validatePhone } from "./validation.js";
+import { validateAuthRegister, validateChangePassword, validateEmail, validateLogin, validateName, validatePassword, validatePhone, validateProfileUpdate } from "./validation.js";
 
 const PBKDF2_ITERATIONS = 600000; // new passwords; old hashes verify at their stored count
 const PBKDF2_KEY_LEN = 32; // bytes
@@ -209,6 +209,26 @@ export async function handleAuthMe(request, env) {
   const trainee = await authenticate(request, env);
   if (!trainee) return errorResponse(401, "unauthorized");
   return jsonResponse({ trainee: publicProfile(trainee) });
+}
+
+// POST /api/me/profile — update the signed-in trainee's name and/or phone.
+// Identity comes from the session only: any id/email/password fields in
+// the body are ignored, never applied. Email is the login identity and
+// changes only through a verification flow (not built; email service is
+// not connected), so it is deliberately not editable here.
+export async function handleMeProfileUpdate(request, env) {
+  const trainee = await authenticate(request, env);
+  if (!trainee) return errorResponse(401, "unauthorized");
+  const body = await readJson(request);
+  if (!body || typeof body !== "object") return errorResponse(400, "invalid_json");
+  const errors = validateProfileUpdate(body);
+  if (errors.length) return jsonResponse({ error: "validation_failed", errors }, 400);
+  const set = { updated_at: nowIso() };
+  if (body.name !== undefined) set.name = body.name.trim();
+  if (body.phone !== undefined) set.phone = body.phone.trim();
+  await dbUpdate(env.DB, "trainees", set, "id = ?", [trainee.id]);
+  const updated = await dbFirst(env.DB, "SELECT * FROM trainees WHERE id = ?", [trainee.id]);
+  return jsonResponse({ trainee: publicProfile(updated) });
 }
 
 /**

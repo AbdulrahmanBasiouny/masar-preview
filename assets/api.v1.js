@@ -114,6 +114,7 @@
     price_not_determined: "السعر يُحدَّد قبل الدفع — سيتواصل معك فريق مسار لتأكيد السعر.",
     program_not_found: "البرنامج غير موجود.",
     program_has_price: "هذا البرنامج له سعر مؤكد — سجّل فيه مباشرة بدل ترك بيانات تواصل.",
+    rate_limited: "تم إرسال عدة طلبات متتالية — انتظر قليلًا ثم أعد المحاولة، أو راسلنا مباشرة على support@masar-academy.org.",
     invalid_json: "تعذّر إرسال البيانات — أعد المحاولة.",
   };
   function errText(res) {
@@ -735,16 +736,39 @@
   }
 
   function handleProfileSubmit(e, form) {
-    // No Worker endpoint updates a trainee profile yet: never fake a save.
+    // Real save: POST /api/me/profile (name + phone; email is the login
+    // identity and is read-only here). Success updates the view from the
+    // server response — never from the typed values alone.
     e.preventDefault();
     e.stopImmediatePropagation();
-    var note = $("#profileSaved");
-    if (note) {
-      note.hidden = false;
-      var t = note.querySelector("p");
-      if (t) t.textContent = "تعديل البيانات غير متاح بعد — لا توجد واجهة تحديث للملف الشخصي في الخادم المحلي. بياناتك المعروضة أعلاه هي بيانات حسابك الحقيقية من الخادم.";
-      note.scrollIntoView({ behavior: "smooth", block: "center" });
-    }
+    clearFormError(form);
+    var btn = form.querySelector('button[type="submit"]');
+    var body = { name: val("profileName") };
+    var phone = val("profilePhone");
+    if (phone) body.phone = phone;
+    setBusy(btn, true, "جارٍ الحفظ…");
+    api("/api/me/profile", { method: "POST", body: body }).then(function (r) {
+      setBusy(btn, false);
+      if (r.ok && r.data.trainee) {
+        var t = r.data.trainee;
+        setText("profileNameView", t.name || "—");
+        setText("profilePhoneView", t.phone || "—");
+        var note = $("#profileSaved");
+        if (note) {
+          note.hidden = false;
+          var badge = note.querySelector(".testbadge"); if (badge) badge.textContent = "تم الحفظ";
+          var h = note.querySelector("h3"); if (h) h.textContent = "تم حفظ تعديلاتك";
+          var p = note.querySelector("p");
+          if (p) p.textContent = "بياناتك المحدّثة محفوظة في حسابك الآن: الاسم والجوال كما يظهران أعلاه.";
+          note.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      } else if (r.status === 401) {
+        clearSession();
+        location.replace("login.html?next=profile.html");
+      } else {
+        formError(form, errText(r));
+      }
+    });
   }
 
   /* ---------------- header auth state + logout ---------------- */
@@ -768,6 +792,47 @@
     location.replace("login.html");
   });
 
+  /* Contact / corporate inquiry capture (POST /api/lead with source).
+     contact.html (#contactForm) + for-companies.html (#corpForm): real
+     capture into the leads table (source=contact|corporate) instead of
+     the old data-demo simulation. Priced programs are accepted here —
+     this is an inquiry with a required message, not a TBD
+     price-notification lead. Success shows the server reference; the
+     form locks so the same inquiry is not sent twice. */
+  function handleInquirySubmit(e, form, source) {
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    clearFormError(form);
+    var btn = form.querySelector('button[type="submit"]');
+    var body;
+    if (source === "corporate") {
+      var notes = "المؤسسة: " + val("corpOrg") + " | عدد المتدربين: " + val("corpCount") +
+        " | المجال: " + val("corpField") + " | الرسالة: " + val("corpMessage");
+      body = { source: source, name: val("corpName"), phone: val("corpPhone"), email: val("corpEmail"), notes: notes.slice(0, 1000) };
+    } else {
+      body = { source: source, name: val("contactName"), phone: val("contactPhone"), email: val("contactEmail"), notes: val("contactMessage") };
+      var slug = val("contactProgram");
+      if (slug) body.programSlug = slug;
+    }
+    setBusy(btn, true, "جارٍ الإرسال…");
+    api("/api/lead", { method: "POST", auth: false, body: body }).then(function (r) {
+      setBusy(btn, false);
+      if (r.status === 201) {
+        var ok = form.querySelector(".ok");
+        if (ok) {
+          ok.innerHTML = "تم استلام رسالتك وحفظها في النظام برقم مرجعي <b dir=\"ltr\">" + esc(r.data.reference || "—") +
+            "</b>. سيتواصل معك فريق مسار قريبًا. للرد السريع: <a href=\"mailto:support@masar-academy.org\">support@masar-academy.org</a>" +
+            " أو <a href=\"tel:+966577480348\" dir=\"ltr\">+966 57 748 0348</a>.";
+          ok.classList.add("show");
+          ok.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+        form.querySelectorAll("input,textarea,select,button").forEach(function (el) { el.disabled = true; });
+      } else {
+        formError(form, errText(r) + " — أو راسلنا مباشرة على support@masar-academy.org أو +966 57 748 0348.");
+      }
+    });
+  }
+
   /* ---------------- capture-phase form interception ----------------
      Registered at script execution (defer, after forms.js): forms.js
      validation runs first; only valid submits reach this handler, and
@@ -780,6 +845,8 @@
     else if (f.id === "payForm") handlePayFormSubmit(e, f);
     else if (f.id === "portalLoginForm") handleLoginSubmit(e, f);
     else if (f.id === "profileForm") handleProfileSubmit(e, f);
+    else if (f.id === "contactForm") handleInquirySubmit(e, f, "contact");
+    else if (f.id === "corpForm") handleInquirySubmit(e, f, "corporate");
   }, true);
 
   document.addEventListener("DOMContentLoaded", function () {
