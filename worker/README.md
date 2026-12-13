@@ -50,6 +50,7 @@ worker/
   src/db.js              thin D1 wrapper (prepare/bind/run/all/first)
   src/register.js        POST /api/register, POST /api/lead (TBD leads + contact/corporate inquiries)
   src/ratelimit.js       D1 fixed-window rate limiting for POST /api/lead (IP + email buckets)
+  src/email.js           Resend sending (reset + lead notification); honest no-op until configured
   src/auth.js            auth handlers + PBKDF2 + sessions + /api/me/* dashboard + profile update
   src/pay.js             POST /api/pay/create, POST /api/pay/webhook
   src/fawaterk.js        Fawaterk API v3 client + webhook HMAC verify + mock mode
@@ -270,6 +271,11 @@ dashboard). Never put them in `wrangler.toml`, code, tests, or Git.
 | `FAWATERK_BASE_URL` | `https://staging.fawaterk.com` (default) or `https://app.fawaterk.com` — a var in `wrangler.toml`, not a secret |
 | `FAWATERK_MOCK` | `0` (default) or `1` (local-dev fake payment URL, no network) — a var, not a secret |
 | `LEAD_RATE_LIMIT_IP_MAX` / `LEAD_RATE_LIMIT_IP_WINDOW_SEC` / `LEAD_RATE_LIMIT_EMAIL_MAX` / `LEAD_RATE_LIMIT_EMAIL_WINDOW_SEC` | Optional `POST /api/lead` rate-limit tuning (defaults 10/600s per IP, 5/3600s per email) — vars, not secrets |
+| `RESEND_API_KEY` | Resend API key (secret). Email sending is an honest no-op until this AND `EMAIL_FROM` are set |
+| `EMAIL_FROM` | Verified-domain sender, e.g. `Masar Academy <noreply@masar-academy.org>` (after SPF/DKIM/DMARC DNS) |
+| `LEAD_NOTIFY_EMAIL` | Optional team inbox notified on each new lead/inquiry |
+| `SITE_BASE_URL` | Public site base for reset links, e.g. `https://masar-academy.org` |
+| `EMAIL_MOCK` | `1` forces email mock mode (local dev only) |
 
 ## Configure wrangler.toml bindings
 
@@ -289,5 +295,5 @@ dashboard). Never put them in `wrangler.toml`, code, tests, or Git.
 | Fawaterk live use | Needs staging verification of the exact v3 webhook canonical string + timestamp field, and the owner's **live** Fawaterk credentials (entered by the owner via `wrangler secret`, never in chat). |
 | Fawaterk query/reconcile + Fawaterk-side refunds (live) | Needs **staging credentials** (client id/secret for `staging.fawaterk.com`) to confirm (a) `GET /api/v2/getInvoiceData/{invoiceId}` reflects v3-created invoices and its exact `paid`/status values, (b) the webhook timestamp field, and (c) the refund API/endpoint. The query path is built and tested ONLY against the mock client — do not trust reconcile for live orders until staging confirms it. The refund endpoint records refunds in our books; returning money through Fawaterk itself is a separate, unverified step. |
 | CRM write | The CRM has no public API. Needs a new CRM read/write action or import + owner approval. Payloads are formatted in `src/crm.js`; `forwardToCRM` is a stub that returns `not-connected` and is never called. See `CRM_INTEGRATION.md`. |
-| Email sending (reset emails, lead notifications, marketer emails) | No email service is connected. Needs an email service + owner approval. `POST /api/auth/forgot` prepares the reset token only; nothing is sent. |
+| Email sending (reset emails, lead notifications, marketer emails) | Resend approved by owner 2026-12-12; `src/email.js` implemented + tested (reset link + lead notification, honest no-op until configured). Remaining: Resend account/API key (owner, via secret), SPF/DKIM/DMARC DNS on the sending domain, `EMAIL_FROM`/`LEAD_NOTIFY_EMAIL`/`SITE_BASE_URL` values, and reset landing-page token UI. Marketer emails still need the CRM connection. |
 | Migration of existing WordPress enrolments | Needs the owner's entitlement batch approvals for the 96 enrolments with no order and the 29 with an unpaid/cancelled/on-hold/draft order (corrected figures, 2026-12-08; grant queue prepared: 36 completed Risk Workshop registrations + 6 payment-evidence cases, nothing activated). See `MIGRATION_NOTES.md`. Nothing was migrated. |

@@ -132,18 +132,14 @@
     var setTxt = function (id, v) { var el = document.getElementById(id); if (el) el.textContent = v; };
     set('coTotal', t.total); set('coNow', t.now); set('coLater', t.later);
 
-    /* Free-only cart: no payment is due, so the plan + method boxes and
-       the card fields are hidden and the card inputs disabled (forms.js
-       validation skips disabled fields). The summary shows «مجانًا» and
+    /* Free-only cart: no payment is due, so the plan box is hidden.
+       The summary shows «مجانًا» and
        the submit button becomes a free-registration button. A mixed cart
        (free + paid) keeps the normal payment flow. */
     var freeOnly = isFreeCart(cart);
     if (freeOnly) {
-      var planBox = document.getElementById('planBox'), methodBox = document.getElementById('methodBox');
+      var planBox = document.getElementById('planBox');
       if (planBox) planBox.hidden = true;
-      if (methodBox) methodBox.hidden = true;
-      var cf0 = document.getElementById('cardFields'); if (cf0) cf0.hidden = true;
-      ['coCard', 'coExp', 'coCvc'].forEach(function (id) { var el = document.getElementById(id); if (el) el.disabled = true; });
       setTxt('coTotal', 'مجانًا'); setTxt('coNow', 'مجانًا'); setTxt('coLater', '—');
       setTxt('coPlan', 'تسجيل مجاني'); setTxt('coMethod', '—');
       setTxt('coNowLbl', 'المطلوب الآن'); setTxt('coLaterLbl', 'المتبقي');
@@ -160,16 +156,8 @@
        Methods are shown only as labels here — the method box is hidden
        by api.v1.js because the hosted page takes the payment, so
        no card data is ever entered on this site. */
-    var METHOD_LABELS = { card: 'بطاقة', wallet: 'محفظة إلكترونية', fawry: 'فوري', bank: 'تحويل بنكي', applepay: 'Apple Pay' };
-    var METHOD_NOTES = {
-      card: 'ستُدخل بيانات الدفع في صفحة فواتيرك الآمنة — لا تُدخل أي بيانات بطاقة في هذه الصفحة.',
-      wallet: 'ستُدخل بيانات الدفع في صفحة فواتيرك الآمنة — لا تُدخل أي بيانات في هذه الصفحة.',
-      fawry: 'ستُدخل بيانات الدفع في صفحة فواتيرك الآمنة — لا تُدخل أي بيانات في هذه الصفحة.',
-      bank: 'ستُدخل بيانات الدفع في صفحة فواتيرك الآمنة — لا تُدخل أي بيانات في هذه الصفحة.',
-      applepay: 'ستُدخل بيانات الدفع في صفحة فواتيرك الآمنة — لا تُدخل أي بيانات في هذه الصفحة.' };
     var submitBtn = form.querySelector('button[type=submit]');
     var planVal = function () { var c = form.querySelector('input[name="plan"]:checked'); return c ? c.value : 'install'; };
-    var methodVal = function () { var c = form.querySelector('input[name="paymethod"]:checked'); return c ? c.value : 'card'; };
     function applyPlan() {
       if (freeOnly) return;
       var tt = totals(read());
@@ -184,21 +172,8 @@
       var st2 = document.getElementById('st2Desc'); if (st2) st2.textContent = plan === 'full' ? 'دفع كامل لتثبيت المقعد.' : '20% لتثبيت المقعد عبر فواتيرك — الباقي لا يُخصم تلقائيًا.';
       if (submitBtn) submitBtn.textContent = plan === 'full' ? 'ادفع كامل المبلغ الآن عبر فواتيرك' : 'ادفع 20% الآن عبر فواتيرك';
     }
-    function applyMethod() {
-      if (freeOnly) return;
-      var m = methodVal();
-      setTxt('coMethod', METHOD_LABELS[m] || m);
-      setTxt('methodNote', METHOD_NOTES[m] || '');
-      var cf = document.getElementById('cardFields');
-      var isCard = (m === 'card');
-      if (cf) { cf.hidden = !isCard; cf.style.display = isCard ? '' : 'none'; }
-      /* forms.js validation skips disabled fields, so card inputs are only
-         required when the card method is chosen. */
-      ['coCard', 'coExp', 'coCvc'].forEach(function (id) { var el = document.getElementById(id); if (el) el.disabled = !isCard; });
-    }
     form.querySelectorAll('input[name="plan"]').forEach(function (r) { r.addEventListener('change', applyPlan); });
-    form.querySelectorAll('input[name="paymethod"]').forEach(function (r) { r.addEventListener('change', applyMethod); });
-    applyPlan(); applyMethod();
+    applyPlan();
     if (freeOnly && submitBtn) submitBtn.textContent = 'سجّل مجانًا';
 
     form.addEventListener('submit', function (e) {

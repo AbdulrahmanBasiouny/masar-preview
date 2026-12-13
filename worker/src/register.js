@@ -36,6 +36,7 @@ import { formatRegistrationForCRM } from "./crm.js";
 import { errorResponse, generateReference, jsonResponse, nowIso, randomId } from "./util.js";
 import { sanitizeMarketerId, validateLead, validateRegistration } from "./validation.js";
 import { checkLeadRateLimit, clientIp } from "./ratelimit.js";
+import { sendLeadNotification } from "./email.js";
 import { optionalAuthenticate } from "./auth.js";
 import { buildRegistration, ensureEnrolment, findRegistration, linkRegistrationToTrainee } from "./registrations.js";
 
@@ -211,6 +212,9 @@ export async function handleLead(request, env, programs) {
     created_at: nowIso(),
   };
   await dbInsert(env.DB, "leads", lead);
+  // Team notification via Resend when configured (LEAD_NOTIFY_EMAIL);
+  // honest no-op otherwise, never blocks or duplicates the lead.
+  await sendLeadNotification(env, lead);
   return jsonResponse(
     { reference: lead.reference, status: "lead", programSlug: slug, ...(source ? { source } : {}) },
     201,

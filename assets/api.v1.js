@@ -116,6 +116,7 @@
     program_has_price: "هذا البرنامج له سعر مؤكد — سجّل فيه مباشرة بدل ترك بيانات تواصل.",
     rate_limited: "تم إرسال عدة طلبات متتالية — انتظر قليلًا ثم أعد المحاولة، أو راسلنا مباشرة على support@masar-academy.org.",
     invalid_json: "تعذّر إرسال البيانات — أعد المحاولة.",
+    invalid_token: "رابط الاستعادة غير صالح أو انتهت صلاحيته — اطلب رابطًا جديدًا من صفحة استعادة كلمة المرور.",
   };
   function errText(res) {
     if (!res || !res.data) return ERR_AR.network_error;
@@ -143,6 +144,21 @@
     box.scrollIntoView({ behavior: "smooth", block: "center" });
   }
   function clearFormError(form) { var b = form && form.querySelector(".flow-error"); if (b) b.hidden = true; }
+
+  function formSuccess(form, msg) {
+    if (!form) return;
+    var box = form.querySelector(".flow-success");
+    if (!box) {
+      box = document.createElement("p");
+      box.className = "flow-success";
+      box.setAttribute("role", "status");
+      box.style.cssText = "background:rgba(124,240,180,.12);border:1px solid rgba(124,240,180,.55);border-radius:12px;padding:12px 16px;color:#7CF0B4;font-size:15px;font-weight:700;margin:0 0 16px";
+      form.insertBefore(box, form.firstChild);
+    }
+    box.textContent = msg;
+    box.hidden = false;
+    box.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
 
   function setBusy(btn, busy, label) {
     if (!btn) return;
@@ -385,42 +401,9 @@
     // Keep the summary method row honest: hosted Fawaterk checkout.
     setText("coMethod", "فواتيرك — صفحة دفع آمنة");
     // Hosted checkout only: no card data is ever entered on this site.
-    // shop.v16.js (shared, not this flow's file) manages the method box
-    // and card fields for the cart UI; keep them hidden + disabled here —
-    // initCheckout runs on DOMContentLoaded, after shop.js — and remove
-    // `required` so forms.js can never block on an empty card field.
-    // #methodBox is hidden in the HTML; hiding it again here covers the
-    // case where another script un-hides it. shop.v16.js no longer writes
-    // demo wording (retired in WS2), but the corrections below stay as
-    // defence in depth: a stray change must never resurrect card fields
-    // or a card-entry prompt on a hosted-checkout page.
-    var methodBox = $("#methodBox"), cardFields = $("#cardFields");
-    if (methodBox) { methodBox.hidden = true; methodBox.style.display = "none"; }
-    if (cardFields) { cardFields.hidden = true; cardFields.style.display = "none"; }
-    // shop.v16.js rewrites #methodNote with its demo card wording at load;
-    // correct it even though the box is hidden (it is still in the DOM).
-    // It also re-shows #cardFields on a paymethod change, so re-apply the
-    // corrections on that change too — the box is hidden, the radios are
-    // not reachable, but a stray change must never resurrect card fields.
-    setText("methodNote", "ستُدخل بيانات الدفع في صفحة فواتيرك الآمنة — لا تُدخل أي بيانات بطاقة في هذه الصفحة.");
-    $all('input[name="paymethod"]', form).forEach(function (r) {
-      r.addEventListener("change", correctMethodBox);
-    });
-    function correctMethodBox() {
-      var mb = $("#methodBox"), cf = $("#cardFields");
-      if (mb) { mb.hidden = true; mb.style.display = "none"; }
-      if (cf) { cf.hidden = true; cf.style.display = "none"; }
-      setText("coMethod", "فواتيرك — صفحة دفع آمنة");
-      setText("methodNote", "ستُدخل بيانات الدفع في صفحة فواتيرك الآمنة — لا تُدخل أي بيانات بطاقة في هذه الصفحة.");
-      ["coCard", "coExp", "coCvc"].forEach(function (id) {
-        var el = document.getElementById(id);
-        if (el) { el.disabled = true; el.required = false; }
-      });
-    }
-    ["coCard", "coExp", "coCvc"].forEach(function (id) {
-      var el = document.getElementById(id);
-      if (el) { el.disabled = true; el.required = false; }
-    });
+    // The checkout page carries no card fields and no payment-method
+    // picker at all — Fawaterk's hosted page takes the payment — so
+    // there is nothing here to hide or disable.
     // shop.v16.js (shared, not this flow's file) also writes the submit
     // button + step 2 text from the plan; syncCheckoutLabels re-asserts
     // the real hosted-checkout labels after shop.js runs, and again
@@ -645,6 +628,62 @@
     });
   }
 
+  /* ---------------- forgot-password.html ----------------
+     Two states on one page: no ?token -> request a reset link by email
+     (POST /api/auth/forgot, always a generic answer); with ?token (the
+     link Resend emails) -> choose a new password (POST /api/auth/reset).
+     The token is captured in memory and stripped from the URL so it does
+     not linger in history or screenshots. */
+  var resetToken = null;
+  function initForgot() {
+    var forgot = $("#forgotForm"), reset = $("#resetForm");
+    if (!forgot || !reset) return;
+    var t = (new URLSearchParams(location.search).get("token") || "").trim();
+    if (t) {
+      resetToken = t;
+      try { history.replaceState(null, "", location.pathname); } catch (e) { /* token still works from memory */ }
+      forgot.hidden = true;
+      reset.hidden = false;
+      var h = $("#forgotHeading");
+      if (h) h.textContent = "اختر كلمة مرور جديدة";
+    }
+  }
+
+  function handleForgotSubmit(e, form) {
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    clearFormError(form);
+    var email = val("forgotEmail").trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { formError(form, "اكتب بريدًا إلكترونيًا صحيحًا."); return; }
+    var btn = form.querySelector('button[type="submit"]');
+    setBusy(btn, true, "جارٍ الإرسال…");
+    api("/api/auth/forgot", { method: "POST", auth: false, body: { email: email } }).then(function (r) {
+      setBusy(btn, false);
+      if (!r.ok) { formError(form, errText(r)); return; }
+      formSuccess(form, "إن كان هذا البريد مسجلًا لدينا، فسيصلك رابط لاختيار كلمة مرور جديدة. تحقّق من بريدك ومن مجلد الرسائل غير المرغوبة.");
+    });
+  }
+
+  function handleResetSubmit(e, form) {
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    clearFormError(form);
+    var pw = val("resetPass"), pw2 = val("resetPass2");
+    if (pw.length < 8 || pw.length > 128) { formError(form, "كلمة المرور يجب أن تكون بين 8 و128 حرفًا."); return; }
+    if (pw !== pw2) { formError(form, "كلمتا المرور غير متطابقتين — أعد كتابتهما."); return; }
+    if (!resetToken) { formError(form, ERR_AR.invalid_token); return; }
+    var btn = form.querySelector('button[type="submit"]');
+    setBusy(btn, true, "جارٍ الحفظ…");
+    api("/api/auth/reset", { method: "POST", auth: false, body: { token: resetToken, newPassword: pw } }).then(function (r) {
+      setBusy(btn, false);
+      if (!r.ok) { formError(form, errText(r)); return; }
+      resetToken = null;
+      clearSession(); // reset revoked every session server-side
+      formSuccess(form, "تم حفظ كلمة المرور الجديدة. جارٍ تحويلك إلى تسجيل الدخول…");
+      setTimeout(function () { location.replace("login.html"); }, 1400);
+    });
+  }
+
   /* ---------------- dashboard.html / profile.html ---------------- */
   function requireAuth(next) {
     if (!token()) { location.replace("login.html?next=" + encodeURIComponent(next)); return false; }
@@ -844,6 +883,8 @@
     else if (f.id === "coForm") handleCheckoutSubmit(e, f);
     else if (f.id === "payForm") handlePayFormSubmit(e, f);
     else if (f.id === "portalLoginForm") handleLoginSubmit(e, f);
+    else if (f.id === "forgotForm") handleForgotSubmit(e, f);
+    else if (f.id === "resetForm") handleResetSubmit(e, f);
     else if (f.id === "profileForm") handleProfileSubmit(e, f);
     else if (f.id === "contactForm") handleInquirySubmit(e, f, "contact");
     else if (f.id === "corpForm") handleInquirySubmit(e, f, "corporate");
@@ -854,6 +895,7 @@
     initCheckout();
     initPricing();
     initLogin();
+    initForgot();
     initDashboard();
     initProfile();
     initHeaderAuth();

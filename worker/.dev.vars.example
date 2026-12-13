@@ -34,3 +34,12 @@ FAWATERK_WEBHOOK_SECRET=PASTE_STAGING_VENDOR_API_KEY_HERE
 #LEAD_RATE_LIMIT_IP_WINDOW_SEC=600
 #LEAD_RATE_LIMIT_EMAIL_MAX=5
 #LEAD_RATE_LIMIT_EMAIL_WINDOW_SEC=3600
+
+# Resend email (owner-approved provider 2026-12-12). Sending stays an
+# honest no-op until BOTH the API key and a verified-domain sender are
+# set (SPF/DKIM/DMARC DNS first). Never commit real values.
+#RESEND_API_KEY=PASTE_RESEND_API_KEY_HERE
+#EMAIL_FROM=Masar Academy <noreply@masar-academy.org>
+#LEAD_NOTIFY_EMAIL=team@example.com
+#SITE_BASE_URL=https://masar-academy.org
+#EMAIL_MOCK=1

@@ -35,21 +35,6 @@
      <label class="chk" style="display:flex;gap:10px;align-items:flex-start;margin:6px 0"><input type="radio" name="plan" value="full" style="width:auto;margin-top:5px"><span>دفع كامل — 100% الآن، بلا دفعة متبقية</span></label>
      <p class="tiny" id="coNoAutoNote" style="margin:8px 0 0">الدفعة المتبقية 80% لا تُخصم تلقائيًا من بطاقتك؛ تُدفع يدويًا عبر رابط قبل الجلسة الأولى بأسبوع، ولا نحفظ بيانات بطاقتك لخصم تلقائي.</p>
     </div>
-    <div id="methodBox" hidden style="border:1px solid rgba(0,162,255,.35);border-radius:14px;padding:14px 16px;margin:0 0 16px">
-     <b style="display:block;margin-bottom:8px">طريقة الدفع</b>
-     <label class="chk" style="display:flex;gap:10px;align-items:flex-start;margin:6px 0"><input type="radio" name="paymethod" value="card" checked style="width:auto;margin-top:5px"><span>بطاقة — فيزا / ماستركارد</span></label>
-     <label class="chk" style="display:flex;gap:10px;align-items:flex-start;margin:6px 0"><input type="radio" name="paymethod" value="wallet" style="width:auto;margin-top:5px"><span>محفظة إلكترونية</span></label>
-     <label class="chk" style="display:flex;gap:10px;align-items:flex-start;margin:6px 0"><input type="radio" name="paymethod" value="fawry" style="width:auto;margin-top:5px"><span>فوري</span></label>
-     <label class="chk" style="display:flex;gap:10px;align-items:flex-start;margin:6px 0"><input type="radio" name="paymethod" value="bank" style="width:auto;margin-top:5px"><span>تحويل بنكي</span></label>
-     <label class="chk" style="display:flex;gap:10px;align-items:flex-start;margin:6px 0"><input type="radio" name="paymethod" value="applepay" style="width:auto;margin-top:5px"><span>Apple Pay</span></label>
-     <p class="tiny" id="methodNote" style="margin:8px 0 0">ستُدخل بيانات الدفع في صفحة فواتيرك الآمنة — لا تُدخل أي بيانات بطاقة في هذه الصفحة.</p>
-    </div>
-    <div id="cardFields" hidden>
-    <div><label for="coCard">رقم البطاقة</label><input id="coCard" name="card" inputmode="numeric" placeholder="4242 4242 4242 4242" maxlength="19"></div>
-    <div class="row">
-     <div><label for="coExp">تاريخ الانتهاء</label><input id="coExp" name="exp" placeholder="MM/YY" maxlength="5"></div>
-     <div><label for="coCvc">CVC</label><input id="coCvc" name="cvc" inputmode="numeric" placeholder="123" maxlength="4"></div>
-    </div>
     </div>
     <label class="chk" style="display:flex;gap:10px;align-items:flex-start"><input type="checkbox" id="coAgree" required style="width:auto;margin-top:5px"><span>أوافق على الشروط وسياسة الاستبدال.</span></label>
     <button class="btn p" type="submit" id="coSubmit" style="justify-content:center">ادفع 20% الآن عبر فواتيرك</button>
@@ -83,7 +68,7 @@
    <h3 style="margin-bottom:16px">ملخص الدفع</h3>
    <div class="rowline"><span>الإجمالي</span><b id="coTotal">0</b></div>
    <div class="rowline"><span>خطة الدفع</span><b id="coPlan">تقسيط 20% + 80%</b></div>
-   <div class="rowline"><span>طريقة الدفع</span><b id="coMethod">بطاقة</b></div>
+   <div class="rowline"><span>طريقة الدفع</span><b id="coMethod">فواتيرك — صفحة دفع آمنة</b></div>
    <div class="rowline"><span id="coNowLbl">تدفعه الآن (20%)</span><b id="coNow" style="color:#7CF0B4">0</b></div>
    <div class="rowline hl"><span id="coLaterLbl">الباقي قبل الجلسة</span><b id="coLater">0</b></div>
    <p class="tiny" id="coNoAuto" style="margin-top:14px">الدفعة المتبقية 80% لا تُخصم تلقائيًا؛ تُدفع يدويًا عبر رابط قبل الجلسة الأولى.</p>

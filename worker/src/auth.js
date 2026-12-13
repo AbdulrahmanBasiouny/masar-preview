@@ -29,6 +29,7 @@ import {
   timingSafeCompare,
 } from "./util.js";
 import { validateAuthRegister, validateChangePassword, validateEmail, validateLogin, validateName, validatePassword, validatePhone, validateProfileUpdate } from "./validation.js";
+import { sendPasswordResetEmail } from "./email.js";
 
 const PBKDF2_ITERATIONS = 600000; // new passwords; old hashes verify at their stored count
 const PBKDF2_KEY_LEN = 32; // bytes
@@ -286,10 +287,11 @@ export async function handleAuthForgot(request, env) {
     used: 0,
     created_at: nowIso(),
   });
-  // STUB — NOT SENT. No email service is connected. The reset email is
-  // prepared here only; sending it needs an email service + owner approval.
-  // The token itself is never returned in the response.
-  void token;
+  // Resend (owner-approved 2026-12-12): sends only when RESEND_API_KEY +
+  // EMAIL_FROM are configured; otherwise an honest no-op. The token is
+  // never returned in the response, and the generic message is unchanged
+  // either way (no account-existence leak).
+  await sendPasswordResetEmail(env, trainee, token);
   return jsonResponse(generic);
 }
 
