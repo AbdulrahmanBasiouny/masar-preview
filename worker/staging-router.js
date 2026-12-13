@@ -26,10 +26,13 @@
  * "/faq.html", "/about.html", "/contact.html", "/shop.html",
  * "/cart.html" -> new site. Segment-aware matching guarantees
  * "/shop" never swallows "/shop.html".
- * "/sitemap*.xml" and "/robots.txt" -> WordPress in phase 1 (decision
- * noted 2026-12-13): the new site's robots.txt/sitemap.xml are preview
- * noindex/empty placeholders and must not replace WordPress's until a
- * combined sitemap covering both systems is approved.
+ * "/sitemap.xml", "/sitemap_index.xml", WordPress child sitemaps and
+ * "/robots.txt" -> WordPress until owner approves launch flip.
+ * Prepared 2026-12-13 (dev only, not live): unified sitemap index in
+ * sitemap.xml (new sitemap-new.xml + WordPress child sitemaps, old
+ * paths preserved), launch robots.txt, index,follow meta and preview
+ * footer removed. Only "/sitemap-new.xml" is a static exception so
+ * the new marketing sitemap can be verified on staging.
  *
  * This file is standalone: it does not import or change the existing
  * API Worker (src/index.js) and is not referenced by wrangler.toml.
@@ -117,7 +120,7 @@ export const OLD_SYSTEM_PREFIXES = [
 
 /* New-site static allowlist. Everything else defaults to WordPress. */
 const STATIC_PREFIXES = ["/assets/", "/img/", "/photos/"];
-const STATIC_EXACT = new Set(["/", "/logo.webp", "/favicon.ico"]);
+const STATIC_EXACT = new Set(["/", "/logo.webp", "/favicon.ico", "/sitemap-new.xml"]); // prepared 2026-12-13: new-site sitemap only; /sitemap.xml + /robots.txt stay WordPress until owner launch flip
 const STATIC_HTML = /^\/(?:p\/)?[^/]+\.html$/;
 
 /* Duplicate policy pages (P1-5, verified 2026-12-13): policy-*.html carry

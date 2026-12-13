@@ -1,5 +1,14 @@
-# Preview build of the Masar redesign. Not for indexing.
-# Crawling stays allowed on purpose so search engines can read the noindex
-# meta tag on every page. No sitemap is advertised from this folder.
+# Masar Academy — prepared 2026-12-13 for phase-1 launch (marketing + WhatsApp inquiries).
+# NOT live yet: staging router still sends /robots.txt to WordPress until owner approves launch flip.
 User-agent: *
 Allow: /
+Disallow: /dashboard.html
+Disallow: /profile.html
+Disallow: /portal.html
+Disallow: /cart.html
+Disallow: /checkout.html
+Disallow: /login.html
+Disallow: /register.html
+Disallow: /forgot-password.html
+
+Sitemap: https://masar-academy.org/sitemap.xml

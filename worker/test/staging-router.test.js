@@ -103,6 +103,7 @@ test("classify: static allowlist vs WordPress (incl. unknown -> WP)", () => {
   assert.equal(c("/sitemap.xml"), "old");
   assert.equal(c("/sitemap_index.xml"), "old");
   assert.equal(c("/page-sitemap.xml"), "old");
+  assert.equal(c("/sitemap-new.xml"), "static"); // prepared new-site sitemap exception
   // Unknown root paths (old blog articles etc.) default to WordPress
   assert.equal(c("/some-old-blog-article/"), "old");
   assert.equal(c("/category/news/"), "old");

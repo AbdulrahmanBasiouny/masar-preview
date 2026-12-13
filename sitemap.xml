@@ -1,3 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Preview build: deliberately empty. Nothing in / belongs in an index. -->
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"></urlset>
+<!-- Unified sitemap index prepared 2026-12-13, NOT live: staging router still sends /sitemap.xml to WordPress until owner approves launch flip. Includes new marketing sitemap + existing WordPress child sitemaps so old-system paths are never dropped. -->
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <sitemap><loc>https://masar-academy.org/sitemap-new.xml</loc></sitemap>
+  <sitemap><loc>https://masar-academy.org/page-sitemap.xml</loc></sitemap>
+  <sitemap><loc>https://masar-academy.org/courses-sitemap.xml</loc></sitemap>
+  <sitemap><loc>https://masar-academy.org/lesson-sitemap.xml</loc></sitemap>
+  <sitemap><loc>https://masar-academy.org/tutor_quiz-sitemap.xml</loc></sitemap>
+  <sitemap><loc>https://masar-academy.org/product-sitemap.xml</loc></sitemap>
+  <sitemap><loc>https://masar-academy.org/post-sitemap.xml</loc></sitemap>
+  <sitemap><loc>https://masar-academy.org/category-sitemap.xml</loc></sitemap>
+</sitemapindex>
