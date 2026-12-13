@@ -163,3 +163,13 @@ html body .bento-card.featured p:not(#a#b#c#d){color:#E3EAF6!important}
 html body .pcov .cardico,html body .prog .im .cardico{background:rgba(15,42,85,.55);border:1px solid rgba(43,224,140,.6)}
 html body .mode-toggle button[aria-pressed="true"]:not(#a#b#c#d){background:#0F2A55!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
 html body .mode-toggle button:not([aria-pressed="true"]){color:#0F2A55!important;-webkit-text-fill-color:#0F2A55!important}
+
+/* ---------- Gemini final touches 2026-12-13 ---------- */
+/* 3. Programs filter counter + search placeholder contrast on white bar */
+html body .cfilter .ccount{color:#0F2A55!important}
+html body .cfilter .ccount b,html body .cfilter #cnum{color:#0F2A55!important;-webkit-text-fill-color:#0F2A55!important}
+html body .cfilter .csearch input::placeholder{color:#46587A!important;opacity:1}
+/* 4. Two-Tone card head: badge and icon separated, opposite sides, no overlap */
+html body .pcard .pcov,html body .prog .im{position:relative}
+html body .pcov .pchip{position:absolute;top:14px;inset-inline-start:14px;inset-inline-end:auto;max-width:calc(100% - 86px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;z-index:3}
+html body .pcov .cardico,html body .prog .im .cardico{top:14px;inset-inline-end:14px;inset-inline-start:auto;z-index:3;flex:none}

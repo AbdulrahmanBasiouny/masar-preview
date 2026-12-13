@@ -103,4 +103,11 @@
     var f = e.target;
     if (f && f.getAttribute('aria-invalid') === 'true') check(f);
   }, true);
+  /* Preselect contact program from ?p=<slug> (quote-request context). */
+  document.addEventListener('DOMContentLoaded', function () {
+    var sel = document.getElementById('contactProgram');
+    if (!sel) return;
+    var slug = new URLSearchParams(location.search).get('p');
+    if (slug && sel.querySelector('option[value="' + slug + '"]')) sel.value = slug;
+  });
 })();

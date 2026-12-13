@@ -251,7 +251,7 @@
       e.target.classList.add('in');
       io.unobserve(e.target);
     });
-  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+  }, { rootMargin: '0px 0px 40% 0px', threshold: 0.01 });
   each('.rv', function (el) { io.observe(el); });
 
   /* ---- 2. parallax on art bands and cover artwork ----------------------- */
@@ -326,7 +326,7 @@
   if('IntersectionObserver' in window){
     io=new IntersectionObserver(function(rows){
       rows.forEach(function(r){ if(r.isIntersecting){ r.target.classList.add('lxin'); r.target.classList.add('in'); io.unobserve(r.target); } });
-    },{rootMargin:'0px 0px -6% 0px',threshold:.05});
+    },{rootMargin:'0px 0px 40% 0px',threshold:.01});
     els.forEach(function(e){ io.observe(e); });
   }
   /* safety: anything still hidden while on screen gets shown */
@@ -337,7 +337,7 @@
     [].forEach.call(d.querySelectorAll('.rv:not(.in),.lxrev:not(.lxin)'),function(e){
       var b=e.getBoundingClientRect();
       if(b.height===0) return;
-      if(b.top < vh*1.15 && b.bottom > -vh*0.5){ e.classList.add('lxin'); e.classList.add('in'); }
+      if(b.top < vh*1.6 && b.bottom > -vh*0.5){ e.classList.add('lxin'); e.classList.add('in'); }
     });
   }
   function queue(){ if(!t) t=setTimeout(sweep,180); }

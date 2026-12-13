@@ -8,7 +8,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   const bar=document.querySelector('.bar');
   const onScroll=()=>{const h=document.documentElement;const p=h.scrollTop/(h.scrollHeight-h.clientHeight||1);if(bar)bar.style.transform='scaleX('+p+')';};
   document.addEventListener('scroll',onScroll,{passive:true});onScroll();
-  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px 40% 0px',threshold:.01});
   document.querySelectorAll('.rv').forEach((el)=>{io.observe(el)});
   const b=document.querySelector('.burger'),nav=document.querySelector('.nav');
   if(b&&nav){b.setAttribute('aria-expanded','false');b.addEventListener('click',()=>{const open=nav.classList.toggle('open');b.setAttribute('aria-expanded',open?'true':'false');});nav.addEventListener('click',e=>{if(e.target.closest('a')){nav.classList.remove('open');b.setAttribute('aria-expanded','false');}});document.addEventListener('keydown',e=>{if(e.key==='Escape'){nav.classList.remove('open');b.setAttribute('aria-expanded','false');}});}
@@ -303,7 +303,9 @@ window.MasarWhatsApp=(function(){
     /* 2) Program pages: inquiry CTA inside the price box, under the
        register/pay button (priced and Lead-Only/unpriced alike). */
     var pricebox=document.querySelector('.pricebox');
-    if(pc.context==='program'&&pricebox&&!pricebox.querySelector('[data-wa-auto]')){
+    var primaryBtn=pricebox?pricebox.querySelector('a.btn.p'):null;
+    var primaryIsWa=!!(primaryBtn&&/wa\.me/.test(primaryBtn.getAttribute('href')||''));
+    if(pc.context==='program'&&pricebox&&!primaryIsWa&&!pricebox.querySelector('[data-wa-auto]')){
       var cta=makeAnchor('program',pc.program,'استفسر عبر واتساب','btn s');
       cta.style.cssText='display:flex;justify-content:center;margin-top:12px';
       var primary=pricebox.querySelector('a.btn.p');
