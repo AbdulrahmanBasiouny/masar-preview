@@ -140,6 +140,32 @@
       form.insertBefore(box, form.firstChild);
     }
     box.textContent = msg;
+    /* WhatsApp fallback: a failed form/API submit is never a dead end.
+       Context: corporate form -> corporate template; contact form ->
+       the selected program (if any); anything else -> general.
+       Number/templates come from window.MasarWhatsApp (assets/site.js,
+       loaded before this file on every page); if it is unavailable the
+       plain error text still shows. DOM-built anchor: no user input is
+       interpolated into HTML. */
+    if (window.MasarWhatsApp) {
+      var waContext = "general", waProgram = "";
+      if (form.id === "corpForm") waContext = "corporate";
+      else if (form.id === "contactForm") {
+        var sel = form.querySelector("#contactProgram");
+        if (sel && sel.value && sel.value !== "other" && sel.selectedOptions[0]) {
+          waContext = "program"; waProgram = sel.selectedOptions[0].textContent;
+        }
+      }
+      var wa = document.createElement("a");
+      wa.href = window.MasarWhatsApp.link(waContext, waProgram);
+      wa.target = "_blank"; wa.rel = "noopener";
+      wa.setAttribute("data-wa-auto", "form-error");
+      wa.style.cssText = "color:#7CF0B4;text-decoration:underline";
+      wa.textContent = "راسلنا عبر واتساب";
+      box.appendChild(document.createTextNode(" — أو "));
+      box.appendChild(wa);
+      box.appendChild(document.createTextNode(" وسنرد عليك مباشرة."));
+    }
     box.hidden = false;
     box.scrollIntoView({ behavior: "smooth", block: "center" });
   }
@@ -870,7 +896,7 @@
         }
         form.querySelectorAll("input,textarea,select,button").forEach(function (el) { el.disabled = true; });
       } else {
-        formError(form, errText(r) + " — أو راسلنا مباشرة على support@masar-academy.org أو +966 57 748 0348.");
+        formError(form, errText(r) + " — أو راسلنا مباشرة على support@masar-academy.org.");
       }
     });
   }

@@ -11,7 +11,7 @@ const registration = {
 test("crm: registration payload has the exact documented fields", () => {
   const payload = formatRegistrationForCRM(registration);
   assert.deepEqual(Object.keys(payload).sort(), [
-    "amountSar", "createdAt", "email", "marketerId", "mode", "name",
+    "amountSar", "createdAt", "email", "kind", "marketerId", "mode", "name",
     "phone", "plan", "programSlug", "reference", "source", "status",
   ].sort());
   assert.equal(payload.source, "preview-worker");

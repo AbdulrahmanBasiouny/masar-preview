@@ -25,3 +25,32 @@ FAWATERK_BASE_URL = "https://staging.fawaterk.com"
 # Local-dev mock mode: "0" (default, real Fawaterk calls) or "1" (fake
 # payment URL, no network). Never "1" in production.
 FAWATERK_MOCK = "0"
+
+# --- Staging environment (prepared 2026-12-13, NOT deployed) ---
+# Deploy only after owner approval + Cloudflare access:
+#   wrangler d1 create masar-preview-staging-db
+#   (paste returned database_id below; id is not a secret)
+#   wrangler d1 migrations apply masar-preview-staging-db --env staging --remote
+#   wrangler deploy --env staging
+# Secrets via `wrangler secret put <NAME> --env staging` only, never here:
+#   SESSION_SECRET, ADMIN_SECRET, FAWATERK_CLIENT_ID,
+#   FAWATERK_CLIENT_SECRET, FAWATERK_WEBHOOK_SECRET, RESEND_API_KEY,
+#   CRM_SHARED_SECRET
+# Plain vars to set per environment: SITE_BASE_URL, EMAIL_FROM,
+#   LEAD_NOTIFY_EMAIL, CRM_IMPORT_URL (leave unset = CRM link inert),
+#   LEAD_RATE_LIMIT_* (optional; code defaults apply).
+# Recommended production route later: same domain, path /api/* ->
+# this Worker; staging uses the workers.dev subdomain, no DNS change.
+[env.staging]
+name = "masar-preview-worker-staging"
+
+[[env.staging.d1_databases]]
+binding = "DB"
+database_name = "masar-preview-staging-db"
+database_id = "REPLACE-WITH-STAGING-D1-DATABASE-ID"
+migrations_dir = "migrations"
+
+[env.staging.vars]
+FAWATERK_BASE_URL = "https://staging.fawaterk.com"
+FAWATERK_MOCK = "0"
+EMAIL_MOCK = "0"

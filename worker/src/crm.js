@@ -1,15 +1,20 @@
 // crm.js — CRM payload formatting + env-gated forward client.
-// The CRM (Masar CRM & ERP) has NO public import API yet. forwardToCRM is
-// INERT by default: without BOTH CRM_IMPORT_URL and CRM_SHARED_SECRET in
-// env it returns { ok:false, reason:"not-connected" } and makes no network
-// call. It is still NEVER called in the live path (register/pay prepare
-// payloads only) — wiring it in needs the CRM-side import action, an
-// outbox/retry decision, and owner approval. See CRM_INTEGRATION.md.
+// forwardToCRM is INERT by default: without BOTH CRM_IMPORT_URL and
+// CRM_SHARED_SECRET in env it returns { ok:false, reason:"not-connected" }
+// and makes no network call. Since 2026-12-13 it IS called in the live
+// path, but only through the durable outbox (crm-outbox.js, migration
+// 0006): lead/registration/payment rows are retained in D1 first, queued,
+// attempted once, and retried via POST /api/admin/crm-retry — a failed or
+// unconfigured forward is visible state, never silent loss and never
+// reported as CRM success. Production stays off until the owner sets the
+// shared secret on both sides and approves. See CRM_INTEGRATION.md.
 //
 // Contract (Worker -> CRM):
 //   POST {CRM_IMPORT_URL}            (https; http only for localhost dev)
 //   Authorization: Bearer <CRM_SHARED_SECRET>   (env secret, never logged)
-//   Idempotency-Key: reg:{reference} | pay:{orderId}:{paymentStatus}
+//   Idempotency-Key: reg:{reference} (registration AND lead/contact/
+//   corporate — payload.kind distinguishes; the CRM import checks this
+//   exact form) | pay:{orderId}:{paymentStatus}
 //   Body: { type: "registration"|"payment", idempotencyKey, payload }
 //   CRM must: verify the shared secret (timing-safe), validate program
 //   slug + amount against ITS catalog (never trust payload amounts),
@@ -18,6 +23,7 @@
 
 export function formatRegistrationForCRM(registration) {
   return {
+    kind: "registration",
     name: registration.name,
     phone: registration.phone,
     email: registration.email,
@@ -30,6 +36,31 @@ export function formatRegistrationForCRM(registration) {
     reference: registration.reference,
     source: "preview-worker",
     createdAt: registration.created_at,
+  };
+}
+
+/**
+ * Lead / contact / corporate inquiry payload (POST /api/lead rows).
+ * kind is the lead source ('contact' | 'corporate') or 'lead' for a TBD
+ * price-notification lead. The CRM treats every non-registration kind as
+ * lead-only. No amount is ever attached to an inquiry.
+ */
+export function formatLeadForCRM(lead) {
+  return {
+    kind: lead.source === "contact" || lead.source === "corporate" ? lead.source : "lead",
+    name: lead.name,
+    phone: lead.phone,
+    email: lead.email,
+    programSlug: lead.program_slug || null,
+    mode: "live",
+    marketerId: null,
+    amountSar: null,
+    plan: null,
+    status: "lead",
+    reference: lead.reference,
+    source: "preview-worker",
+    notes: lead.notes || null,
+    createdAt: lead.created_at,
   };
 }
 

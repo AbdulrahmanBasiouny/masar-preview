@@ -50,6 +50,7 @@ const UNIQUE_COLUMNS = {
   leads: ["reference"],
   payments: ["fawaterk_transaction_id"],
   webhook_events: ["event_id"],
+  crm_outbox: ["idempotency_key"],
 };
 
 function uniqueViolation(table, col, value) {

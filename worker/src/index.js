@@ -22,6 +22,7 @@ import { handlePayCreate, handlePayWebhook } from "./pay.js";
 import { handleReconcile } from "./reconcile.js";
 import { handleRefund } from "./refunds.js";
 import { handleGrant, handleRevoke } from "./grants.js";
+import { handleCrmRetry } from "./crm-outbox.js";
 import { errorResponse, jsonResponse } from "./util.js";
 
 const routes = [
@@ -44,6 +45,7 @@ const routes = [
   ["POST", "/api/admin/refund", (req, env) => handleRefund(req, env)],
   ["POST", "/api/admin/grant", (req, env) => handleGrant(req, env, programsData)],
   ["POST", "/api/admin/revoke", (req, env) => handleRevoke(req, env)],
+  ["POST", "/api/admin/crm-retry", (req, env) => handleCrmRetry(req, env)],
   [
     "POST",
     "/api/pay/webhook",

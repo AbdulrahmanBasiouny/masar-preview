@@ -1,13 +1,27 @@
 # CRM integration — Masar CRM & ERP handoff
 
-Status: **NOT CONNECTED.** The CRM has no public import API yet. Nothing
-in this Worker writes to the CRM. `forwardToCRM(payload, env)` in
-`src/crm.js` is an env-gated client: without BOTH `CRM_IMPORT_URL` and
-`CRM_SHARED_SECRET` (env secrets only) it returns
-`{ ok: false, reason: "not-connected" }` and makes no network call. It is
-never called in the live path; registrations record
-`crm_forward='not-connected'`. Do **not** modify the CRM artifact as part
-of this Worker.
+Status: **BUILT + TESTED WITH FAKE DATA, PRODUCTION OFF.** The CRM-side
+import exists (standalone `POST /import/website` + staging action
+`importWebsiteEvent`: shared-secret hash compare, idempotent, price
+validation, Lead-only for unconfirmed/corporate, payment default-deny).
+`forwardToCRM(payload, env)` in `src/crm.js` is env-gated: without BOTH
+`CRM_IMPORT_URL` and `CRM_SHARED_SECRET` (env secrets only) it returns
+`{ ok: false, reason: "not-connected" }` and makes no network call.
+
+Since 2026-12-13 forwarding IS wired into the live path through a
+durable outbox (`src/crm-outbox.js`, migration `0006_crm_outbox.sql`):
+every lead/contact/corporate inquiry, registration, and verified paid
+webhook is retained in D1 first, queued in `crm_outbox`
+(UNIQUE idempotency key), attempted once, and reported honestly as
+`crmForward: 'sent' | 'failed' | 'not-connected'` — never as CRM success
+on failure. Failed/pending rows keep `attempts` + `last_error` and are
+retried by `POST /api/admin/crm-retry` (ADMIN_SECRET, oldest first,
+limit ≤50). There is no automatic cron retry yet (no scheduled handler);
+retry is an operator call until a cron trigger is approved at deploy.
+Production stays off until the owner sets the shared secret on both
+sides via secure entry, the CRM platform exposes a trusted HTTP header
+adapter, the PMP self-study CRM row decision is made, and the owner
+manual-tests + approves.
 
 ## Worker -> CRM contract (implemented Worker-side, 2026-12-13)
 
@@ -24,8 +38,13 @@ of this Worker.
   2xx JSON `{ "ok": true, "crmId": ..., "duplicate": false }`.
 - Worker failure handling: non-2xx -> `{ ok:false, reason:"crm_error", status }`;
   network error -> `{ ok:false, reason:"network_error" }`; never throws
-  into registration/payment flows. Wiring the call into register/pay
-  (with outbox/retry bookkeeping) still needs the CRM action + approval.
+  into registration/payment flows. The outbox records the outcome
+  (`pending`/`failed`/`sent`, attempts, last_error) and
+  `POST /api/admin/crm-retry` redelivers; CRM idempotency makes
+  redelivery safe. Lead/contact/corporate payloads ride
+  `type:"registration"` with `payload.kind` = `lead|contact|corporate`
+  and key `reg:{LEAD-reference}` (the exact form the CRM import checks);
+  the CRM keeps every non-registration kind Lead-only.
 
 ## Exact payloads the Worker prepares
 

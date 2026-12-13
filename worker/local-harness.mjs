@@ -58,6 +58,12 @@ export function makeEnv() {
     // by tests). The mock query NEVER invents a paid status for an
     // unseeded invoice.
     __fawaterkMockState: new Map(),
+    // CRM forward (dev only): set CRM_IMPORT_URL + CRM_SHARED_SECRET in
+    // the harness process env to exercise the outbox against a local
+    // standalone CRM. Unset = inert 'not-connected', exactly like prod
+    // before owner configuration. Never put a real secret here.
+    ...(process.env.CRM_IMPORT_URL ? { CRM_IMPORT_URL: process.env.CRM_IMPORT_URL } : {}),
+    ...(process.env.CRM_SHARED_SECRET ? { CRM_SHARED_SECRET: process.env.CRM_SHARED_SECRET } : {}),
   };
 }
 

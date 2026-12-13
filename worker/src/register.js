@@ -3,8 +3,11 @@
 // TBD programs (400, "price to be determined before payment"), handles the
 // free program (amount 0, status "free"), otherwise stores a registration
 // with the total amount from programs.json (plan defaults to "install").
-// No email is sent. No CRM write happens. The CRM payload is prepared via
-// crm.js and the forward stub is NOT called; crm_forward='not-connected'.
+// CRM forwarding goes through the durable outbox (crm-outbox.js): the
+// registration/lead row is retained in D1 first, then queued + attempted
+// once. Unconfigured = crm_forward 'not-connected' (queued, no network);
+// failure = 'failed' (queued for /api/admin/crm-retry); the response
+// reports crmForward honestly and never claims CRM success on failure.
 //
 // ONE REGISTRATION PER TRAINEE+PROGRAM+MODE: a second POST /api/register
 // for the same trainee (or same email while anonymous) + program + mode
@@ -32,7 +35,8 @@
 
 import { dbInsert, isUniqueViolation } from "./db.js";
 import { computeAmount, getProgram, isFree, isTBD } from "./prices.js";
-import { formatRegistrationForCRM } from "./crm.js";
+import { formatLeadForCRM, formatRegistrationForCRM } from "./crm.js";
+import { enqueueCrmForward } from "./crm-outbox.js";
 import { errorResponse, generateReference, jsonResponse, nowIso, randomId } from "./util.js";
 import { sanitizeMarketerId, validateLead, validateRegistration } from "./validation.js";
 import { checkLeadRateLimit, clientIp } from "./ratelimit.js";
@@ -48,8 +52,9 @@ async function readJson(request) {
   }
 }
 
-function registrationResponse(registration, amount, reused = false) {
+function registrationResponse(registration, amount, reused = false, crmForward = "not-connected") {
   return {
+    crmForward,
     reference: registration.reference,
     status: registration.status,
     amountSar: registration.amount_sar,
@@ -110,7 +115,8 @@ export async function handleRegister(request, env, programs) {
     if (free && trainee) {
       await ensureEnrolment(env, { traineeId: trainee.id, programSlug: body.programSlug, mode, source: "free" });
     }
-    return jsonResponse(registrationResponse(registration, amount, true), 201);
+    const crm = await enqueueCrmForward(env, formatRegistrationForCRM(registration));
+    return jsonResponse(registrationResponse(registration, amount, true, crm.status), 201);
   }
 
   registration = buildRegistration({
@@ -141,7 +147,8 @@ export async function handleRegister(request, env, programs) {
         if (free && trainee) {
           await ensureEnrolment(env, { traineeId: trainee.id, programSlug: body.programSlug, mode, source: "free" });
         }
-        return jsonResponse(registrationResponse(existing, amount, true), 201);
+        const crm = await enqueueCrmForward(env, formatRegistrationForCRM(existing));
+        return jsonResponse(registrationResponse(existing, amount, true, crm.status), 201);
       }
     }
     throw e;
@@ -152,11 +159,11 @@ export async function handleRegister(request, env, programs) {
     await ensureEnrolment(env, { traineeId: trainee.id, programSlug: body.programSlug, mode, source: "free" });
   }
 
-  // CRM payload is PREPARED only — forwardToCRM is NOT called (not connected).
-  const crmPayload = formatRegistrationForCRM(registration);
-  void crmPayload;
+  // Durable CRM queue + one delivery attempt (never blocks/fails the
+  // registration; failure stays visible in crm_outbox for retry).
+  const crm = await enqueueCrmForward(env, formatRegistrationForCRM(registration));
 
-  return jsonResponse(registrationResponse(registration, amount, false), 201);
+  return jsonResponse(registrationResponse(registration, amount, false, crm.status), 201);
 }
 
 export async function handleLead(request, env, programs) {
@@ -215,8 +222,11 @@ export async function handleLead(request, env, programs) {
   // Team notification via Resend when configured (LEAD_NOTIFY_EMAIL);
   // honest no-op otherwise, never blocks or duplicates the lead.
   await sendLeadNotification(env, lead);
+  // Durable CRM queue + one delivery attempt. The lead is already
+  // retained in D1; crmForward reports the true forwarding state.
+  const crm = await enqueueCrmForward(env, formatLeadForCRM(lead));
   return jsonResponse(
-    { reference: lead.reference, status: "lead", programSlug: slug, ...(source ? { source } : {}) },
+    { reference: lead.reference, status: "lead", programSlug: slug, crmForward: crm.status, ...(source ? { source } : {}) },
     201,
   );
 }

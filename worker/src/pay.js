@@ -50,6 +50,8 @@ import { authenticate } from "./auth.js";
 import { errorResponse, generateReference, jsonResponse, nowIso, randomId, splitName } from "./util.js";
 import { sanitizeMarketerId, validatePayCreate } from "./validation.js";
 import { buildRegistration, ensureEnrolment, findRegistration, linkRegistrationToTrainee } from "./registrations.js";
+import { formatPaymentForCRM, formatRegistrationForCRM } from "./crm.js";
+import { enqueueCrmForward } from "./crm-outbox.js";
 
 async function readJson(request) {
   try {
@@ -168,6 +170,11 @@ export async function handlePayCreate(request, env, programs) {
       }
     }
   }
+
+  // Queue the registration for the CRM (durable outbox; idempotent, so a
+  // checkout-first journey and register->checkout both land exactly one
+  // queue row). Never blocks payment creation.
+  await enqueueCrmForward(env, formatRegistrationForCRM(registration));
 
   // ---- Free program: no Fawaterk call at all.
   if (free) {
@@ -454,5 +461,10 @@ export async function handlePayWebhook(request, env, _programs, options = {}) {
     }
     throw e;
   }
-  return jsonResponse({ status: "paid", orderId: order.id });
+  // Queue the verified payment for the CRM (durable outbox, one attempt).
+  // A CRM failure never un-pays the order or fails the webhook: the row
+  // stays queued for /api/admin/crm-retry, and the CRM settles at most
+  // one matching instalment (default-deny) when it does arrive.
+  const crm = await enqueueCrmForward(env, formatPaymentForCRM({ ...order, status: "paid" }, payment));
+  return jsonResponse({ status: "paid", orderId: order.id, crmForward: crm.status });
 }

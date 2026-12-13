@@ -60,7 +60,8 @@ worker/
   src/grants.js          POST /api/admin/grant + /api/admin/revoke (one trainee + one programme, recorded terms, audit-logged; no bulk mode)
   src/audit.js           append-only audit_log writer
   src/registrations.js   one-registration / one-enrolment reuse helpers
-  src/crm.js             CRM payload formatters + forward stub (NOT connected)
+  src/crm.js             CRM payload formatters + env-gated forward client
+  src/crm-outbox.js      durable CRM queue + POST /api/admin/crm-retry (migration 0006)
   src/entitlements.js    isEntitled — deny by default
   src/util.js            JSON responses, ids/references, HMAC, base64url, timing-safe compare
   migrations/0001_init.sql   D1 schema
@@ -276,6 +277,8 @@ dashboard). Never put them in `wrangler.toml`, code, tests, or Git.
 | `LEAD_NOTIFY_EMAIL` | Optional team inbox notified on each new lead/inquiry |
 | `SITE_BASE_URL` | Public site base for reset links, e.g. `https://masar-academy.org` |
 | `EMAIL_MOCK` | `1` forces email mock mode (local dev only) |
+| `CRM_IMPORT_URL` | CRM import endpoint (https; http localhost dev only). Unset = forwards queue `not-connected` |
+| `CRM_SHARED_SECRET` | Shared secret matching the CRM `website_import_secret` setting (secret; secure entry both sides) |
 
 ## Configure wrangler.toml bindings
 
@@ -294,6 +297,6 @@ dashboard). Never put them in `wrangler.toml`, code, tests, or Git.
 | Deployment (`wrangler deploy`) | Needs a Cloudflare account + owner approval. No login was performed; `wrangler` is not installed. |
 | Fawaterk live use | Needs staging verification of the exact v3 webhook canonical string + timestamp field, and the owner's **live** Fawaterk credentials (entered by the owner via `wrangler secret`, never in chat). |
 | Fawaterk query/reconcile + Fawaterk-side refunds (live) | Needs **staging credentials** (client id/secret for `staging.fawaterk.com`) to confirm (a) `GET /api/v2/getInvoiceData/{invoiceId}` reflects v3-created invoices and its exact `paid`/status values, (b) the webhook timestamp field, and (c) the refund API/endpoint. The query path is built and tested ONLY against the mock client — do not trust reconcile for live orders until staging confirms it. The refund endpoint records refunds in our books; returning money through Fawaterk itself is a separate, unverified step. |
-| CRM write | The CRM has no public API. Needs a new CRM read/write action or import + owner approval. Payloads are formatted in `src/crm.js`; `forwardToCRM` is a stub that returns `not-connected` and is never called. See `CRM_INTEGRATION.md`. |
+| CRM write (production) | Built + fake-data tested end-to-end (outbox `src/crm-outbox.js` + migration 0006 + `POST /api/admin/crm-retry`; CRM import on standalone/staging). Production off: needs shared secret via secure entry on both sides + trusted HTTP header adapter on the CRM platform + PMP self-study CRM row decision + owner manual test/approval. Until then forwards queue as `not-connected` in D1 — retained, never lost, never reported as sent. See `CRM_INTEGRATION.md`. |
 | Email sending (reset emails, lead notifications, marketer emails) | Resend approved by owner 2026-12-12; `src/email.js` implemented + tested (reset link + lead notification, honest no-op until configured). Remaining: Resend account/API key (owner, via secret), SPF/DKIM/DMARC DNS on the sending domain, `EMAIL_FROM`/`LEAD_NOTIFY_EMAIL`/`SITE_BASE_URL` values, and reset landing-page token UI. Marketer emails still need the CRM connection. |
 | Migration of existing WordPress enrolments | Needs the owner's entitlement batch approvals for the 96 enrolments with no order and the 29 with an unpaid/cancelled/on-hold/draft order (corrected figures, 2026-12-08; grant queue prepared: 36 completed Risk Workshop registrations + 6 payment-evidence cases, nothing activated). See `MIGRATION_NOTES.md`. Nothing was migrated. |

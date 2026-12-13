@@ -241,3 +241,82 @@ document.addEventListener('DOMContentLoaded',()=>{
   showDemo('#forgotForm','#forgotSuccess');
   showDemo('#profileForm','#profileSaved');
 });
+
+/* WhatsApp inquiry fallback (2026-12-13, dev only — not published).
+   SINGLE SOURCE for the WhatsApp number + prefilled Arabic messages.
+   Number = +966 57 748 0348, confirmed by the owner 2026-12-13 as
+   the SOLE official WhatsApp number for Masar inquiries; unified
+   across all pages/buttons/links/contact data, old numbers removed.
+   If the number ever changes, change ONLY
+   `number`/`display` below — every link (static data-wa anchors are
+   re-derived from this config on load, injected CTAs, form-error
+   fallback) follows. Static hrefs in HTML are a no-JS fallback and
+   must be regenerated if the number changes (test asserts they match).
+   Links only open WhatsApp with a prefilled draft; nothing is sent. */
+window.MasarWhatsApp=(function(){
+  var CONFIG={
+    number:'966577480348',
+    display:'+966 57 748 0348',
+    templates:{
+      general:'السلام عليكم، أرغب في الاستفسار عن برامج أكاديمية مسار. هل يمكنكم مساعدتي؟',
+      corporate:'السلام عليكم، أرغب في طلب عرض تدريبي لمؤسستي من أكاديمية مسار. هل يمكنكم التواصل معي لبحث الاحتياج؟',
+      program:'السلام عليكم، أرغب في الاستفسار عن برنامج «{program}» في أكاديمية مسار. هل يمكنكم تزويدي بالتفاصيل ومواعيد البدء؟'
+    }
+  };
+  function message(context,program){
+    var t=CONFIG.templates[context]||CONFIG.templates.general;
+    if(context==='program'){
+      var name=(program||'').replace(/\s+/g,' ').trim();
+      if(!name)return CONFIG.templates.general;
+      t=t.replace('{program}',name);
+    }
+    return t;
+  }
+  function link(context,program){
+    return 'https://wa.me/'+CONFIG.number+'?text='+encodeURIComponent(message(context,program));
+  }
+  function pageContext(){
+    var path=location.pathname;
+    if(/\/p\/[^/]+\.html$/.test(path)){
+      var h1=document.querySelector('h1');
+      return {context:'program',program:h1?h1.textContent:''};
+    }
+    if(/(corporate|for-companies)\.html$/.test(path))return {context:'corporate',program:''};
+    return {context:'general',program:''};
+  }
+  function makeAnchor(context,program,text,className){
+    var a=document.createElement('a');
+    a.href=link(context,program);
+    a.target='_blank';a.rel='noopener';
+    a.setAttribute('data-wa-auto',context);
+    if(className)a.className=className;
+    a.textContent=text;
+    return a;
+  }
+  document.addEventListener('DOMContentLoaded',function(){
+    /* 1) Static CTAs: re-derive href from config (single source). */
+    document.querySelectorAll('a[data-wa]').forEach(function(a){
+      a.href=link(a.getAttribute('data-wa'),a.getAttribute('data-wa-program')||'');
+      a.target='_blank';a.rel='noopener';
+    });
+    var pc=pageContext();
+    /* 2) Program pages: inquiry CTA inside the price box, under the
+       register/pay button (priced and Lead-Only/unpriced alike). */
+    var pricebox=document.querySelector('.pricebox');
+    if(pc.context==='program'&&pricebox&&!pricebox.querySelector('[data-wa-auto]')){
+      var cta=makeAnchor('program',pc.program,'استفسر عبر واتساب','btn s');
+      cta.style.cssText='display:flex;justify-content:center;margin-top:12px';
+      var primary=pricebox.querySelector('a.btn.p');
+      if(primary&&primary.nextSibling)pricebox.insertBefore(cta,primary.nextSibling);
+      else pricebox.appendChild(cta);
+    }
+    /* 3) Every page: WhatsApp link in the footer contact column,
+       with the page's context (program name / corporate / general). */
+    var cols=document.querySelectorAll('footer .fg > div');
+    var contactCol=cols.length?cols[cols.length-1]:null;
+    if(contactCol&&!contactCol.querySelector('[data-wa-auto]')){
+      contactCol.appendChild(makeAnchor(pc.context,pc.program,'راسلنا عبر واتساب',''));
+    }
+  });
+  return {number:CONFIG.number,display:CONFIG.display,templates:CONFIG.templates,message:message,link:link};
+})();
