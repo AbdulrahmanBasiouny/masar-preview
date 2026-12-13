@@ -320,3 +320,25 @@ window.MasarWhatsApp=(function(){
   });
   return {number:CONFIG.number,display:CONFIG.display,templates:CONFIG.templates,message:message,link:link};
 })();
+
+/* «دخول المتدربين» — phased launch (2026-12-13, dev only, not published).
+   Trainees keep using the CURRENT WordPress/Tutor/WooCommerce system;
+   the header button must go there, not to this preview's portal.html.
+   SINGLE SOURCE: change TRAINEE_LOGIN_URL only.
+   Verified read-only 2026-12-13 (wordpress-path-inventory-2026-12-13.md):
+   https://masar-academy.org/account-login/ answers 200 with the real
+   login form (u/p fields), the panel is /control-panel/, and
+   /dashboard/ + /my-account/ are 404 — never link those. No real login
+   was performed; owner 1-minute check still required before launch. */
+window.MasarTraineeLogin=(function(){
+  var TRAINEE_LOGIN_URL='https://masar-academy.org/account-login/';
+  document.addEventListener('DOMContentLoaded',function(){
+    document.querySelectorAll('header .nav a').forEach(function(a){
+      if(a.textContent.trim()==='دخول المتدربين'){
+        a.href=TRAINEE_LOGIN_URL;
+        a.setAttribute('data-trainee-login','old-system');
+      }
+    });
+  });
+  return {url:TRAINEE_LOGIN_URL};
+})();

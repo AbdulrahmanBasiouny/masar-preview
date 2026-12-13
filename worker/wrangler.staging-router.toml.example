@@ -1,0 +1,32 @@
+# Masar phased-launch routing Worker — EXAMPLE ONLY, prepared 2026-12-13.
+# NOT deployed. No Cloudflare access used. Copy to wrangler.staging-router.toml
+# only after owner approval + Cloudflare access + fresh verified backup.
+#
+# Staging first: bind to a staging hostname on a zone the owner controls
+# (or workers.dev) and test against the real WordPress origin read-only
+# (login page /account-login/ loads, /control-panel/ shows the login
+# form when logged out; unknown root paths fall through to WordPress).
+# Production cutover (separate approval): change the route to
+#   masar-academy.org/*
+# Rollback: delete/disable that route in the Cloudflare dashboard
+# (Workers > masar-staging-router > Settings > Domains & Routes) —
+# traffic returns to the current WordPress site immediately; no DNS
+# change and no WordPress change are involved at any step.
+name = "masar-staging-router"
+main = "staging-router.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+# Staging route example (uncomment + set real staging hostname at deploy):
+# routes = [{ pattern = "staging.masar-academy.org/*", zone_name = "masar-academy.org" }]
+
+[vars]
+# New static site (Cloudflare Pages project for this repo).
+STATIC_ORIGIN = "https://REPLACE-masar-preview.pages.dev"
+# Current WordPress origin. Must reach the same WP install while WP
+# siteurl/home remain https://masar-academy.org (see staging-router.js).
+# Typically: add DNS record origin.masar-academy.org -> current hosting,
+# proxied OFF (grey cloud) or via Origin Rule Host-header override.
+WP_ORIGIN = "https://origin.masar-academy.org"
+# Existing API Worker (worker/src/index.js), staging env. Optional.
+API_ORIGIN = "https://REPLACE-masar-preview-worker-staging.workers.dev"
