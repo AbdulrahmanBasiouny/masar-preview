@@ -1,0 +1,165 @@
+/* Deraya-blueprint upgrade layer (2026-12-13, dev only, NOT deployed).
+   Loaded AFTER masar.v44.css on every page. Masar identity only:
+   navy #0F2A55, white, light blue #E3EAF6, mint #2BE08C. $0, no new claims. */
+:root{--navy:#0F2A55;--mint:#2BE08C;--mint-soft:#7CF2B8;--sky:#E3EAF6;--ease:cubic-bezier(.22,1,.36,1)}
+
+/* ---------- 6. Motion: scroll reveal 0.55s + hover lift + arrow slide ---------- */
+html body .rv{transition:opacity .55s var(--ease),transform .55s var(--ease)}
+html body .lxrev{transition:opacity .55s var(--ease),transform .55s var(--ease)}
+html body .card,html body .prog,html body .pcard,html body .bento-card{transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s var(--ease)}
+html body .card:hover,html body .prog:hover,html body .pcard:hover,html body .bento-card:hover{transform:translateY(-5px);box-shadow:0 22px 44px -18px rgba(15,42,85,.45),0 0 0 1px rgba(43,224,140,.55)}
+html body .prog .go span,html body .bento-card .go span,html body .more{display:inline-block;transition:transform .3s var(--ease)}
+html body .prog:hover .go span,html body .bento-card:hover .go span{transform:translateX(-5px)}
+html body a:focus-visible,html body button:focus-visible,html body input:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+
+/* ---------- 1. Header: 5 nav items + dropdowns + search + login + CTA ---------- */
+html body .hd .in{gap:18px}
+html body .nav{display:flex;align-items:center;gap:6px;margin-inline-start:auto}
+html body .nitem{position:relative}
+html body .nlink{display:inline-flex;align-items:center;gap:5px;background:none;border:0;cursor:pointer;font:inherit;font-size:15px;font-weight:700;color:#E3EAF6;padding:10px 12px;border-radius:10px;white-space:nowrap;min-height:44px}
+html body .nlink:hover,html body .nlink.on{color:#fff;background:rgba(255,255,255,.08)}
+html body .nlink.on{box-shadow:inset 0 -2px 0 var(--mint)}
+html body .nlink svg{transition:transform .25s var(--ease)}
+html body .nitem.open .nlink svg,html body .nitem:hover .nlink svg{transform:rotate(180deg)}
+html body .sub{position:absolute;top:calc(100% + 8px);inset-inline-start:0;min-width:230px;background:#fff;border:1px solid #E3EAF6;border-radius:16px;box-shadow:0 24px 48px -16px rgba(15,42,85,.35);padding:8px;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .22s var(--ease),transform .22s var(--ease),visibility .22s;z-index:70}
+html body .nitem:hover .sub,html body .nitem:focus-within .sub,html body .nitem.open .sub{opacity:1;visibility:visible;transform:none}
+html body .sub a{display:flex;align-items:center;min-height:44px;padding:9px 12px;border-radius:10px;color:#0F2A55;font-size:14.5px;font-weight:600}
+html body .sub a:hover{background:#E3EAF6;color:#0F2A55}
+html body .sopen{width:auto!important;height:44px!important;padding:0 14px!important;display:inline-flex!important;align-items:center;gap:8px;border-radius:999px!important;background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.22)!important;color:#fff!important;margin-inline-start:4px;font:inherit;font-size:14px;font-weight:600}
+html body .sopen kbd{font-family:inherit;font-size:11px;background:#E3EAF6;border:1px solid #C9D6EE;border-radius:6px;padding:1px 6px;color:#0F2A55}
+/* cart link stays hidden in header (existing design); element kept for badge */
+html body .tlogin{display:inline-flex;align-items:center;min-height:44px;padding:9px 16px;border:1.5px solid var(--mint);border-radius:999px;color:#fff!important;font-size:14.5px;font-weight:800;white-space:nowrap;background:rgba(43,224,140,.12)}
+html body .tlogin:hover{background:rgba(43,224,140,.25)}
+html body .hd .cta{min-height:44px;display:inline-flex;align-items:center}
+html body .burger{min-height:44px;min-width:44px;align-items:center;justify-content:center}
+@media(max-width:1240px){html body .sopen kbd{display:none}}
+@media(max-width:1140px){html body .sopen .sopen-t{display:none}html body .sopen{padding:0 12px}html body .cartb{font-size:13px}}
+@media(max-width:1024px){
+  html body .hd .nav{display:none!important}
+  html body .burger{display:inline-flex!important}
+  html body .hd .cta{display:none!important}
+  html body .hd .nav.open{display:flex!important;flex-direction:column;align-items:stretch;position:absolute;top:100%;inset-inline:0;background:#0F2A55;padding:14px 22px 22px;gap:2px;max-height:calc(100dvh - 70px);overflow:auto;box-shadow:0 30px 50px -20px rgba(15,42,85,.6)}
+  html body .nav.open .nlink{width:100%;justify-content:space-between;font-size:16px}
+  html body .nav.open .sub{position:static;opacity:1;visibility:visible;transform:none;background:rgba(255,255,255,.06);border:0;box-shadow:none;margin:2px 0 8px}
+  html body .nav.open .sub a{color:#E3EAF6}
+  html body .nav.open .sub a:hover{background:rgba(255,255,255,.1);color:#fff}
+}
+@media(max-width:640px){
+  html body .hd .in{gap:10px;padding:10px 14px}
+  html body .hd img{height:32px}
+    html body .tlogin{padding:8px 12px;font-size:13.5px}
+  html body .sopen{padding:0 10px}
+}
+
+/* ---------- 2. Hero: prominent search, most-searched tags, geometric art ---------- */
+html body .hero .hsearch{max-width:600px;margin-top:26px}
+html body .hero .hsearch-form,html body .hero .hsearch form{background:#fff;border:2px solid transparent;border-radius:16px;padding:6px;box-shadow:0 18px 40px -18px rgba(0,0,0,.5)}
+html body .hero .hsearch input{color:#0F2A55;font-size:16px;padding:10px 14px}
+html body .hero .hsearch input::placeholder{color:#5A6884}
+html body .hero .hsearch button[type=submit]{background:#0F2A55;color:#fff;border:0;border-radius:11px;padding:10px 22px;font:inherit;font-weight:800;cursor:pointer;min-height:44px}
+html body .hchips{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
+html body .hchips-l{color:#E3EAF6;font-size:13.5px;font-weight:700}
+html body .hchips a{display:inline-flex;align-items:center;min-height:38px;padding:6px 16px;border:1px solid rgba(227,234,246,.45);border-radius:999px;color:#fff;font-weight:700;font-size:14px;transition:.25s var(--ease)}
+html body .hchips a:hover{border-color:var(--mint);background:rgba(43,224,140,.15);transform:translateY(-2px)}
+html body .heroart{position:relative;min-height:420px}
+html body .hero svg.hart{width:100%;height:auto;display:block!important;opacity:1!important}
+@keyframes masar-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+html body .hfloat{position:absolute;background:#fff;color:#0F2A55;border-radius:18px;padding:16px 20px;box-shadow:0 24px 48px -18px rgba(0,0,0,.45);display:flex;flex-direction:column;gap:2px;max-width:250px;animation:masar-float 6s ease-in-out infinite}
+html body .hfloat b{font-family:var(--f-disp);font-size:16px}
+html body .hfloat small{color:#40506E;font-size:13px}
+html body .hfloat .pill{align-self:flex-start;background:#E3EAF6;color:#0F2A55;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;margin-top:6px}
+html body .fc-a{top:6%;inset-inline-start:2%}
+html body .fc-b{bottom:8%;inset-inline-end:2%;animation-delay:-3s}
+html body .fc-b small{color:#0B6B3A;font-weight:800}
+@media(max-width:980px){html body .heroart{min-height:0;order:2}html body .hfloat{max-width:210px;padding:12px 16px}}
+@media(max-width:640px){html body .fc-a{top:0}html body .fc-b{bottom:0}html body .hfloat b{font-size:14px}}
+
+/* ---------- 3. Tracks Bento Grid ---------- */
+html body .bento{display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-auto-rows:1fr;gap:18px;margin-top:30px}
+html body .bento-card{position:relative;display:flex;flex-direction:column;gap:10px;background:#fff;color:#0F2A55;border:1px solid #E3EAF6;border-radius:22px;padding:28px;overflow:hidden}
+html body .bento-card.featured{grid-row:span 2;background:linear-gradient(160deg,#0F2A55,#1D4E89);color:#fff;border-color:transparent;justify-content:center}
+html body .bento-card.wide{grid-column:span 2}
+html body .bento-ico{width:52px;height:52px;border-radius:14px;background:#E3EAF6;color:#0F2A55;display:grid;place-items:center}
+html body .bento-card.featured .bento-ico{background:rgba(43,224,140,.18);color:var(--mint)}
+html body .bento-card h3{font-size:21px}
+html body .bento-card.featured h3{font-size:27px}
+html body .bento-count{font-family:var(--f-disp);font-weight:900;font-size:34px;line-height:1;color:#0B6B3A}
+html body .bento-card.featured .bento-count{color:var(--mint);font-size:52px}
+html body .bento-count small{font-size:14px;font-weight:700;color:inherit}
+html body .bento-card p{color:#40506E;font-size:14.5px}
+html body .bento-card.featured p{color:#E3EAF6}
+html body .bento-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+html body .bento-tags span{background:#E3EAF6;color:#0F2A55;border-radius:999px;padding:3px 12px;font-size:12.5px;font-weight:700}
+html body .bento-card.featured .bento-tags span{background:rgba(255,255,255,.14);color:#fff}
+html body .bento-card .go{font-weight:800;color:#0B6B3A}
+html body .bento-card.featured .go{color:var(--mint)}
+@media(max-width:980px){html body .bento{grid-template-columns:1fr 1fr}html body .bento-card.featured{grid-column:span 2;grid-row:auto}html body .bento-card.wide{grid-column:span 2}}
+@media(max-width:620px){html body .bento{grid-template-columns:1fr}html body .bento-card.featured,html body .bento-card.wide{grid-column:auto}}
+
+/* ---------- 4. Program cards Two-Tone (navy head + white body) ---------- */
+html body .pcard,html body .prog{background:#fff!important;border:1px solid #E3EAF6!important;border-radius:20px;overflow:hidden}
+html body .pcard .pcov,html body .prog .im{background:linear-gradient(150deg,#0F2A55 30%,#1D4E89)!important;color:#fff!important;border-radius:0}
+html body .pcard .pkey{color:#fff!important}
+html body .pcov .cardico,html body .prog .im .cardico{position:absolute;top:14px;inset-inline-end:14px;width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.14);color:var(--mint);display:grid;place-items:center}
+html body .prog .im{position:relative}
+html body .pchip{background:var(--mint)!important;color:#0F2A55!important;font-weight:800}
+html body .pcard .pbody,html body .prog .bd{background:#fff!important;color:#0F2A55!important}
+html body .pcard .pbody h3,html body .pcard .pbody h3 a,html body .prog .bd h3{color:#0F2A55!important}
+html body .pcard .pbody p,html body .prog .bd p{color:#40506E!important}
+html body .pcard .pmeta .mi{background:#E3EAF6;color:#0F2A55;border-radius:999px;padding:3px 12px;font-size:12.5px;font-weight:700}
+html body .pcard .pmode>div{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid #E3EAF6;color:#40506E;font-size:13.5px}
+html body .pcard .pmode b{color:#0F2A55;font-family:var(--f-disp)}
+html body .pricebadge{display:inline-flex;align-items:center;gap:6px;background:var(--mint);color:#0F2A55;font-family:var(--f-disp);font-weight:900;font-size:15px;border-radius:999px;padding:6px 16px;align-self:flex-start}
+html body .pricebadge.ask{background:#E3EAF6;color:#0F2A55}
+html body .prog .pmode-line{color:#40506E;font-size:13px;font-weight:600}
+html body .pcard .preg{margin-top:auto;padding-top:14px}
+html body .pcard .preg .btn{width:100%;justify-content:center;min-height:48px}
+html body .prog .go{color:#0B6B3A!important;font-weight:800}
+html body .prog .tiny b{color:#0B6B3A!important}
+html body .prog .tag{background:#E3EAF6!important;color:#0F2A55!important}
+
+/* ---------- 5. Program pages: tabs, sticky price card, watermark ---------- */
+html body .ph{position:relative;overflow:hidden}
+html body .ph::after{content:"";position:absolute;inset-inline-end:-70px;bottom:-90px;width:380px;height:380px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 8 L92 88 L8 88 Z' fill='none' stroke='%232BE08C' stroke-width='2'/%3E%3Cpath d='M22 74 L44 48 L58 60 L80 30' fill='none' stroke='%23E3EAF6' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;opacity:.13;pointer-events:none}
+html body .ph .wrap{position:relative;z-index:1}
+html body .tabs{top:63px}
+html body .tabs a{font-size:14px}
+html body .tabs a.on{color:#0F2A55;border-bottom-color:var(--mint);font-weight:800}
+html body [id="overview"],html body [id="audience"],html body [id="curriculum"],html body [id="modes"],html body [id="certificate"],html body [id="faq"],html body [id="how"],html body [id="related"]{scroll-margin-top:140px}
+html body .pricebox{position:sticky;top:132px;background:#fff!important;border:1px solid #E3EAF6!important;box-shadow:0 24px 48px -24px rgba(15,42,85,.35);color:#0F2A55}
+html body .pricebox .k{color:#0B6B3A!important;font-weight:800}
+html body .pricebox .tiny{color:#40506E!important}
+html body .mode-toggle{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#E3EAF6;border-radius:14px;padding:5px;margin:14px 0}
+html body .mode-toggle button{border:0;background:transparent;font:inherit;font-size:13.5px;font-weight:800;color:#0F2A55;border-radius:10px;padding:10px 6px;cursor:pointer;min-height:44px;transition:.25s var(--ease)}
+html body .mode-toggle button[aria-pressed="true"]{background:#0F2A55;color:#fff;box-shadow:0 8px 18px -8px rgba(15,42,85,.6)}
+@media(max-width:980px){html body .pricebox{position:static}}
+
+/* ---------- 6. Unified SVG icons + floating WhatsApp (single, bottom-left) ---------- */
+html body .ico svg{width:24px;height:24px}
+html body .wafloat{position:fixed;left:18px;bottom:18px;z-index:55;width:56px;height:56px;border-radius:50%;background:var(--mint);color:#0F2A55;display:grid;place-items:center;box-shadow:0 16px 34px -12px rgba(15,42,85,.55);transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+html body .wafloat:hover{transform:translateY(-4px);box-shadow:0 22px 40px -14px rgba(15,42,85,.6),0 0 0 4px rgba(43,224,140,.35)}
+html body .wafloat svg{width:27px;height:27px}
+@media(max-width:640px){html body .wafloat{left:14px;bottom:14px;width:52px;height:52px}}
+
+/* ---------- Reduced motion: everything still ---------- */
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  html body .rv,html body .lxrev{opacity:1!important;transform:none!important;transition:none!important}
+  html body .hfloat{animation:none}
+  html body .card,html body .prog,html body .pcard,html body .bento-card,html body .wafloat,html body .hchips a,html body .sub,html body .nlink svg{transition:none}
+  html body .card:hover,html body .prog:hover,html body .pcard:hover,html body .bento-card:hover,html body .wafloat:hover,html body .hchips a:hover{transform:none}
+  html body .dash{animation:none}
+}
+
+/* .kick contrast: mint-light on navy panels (10.29:1), navy on light (14.16:1) */
+html body .band .kick,html body footer .kick{color:#7CF2B8!important;-webkit-text-fill-color:#7CF2B8!important}
+html body .sec .kick,html body .hero .kick{color:#0F2A55!important;-webkit-text-fill-color:#0F2A55!important}
+html body .ph.pd .kick:not(#a#b#c#d),html body .band .kick:not(#a#b#c#d){background:rgba(43,224,140,.16)!important;color:#7CF2B8!important;-webkit-text-fill-color:#7CF2B8!important;border:1px solid rgba(43,224,140,.45)!important}
+@media(max-width:600px){html body .paysteps:not(#a#b#c#d):has(>.ps:nth-child(3):last-child),html body .paysteps:not(#a#b#c#d):has(>.ps:nth-child(4):last-child),html body .paysteps:not(#a#b#c#d){grid-template-columns:1fr!important;gap:10px!important}}
+
+html body .ph:not(.pd) .kick:not(#a#b#c#d){color:#0F2A55!important;-webkit-text-fill-color:#0F2A55!important}
+html body .bento-card.featured h3:not(#a#b#c#d){color:#fff!important;-webkit-text-fill-color:#fff!important}
+html body .bento-card.featured p:not(#a#b#c#d){color:#E3EAF6!important}
+html body .pcov .cardico,html body .prog .im .cardico{background:rgba(15,42,85,.55);border:1px solid rgba(43,224,140,.6)}
+html body .mode-toggle button[aria-pressed="true"]:not(#a#b#c#d){background:#0F2A55!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+html body .mode-toggle button:not([aria-pressed="true"]){color:#0F2A55!important;-webkit-text-fill-color:#0F2A55!important}
