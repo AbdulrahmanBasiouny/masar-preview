@@ -1,11 +1,31 @@
 # CRM integration — Masar CRM & ERP handoff
 
-Status: **NOT CONNECTED.** The CRM has no public API. Nothing in this
-Worker writes to the CRM, and `forwardToCRM()` in `src/crm.js` is a stub
-that returns `{ ok: false, reason: "not-connected", detail: "CRM has no
-public API; the write needs a CRM action + owner approval" }`. It is never
-called in the live path; registrations record `crm_forward='not-connected'`.
-Do **not** modify the CRM artifact as part of this Worker.
+Status: **NOT CONNECTED.** The CRM has no public import API yet. Nothing
+in this Worker writes to the CRM. `forwardToCRM(payload, env)` in
+`src/crm.js` is an env-gated client: without BOTH `CRM_IMPORT_URL` and
+`CRM_SHARED_SECRET` (env secrets only) it returns
+`{ ok: false, reason: "not-connected" }` and makes no network call. It is
+never called in the live path; registrations record
+`crm_forward='not-connected'`. Do **not** modify the CRM artifact as part
+of this Worker.
+
+## Worker -> CRM contract (implemented Worker-side, 2026-12-13)
+
+- `POST {CRM_IMPORT_URL}` — https only (http allowed for localhost dev).
+- Headers: `Authorization: Bearer <CRM_SHARED_SECRET>`,
+  `Idempotency-Key: reg:{reference}` (registration) or
+  `pay:{orderId}:{paymentStatus}` (payment), `Content-Type: application/json`.
+- Body: `{ "type": "registration"|"payment", "idempotencyKey": "...", "payload": { ... } }`
+  with payload exactly as documented below.
+- CRM side must: verify the shared secret timing-safe; validate program
+  slug + amount against the CRM catalog (never trust payload amounts);
+  dedupe on `idempotencyKey` (repeat delivery returns the same record);
+  default-deny entitlement until a verified paid payment exists; answer
+  2xx JSON `{ "ok": true, "crmId": ..., "duplicate": false }`.
+- Worker failure handling: non-2xx -> `{ ok:false, reason:"crm_error", status }`;
+  network error -> `{ ok:false, reason:"network_error" }`; never throws
+  into registration/payment flows. Wiring the call into register/pay
+  (with outbox/retry bookkeeping) still needs the CRM action + approval.
 
 ## Exact payloads the Worker prepares
 

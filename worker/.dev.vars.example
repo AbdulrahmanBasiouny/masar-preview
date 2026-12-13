@@ -43,3 +43,7 @@ FAWATERK_WEBHOOK_SECRET=PASTE_STAGING_VENDOR_API_KEY_HERE
 #LEAD_NOTIFY_EMAIL=team@example.com
 #SITE_BASE_URL=https://masar-academy.org
 #EMAIL_MOCK=1
+
+# CRM link (inert until CRM import action exists + owner approval).
+#CRM_IMPORT_URL=
+#CRM_SHARED_SECRET=

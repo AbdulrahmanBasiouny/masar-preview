@@ -851,7 +851,10 @@
     } else {
       body = { source: source, name: val("contactName"), phone: val("contactPhone"), email: val("contactEmail"), notes: val("contactMessage") };
       var slug = val("contactProgram");
-      if (slug) body.programSlug = slug;
+      // "other" is not a catalog slug (the Worker 404s unknown slugs):
+      // record it in the message instead of sending it as programSlug.
+      if (slug && slug !== "other") body.programSlug = slug;
+      else if (slug === "other") body.notes = ("البرنامج: أخرى | " + body.notes).slice(0, 1000);
     }
     setBusy(btn, true, "جارٍ الإرسال…");
     api("/api/lead", { method: "POST", auth: false, body: body }).then(function (r) {

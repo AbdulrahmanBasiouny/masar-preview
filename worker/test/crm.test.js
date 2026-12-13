@@ -41,3 +41,43 @@ test("crm: forward stub returns not-connected and is never a real write", async 
   assert.equal(result.reason, "not-connected");
   assert.match(result.detail, /CRM has no public API/);
 });
+
+test("crm: forward is inert without env config (no network call)", async () => {
+  let called = false;
+  const result = await forwardToCRM(formatRegistrationForCRM(registration), {}, async () => { called = true; });
+  assert.equal(result.ok, false);
+  assert.equal(result.reason, "not-connected");
+  assert.equal(called, false);
+});
+
+test("crm: forward posts contract shape with bearer + idempotency key when configured", async () => {
+  let seen = null;
+  const fetchImpl = async (url, opts) => {
+    seen = { url, opts };
+    return { ok: true, status: 200, json: async () => ({ ok: true, crmId: 42, duplicate: false }) };
+  };
+  const env = { CRM_IMPORT_URL: "https://crm.example/import", CRM_SHARED_SECRET: "test-secret-value" };
+  const result = await forwardToCRM(formatRegistrationForCRM(registration), env, fetchImpl);
+  assert.deepEqual(result, { ok: true, crmId: 42, duplicate: false });
+  assert.equal(seen.opts.headers["idempotency-key"], "reg:REG-2026-ABC123");
+  assert.equal(seen.opts.headers.authorization, "Bearer test-secret-value");
+  const body = JSON.parse(seen.opts.body);
+  assert.equal(body.type, "registration");
+  assert.equal(body.idempotencyKey, "reg:REG-2026-ABC123");
+  assert.equal(body.payload.reference, "REG-2026-ABC123");
+});
+
+test("crm: forward rejects non-https non-localhost URL and payload without key", async () => {
+  const env = { CRM_IMPORT_URL: "http://crm.example/import", CRM_SHARED_SECRET: "test-secret-value" };
+  assert.equal((await forwardToCRM(formatRegistrationForCRM(registration), env, async () => { throw new Error("must not call"); })).reason, "invalid_config");
+  const env2 = { CRM_IMPORT_URL: "https://crm.example/import", CRM_SHARED_SECRET: "test-secret-value" };
+  assert.equal((await forwardToCRM({ source: "preview-worker" }, env2, async () => { throw new Error("must not call"); })).reason, "invalid_payload");
+});
+
+test("crm: forward surfaces CRM/network failure as result, never throws", async () => {
+  const env = { CRM_IMPORT_URL: "https://crm.example/import", CRM_SHARED_SECRET: "test-secret-value" };
+  const r1 = await forwardToCRM(formatRegistrationForCRM(registration), env, async () => ({ ok: false, status: 503, json: async () => ({}) }));
+  assert.deepEqual(r1, { ok: false, reason: "crm_error", status: 503 });
+  const r2 = await forwardToCRM(formatRegistrationForCRM(registration), env, async () => { throw new Error("down"); });
+  assert.deepEqual(r2, { ok: false, reason: "network_error" });
+});
