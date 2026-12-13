@@ -10,7 +10,14 @@
    confirmed free price — show «مجانًا», never «0 ر.س».
    Risk Workshop is confirmed free (owner decision 2026-12-08, A4 closed);
    it carries no data-* price attributes, so this script never touches its
-   displayed price. */
+   displayed price.
+   Lesson counts (P1-5): any element carrying data-lessons is shown only
+   when the JSON lessons value is a confirmed count > 1; null / 0 / 1
+   (e.g. mba=1, human-resources-management=0 — placeholders, not real
+   counts) hide the element instead of displaying a bogus number. No page
+   renders a lesson count today, so this is a guard for markup added
+   later; such markup must still ship hidden or with correct static text,
+   because this runs only after the JSON loads. */
 (function () {
   var SRC = (function () { try { return document.currentScript ? document.currentScript.src : ''; } catch (e) { return ''; } })();
   var fmt = function (v) { return v.toLocaleString('en-US') + ' ر.س'; };
@@ -45,6 +52,11 @@
        with the JSON. Only non-null Live prices are written; the Risk
        Workshop card keeps its existing data-price="0" (confirmed free,
        owner decision 2026-12-08, A4 closed). */
+    document.querySelectorAll('[data-lessons]').forEach(function (el) {
+      var p = progFor(el);
+      var n = p ? p.lessons : null;
+      el.hidden = !(typeof n === 'number' && n > 1);
+    });
     document.querySelectorAll('.pcard[data-slug]').forEach(function (card) {
       var p = map[card.getAttribute('data-slug')];
       if (p && p.modes.live.priceSar != null) card.setAttribute('data-price', String(p.modes.live.priceSar));

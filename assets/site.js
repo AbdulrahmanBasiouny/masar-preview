@@ -1,7 +1,7 @@
 /* Package 1: base URL of this script, captured at parse time
    (document.currentScript is only set while the script executes).
    Used to locate assets/data/programs.json relative to this file,
-   so it works both on the local server and under /preview/masar/. */
+   so it works both on the local server and under /. */
 var MASAR_SITE_SRC=(function(){try{return document.currentScript?document.currentScript.src:'';}catch(e){return '';}})();
 
 document.addEventListener('DOMContentLoaded',()=>{

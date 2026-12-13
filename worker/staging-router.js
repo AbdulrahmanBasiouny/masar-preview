@@ -120,6 +120,23 @@ const STATIC_PREFIXES = ["/assets/", "/img/", "/photos/"];
 const STATIC_EXACT = new Set(["/", "/logo.webp", "/favicon.ico"]);
 const STATIC_HTML = /^\/(?:p\/)?[^/]+\.html$/;
 
+/* Duplicate policy pages (P1-5, verified 2026-12-13): policy-*.html carry
+ * the same policy text as the canonical pages but have ZERO inbound hrefs
+ * anywhere in the site, while privacy/terms/refund.html are the footer
+ * links on every page (72 hrefs each). Redirect the orphans to the
+ * canonical page so only one URL per policy is indexable/shareable.
+ * NOT redirected: corporate.html vs for-companies.html are not duplicates
+ * — corporate.html is the nav/footer landing page (175 hrefs, no form),
+ * for-companies.html is the quote-request form page linked from every
+ * footer (72 hrefs, #corpForm); redirecting either would break links and
+ * the lead journey. The duplicates are also absent from sitemap.xml
+ * (deliberately empty preview sitemap) and both search indexes. */
+export const DUPLICATE_PAGE_REDIRECTS = {
+  "/policy-privacy.html": "/privacy.html",
+  "/policy-terms.html": "/terms.html",
+  "/policy-exchange.html": "/refund.html",
+};
+
 /* Query params that mean "WordPress/WooCommerce/Tutor action" even on "/". */
 const OLD_SYSTEM_QUERY_KEYS = ["wc-ajax", "add-to-cart", "tutor_action", "wc-api"];
 
@@ -148,6 +165,18 @@ function originFor(route, env) {
 
 export async function handleRequest(request, env, fetchImpl = fetch) {
   const url = new URL(request.url);
+  // Duplicate policy pages -> canonical page (see DUPLICATE_PAGE_REDIRECTS).
+  // GET/HEAD only; query string preserved; no upstream fetch is made.
+  const canonical = DUPLICATE_PAGE_REDIRECTS[url.pathname];
+  if (canonical && (request.method === "GET" || request.method === "HEAD")) {
+    return new Response(null, {
+      status: 301,
+      headers: {
+        location: new URL(canonical + url.search, url).toString(),
+        "x-masar-route": "redirect",
+      },
+    });
+  }
   const route = classifyPath(url);
   const origin = originFor(route, env);
   if (!origin) {

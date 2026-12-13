@@ -1939,20 +1939,20 @@ html body .phcopy p:not(#a#b#c#d),html body .phcopy .lead:not(#a#b#c#d){color:rg
 html body .lead:not(#a#b#c#d){color:inherit!important;opacity:.86!important}
 html body .phcopy .pchip:not(#a#b#c#d){background:rgba(255,255,255,.14)!important;color:#fff!important}
 html body .s80:not(#a#b#c#d),html body .pricebox .s80:not(#a#b#c#d){background:rgba(15,42,85,.045)!important;border:1px solid rgba(15,42,85,.10)!important}
-html body .pcov.m-biz > i.art:not(#a#b#c#d){background-image:url(/preview/masar/assets/covers/m-biz.svg)!important;background-size:contain!important;background-repeat:no-repeat!important;background-position:center!important;filter:brightness(0) invert(1) opacity(.55)!important}
-html body .pcov.m-comms > i.art:not(#a#b#c#d){background-image:url(/preview/masar/assets/covers/m-comms.svg)!important;background-size:contain!important;background-repeat:no-repeat!important;background-position:center!important;filter:brightness(0) invert(1) opacity(.55)!important}
-html body .pcov.m-fin > i.art:not(#a#b#c#d){background-image:url(/preview/masar/assets/covers/m-fin.svg)!important;background-size:contain!important;background-repeat:no-repeat!important;background-position:center!important;filter:brightness(0) invert(1) opacity(.55)!important}
-html body .pcov.m-gov > i.art:not(#a#b#c#d){background-image:url(/preview/masar/assets/covers/m-gov.svg)!important;background-size:contain!important;background-repeat:no-repeat!important;background-position:center!important;filter:brightness(0) invert(1) opacity(.55)!important}
-html body .pcov.m-hr > i.art:not(#a#b#c#d){background-image:url(/preview/masar/assets/covers/m-hr.svg)!important;background-size:contain!important;background-repeat:no-repeat!important;background-position:center!important;filter:brightness(0) invert(1) opacity(.55)!important}
-html body .pcov.m-law > i.art:not(#a#b#c#d){background-image:url(/preview/masar/assets/covers/m-law.svg)!important;background-size:contain!important;background-repeat:no-repeat!important;background-position:center!important;filter:brightness(0) invert(1) opacity(.55)!important}
-html body .pcov.m-lead > i.art:not(#a#b#c#d){background-image:url(/preview/masar/assets/covers/m-lead.svg)!important;background-size:contain!important;background-repeat:no-repeat!important;background-position:center!important;filter:brightness(0) invert(1) opacity(.55)!important}
-html body .pcov.m-mind > i.art:not(#a#b#c#d){background-image:url(/preview/masar/assets/covers/m-mind.svg)!important;background-size:contain!important;background-repeat:no-repeat!important;background-position:center!important;filter:brightness(0) invert(1) opacity(.55)!important}
-html body .pcov.m-mkt > i.art:not(#a#b#c#d){background-image:url(/preview/masar/assets/covers/m-mkt.svg)!important;background-size:contain!important;background-repeat:no-repeat!important;background-position:center!important;filter:brightness(0) invert(1) opacity(.55)!important}
-html body .pcov.m-proj > i.art:not(#a#b#c#d){background-image:url(/preview/masar/assets/covers/m-proj.svg)!important;background-size:contain!important;background-repeat:no-repeat!important;background-position:center!important;filter:brightness(0) invert(1) opacity(.55)!important}
-html body .pcov.m-qual > i.art:not(#a#b#c#d){background-image:url(/preview/masar/assets/covers/m-qual.svg)!important;background-size:contain!important;background-repeat:no-repeat!important;background-position:center!important;filter:brightness(0) invert(1) opacity(.55)!important}
-html body .pcov.m-risk > i.art:not(#a#b#c#d){background-image:url(/preview/masar/assets/covers/m-risk.svg)!important;background-size:contain!important;background-repeat:no-repeat!important;background-position:center!important;filter:brightness(0) invert(1) opacity(.55)!important}
-html body .pcov.m-safety > i.art:not(#a#b#c#d){background-image:url(/preview/masar/assets/covers/m-safety.svg)!important;background-size:contain!important;background-repeat:no-repeat!important;background-position:center!important;filter:brightness(0) invert(1) opacity(.55)!important}
-html body .pcov.m-scm > i.art:not(#a#b#c#d){background-image:url(/preview/masar/assets/covers/m-scm.svg)!important;background-size:contain!important;background-repeat:no-repeat!important;background-position:center!important;filter:brightness(0) invert(1) opacity(.55)!important}
+html body .pcov.m-biz > i.art:not(#a#b#c#d){background-image:url(/assets/covers/m-biz.svg)!important;background-size:contain!important;background-repeat:no-repeat!important;background-position:center!important;filter:brightness(0) invert(1) opacity(.55)!important}
+html body .pcov.m-comms > i.art:not(#a#b#c#d){background-image:url(/assets/covers/m-comms.svg)!important;background-size:contain!important;background-repeat:no-repeat!important;background-position:center!important;filter:brightness(0) invert(1) opacity(.55)!important}
+html body .pcov.m-fin > i.art:not(#a#b#c#d){background-image:url(/assets/covers/m-fin.svg)!important;background-size:contain!important;background-repeat:no-repeat!important;background-position:center!important;filter:brightness(0) invert(1) opacity(.55)!important}
+html body .pcov.m-gov > i.art:not(#a#b#c#d){background-image:url(/assets/covers/m-gov.svg)!important;background-size:contain!important;background-repeat:no-repeat!important;background-position:center!important;filter:brightness(0) invert(1) opacity(.55)!important}
+html body .pcov.m-hr > i.art:not(#a#b#c#d){background-image:url(/assets/covers/m-hr.svg)!important;background-size:contain!important;background-repeat:no-repeat!important;background-position:center!important;filter:brightness(0) invert(1) opacity(.55)!important}
+html body .pcov.m-law > i.art:not(#a#b#c#d){background-image:url(/assets/covers/m-law.svg)!important;background-size:contain!important;background-repeat:no-repeat!important;background-position:center!important;filter:brightness(0) invert(1) opacity(.55)!important}
+html body .pcov.m-lead > i.art:not(#a#b#c#d){background-image:url(/assets/covers/m-lead.svg)!important;background-size:contain!important;background-repeat:no-repeat!important;background-position:center!important;filter:brightness(0) invert(1) opacity(.55)!important}
+html body .pcov.m-mind > i.art:not(#a#b#c#d){background-image:url(/assets/covers/m-mind.svg)!important;background-size:contain!important;background-repeat:no-repeat!important;background-position:center!important;filter:brightness(0) invert(1) opacity(.55)!important}
+html body .pcov.m-mkt > i.art:not(#a#b#c#d){background-image:url(/assets/covers/m-mkt.svg)!important;background-size:contain!important;background-repeat:no-repeat!important;background-position:center!important;filter:brightness(0) invert(1) opacity(.55)!important}
+html body .pcov.m-proj > i.art:not(#a#b#c#d){background-image:url(/assets/covers/m-proj.svg)!important;background-size:contain!important;background-repeat:no-repeat!important;background-position:center!important;filter:brightness(0) invert(1) opacity(.55)!important}
+html body .pcov.m-qual > i.art:not(#a#b#c#d){background-image:url(/assets/covers/m-qual.svg)!important;background-size:contain!important;background-repeat:no-repeat!important;background-position:center!important;filter:brightness(0) invert(1) opacity(.55)!important}
+html body .pcov.m-risk > i.art:not(#a#b#c#d){background-image:url(/assets/covers/m-risk.svg)!important;background-size:contain!important;background-repeat:no-repeat!important;background-position:center!important;filter:brightness(0) invert(1) opacity(.55)!important}
+html body .pcov.m-safety > i.art:not(#a#b#c#d){background-image:url(/assets/covers/m-safety.svg)!important;background-size:contain!important;background-repeat:no-repeat!important;background-position:center!important;filter:brightness(0) invert(1) opacity(.55)!important}
+html body .pcov.m-scm > i.art:not(#a#b#c#d){background-image:url(/assets/covers/m-scm.svg)!important;background-size:contain!important;background-repeat:no-repeat!important;background-position:center!important;filter:brightness(0) invert(1) opacity(.55)!important}
 
 /* v25 mobile grids */
 @media (max-width:760px){
@@ -1976,60 +1976,60 @@ html body .pcov:not(#a#b#c#d) .art:not(#a#b#c#d){filter:none!important;opacity:1
 html body .pcov:not(#a#b#c#d) .art:not(#a#b#c#d)::before{background:linear-gradient(180deg,rgba(11,30,61,.06) 0%,rgba(11,30,61,.26) 46%,rgba(11,30,61,.80) 100%)!important}
 html body .pcov:not(#a#b#c#d) .art:not(#a#b#c#d)::after{display:none!important}
 html body .pcov:not(#a#b#c#d){background-image:none!important;background-color:#0B1E3D!important;box-shadow:0 14px 34px -18px rgba(3,12,40,.6)!important}
-html body [data-c="administrative-leadership"] .pcov .art:not(#a#b#c#d){background-image:url(/preview/masar/photos/gen/administrative-leadership-card.webp)!important}
-html body .pcov.xl[data-c="administrative-leadership"] .art:not(#a#b#c#d){background-image:url(/preview/masar/photos/gen/administrative-leadership-hero.webp)!important}
-html body [data-c="aphri"] .pcov .art:not(#a#b#c#d){background-image:url(/preview/masar/photos/gen/aphri-v2-card.webp)!important}
-html body .pcov.xl[data-c="aphri"] .art:not(#a#b#c#d){background-image:url(/preview/masar/photos/gen/aphri-v2-hero.webp)!important}
-html body [data-c="behavior-modification"] .pcov .art:not(#a#b#c#d){background-image:url(/preview/masar/photos/gen/behavior-modification-card.webp)!important}
-html body .pcov.xl[data-c="behavior-modification"] .art:not(#a#b#c#d){background-image:url(/preview/masar/photos/gen/behavior-modification-hero.webp)!important}
-html body [data-c="business-administration"] .pcov .art:not(#a#b#c#d){background-image:url(/preview/masar/photos/gen/business-administration-v2-card.webp)!important}
-html body .pcov.xl[data-c="business-administration"] .art:not(#a#b#c#d){background-image:url(/preview/masar/photos/gen/business-administration-v2-hero.webp)!important}
-html body [data-c="diplomatic-relations"] .pcov .art:not(#a#b#c#d){background-image:url(/preview/masar/photos/gen/diplomatic-relations-v2-card.webp)!important}
-html body .pcov.xl[data-c="diplomatic-relations"] .art:not(#a#b#c#d){background-image:url(/preview/masar/photos/gen/diplomatic-relations-v2-hero.webp)!important}
-html body [data-c="family-counseling"] .pcov .art:not(#a#b#c#d){background-image:url(/preview/masar/photos/gen/family-counseling-card.webp)!important}
-html body .pcov.xl[data-c="family-counseling"] .art:not(#a#b#c#d){background-image:url(/preview/masar/photos/gen/family-counseling-hero.webp)!important}
-html body [data-c="financial-management"] .pcov .art:not(#a#b#c#d){background-image:url(/preview/masar/photos/gen/financial-management-v2-card.webp)!important}
-html body .pcov.xl[data-c="financial-management"] .art:not(#a#b#c#d){background-image:url(/preview/masar/photos/gen/financial-management-v2-hero.webp)!important}
-html body [data-c="grcp"] .pcov .art:not(#a#b#c#d){background-image:url(/preview/masar/photos/gen/grcp-v2-card.webp)!important}
-html body .pcov.xl[data-c="grcp"] .art:not(#a#b#c#d){background-image:url(/preview/masar/photos/gen/grcp-v2-hero.webp)!important}
-html body [data-c="human-resources-management"] .pcov .art:not(#a#b#c#d){background-image:url(/preview/masar/photos/gen/human-resources-management-v2-card.webp)!important}
-html body .pcov.xl[data-c="human-resources-management"] .art:not(#a#b#c#d){background-image:url(/preview/masar/photos/gen/human-resources-management-v2-hero.webp)!important}
-html body [data-c="international-law"] .pcov .art:not(#a#b#c#d){background-image:url(/preview/masar/photos/gen/international-law-card.webp)!important}
-html body .pcov.xl[data-c="international-law"] .art:not(#a#b#c#d){background-image:url(/preview/masar/photos/gen/international-law-hero.webp)!important}
-html body [data-c="job-interview-skills"] .pcov .art:not(#a#b#c#d){background-image:url(/preview/masar/photos/gen/job-interview-skills-v2-card.webp)!important}
-html body .pcov.xl[data-c="job-interview-skills"] .art:not(#a#b#c#d){background-image:url(/preview/masar/photos/gen/job-interview-skills-v2-hero.webp)!important}
-html body [data-c="marketing-management"] .pcov .art:not(#a#b#c#d){background-image:url(/preview/masar/photos/gen/marketing-management-v2-card.webp)!important}
-html body .pcov.xl[data-c="marketing-management"] .art:not(#a#b#c#d){background-image:url(/preview/masar/photos/gen/marketing-management-v2-hero.webp)!important}
-html body [data-c="mba"] .pcov .art:not(#a#b#c#d){background-image:url(/preview/masar/photos/gen/mba-v2-card.webp)!important}
-html body .pcov.xl[data-c="mba"] .art:not(#a#b#c#d){background-image:url(/preview/masar/photos/gen/mba-v2-hero.webp)!important}
-html body [data-c="mental-health"] .pcov .art:not(#a#b#c#d){background-image:url(/preview/masar/photos/gen/mental-health-card.webp)!important}
-html body .pcov.xl[data-c="mental-health"] .art:not(#a#b#c#d){background-image:url(/preview/masar/photos/gen/mental-health-hero.webp)!important}
-html body [data-c="occupational-safety-health"] .pcov .art:not(#a#b#c#d){background-image:url(/preview/masar/photos/gen/occupational-safety-health-card.webp)!important}
-html body .pcov.xl[data-c="occupational-safety-health"] .art:not(#a#b#c#d){background-image:url(/preview/masar/photos/gen/occupational-safety-health-hero.webp)!important}
-html body [data-c="organizational-behavior"] .pcov .art:not(#a#b#c#d){background-image:url(/preview/masar/photos/gen/organizational-behavior-card.webp)!important}
-html body .pcov.xl[data-c="organizational-behavior"] .art:not(#a#b#c#d){background-image:url(/preview/masar/photos/gen/organizational-behavior-hero.webp)!important}
-html body [data-c="phri"] .pcov .art:not(#a#b#c#d){background-image:url(/preview/masar/photos/gen/phri-v2-card.webp)!important}
-html body .pcov.xl[data-c="phri"] .art:not(#a#b#c#d){background-image:url(/preview/masar/photos/gen/phri-v2-hero.webp)!important}
-html body [data-c="pmp"] .pcov .art:not(#a#b#c#d){background-image:url(/preview/masar/photos/gen/pmp-v2-card.webp)!important}
-html body .pcov.xl[data-c="pmp"] .art:not(#a#b#c#d){background-image:url(/preview/masar/photos/gen/pmp-v2-hero.webp)!important}
-html body [data-c="project-management"] .pcov .art:not(#a#b#c#d){background-image:url(/preview/masar/photos/gen/project-management-v2-card.webp)!important}
-html body .pcov.xl[data-c="project-management"] .art:not(#a#b#c#d){background-image:url(/preview/masar/photos/gen/project-management-v2-hero.webp)!important}
-html body [data-c="public-relations"] .pcov .art:not(#a#b#c#d){background-image:url(/preview/masar/photos/gen/public-relations-card.webp)!important}
-html body .pcov.xl[data-c="public-relations"] .art:not(#a#b#c#d){background-image:url(/preview/masar/photos/gen/public-relations-hero.webp)!important}
-html body [data-c="quality-management"] .pcov .art:not(#a#b#c#d){background-image:url(/preview/masar/photos/gen/quality-management-v2-card.webp)!important}
-html body .pcov.xl[data-c="quality-management"] .art:not(#a#b#c#d){background-image:url(/preview/masar/photos/gen/quality-management-v2-hero.webp)!important}
-html body [data-c="risk-management"] .pcov .art:not(#a#b#c#d){background-image:url(/preview/masar/photos/gen/risk-management-v2-card.webp)!important}
-html body .pcov.xl[data-c="risk-management"] .art:not(#a#b#c#d){background-image:url(/preview/masar/photos/gen/risk-management-v2-hero.webp)!important}
-html body [data-c="risk-management-workshop"] .pcov .art:not(#a#b#c#d){background-image:url(/preview/masar/photos/gen/risk-management-workshop-card.webp)!important}
-html body .pcov.xl[data-c="risk-management-workshop"] .art:not(#a#b#c#d){background-image:url(/preview/masar/photos/gen/risk-management-workshop-hero.webp)!important}
-html body [data-c="rmp"] .pcov .art:not(#a#b#c#d){background-image:url(/preview/masar/photos/gen/rmp-v2-card.webp)!important}
-html body .pcov.xl[data-c="rmp"] .art:not(#a#b#c#d){background-image:url(/preview/masar/photos/gen/rmp-v2-hero.webp)!important}
-html body [data-c="strategic-planning"] .pcov .art:not(#a#b#c#d){background-image:url(/preview/masar/photos/gen/strategic-planning-v2-card.webp)!important}
-html body .pcov.xl[data-c="strategic-planning"] .art:not(#a#b#c#d){background-image:url(/preview/masar/photos/gen/strategic-planning-v2-hero.webp)!important}
-html body [data-c="supply-chain-management"] .pcov .art:not(#a#b#c#d){background-image:url(/preview/masar/photos/gen/supply-chain-management-v2-card.webp)!important}
-html body .pcov.xl[data-c="supply-chain-management"] .art:not(#a#b#c#d){background-image:url(/preview/masar/photos/gen/supply-chain-management-v2-hero.webp)!important}
-html body [data-c="tot"] .pcov .art:not(#a#b#c#d){background-image:url(/preview/masar/photos/gen/tot-card.webp)!important}
-html body .pcov.xl[data-c="tot"] .art:not(#a#b#c#d){background-image:url(/preview/masar/photos/gen/tot-hero.webp)!important}
+html body [data-c="administrative-leadership"] .pcov .art:not(#a#b#c#d){background-image:url(/photos/gen/administrative-leadership-card.webp)!important}
+html body .pcov.xl[data-c="administrative-leadership"] .art:not(#a#b#c#d){background-image:url(/photos/gen/administrative-leadership-hero.webp)!important}
+html body [data-c="aphri"] .pcov .art:not(#a#b#c#d){background-image:url(/photos/gen/aphri-v2-card.webp)!important}
+html body .pcov.xl[data-c="aphri"] .art:not(#a#b#c#d){background-image:url(/photos/gen/aphri-v2-hero.webp)!important}
+html body [data-c="behavior-modification"] .pcov .art:not(#a#b#c#d){background-image:url(/photos/gen/behavior-modification-card.webp)!important}
+html body .pcov.xl[data-c="behavior-modification"] .art:not(#a#b#c#d){background-image:url(/photos/gen/behavior-modification-hero.webp)!important}
+html body [data-c="business-administration"] .pcov .art:not(#a#b#c#d){background-image:url(/photos/gen/business-administration-v2-card.webp)!important}
+html body .pcov.xl[data-c="business-administration"] .art:not(#a#b#c#d){background-image:url(/photos/gen/business-administration-v2-hero.webp)!important}
+html body [data-c="diplomatic-relations"] .pcov .art:not(#a#b#c#d){background-image:url(/photos/gen/diplomatic-relations-v2-card.webp)!important}
+html body .pcov.xl[data-c="diplomatic-relations"] .art:not(#a#b#c#d){background-image:url(/photos/gen/diplomatic-relations-v2-hero.webp)!important}
+html body [data-c="family-counseling"] .pcov .art:not(#a#b#c#d){background-image:url(/photos/gen/family-counseling-card.webp)!important}
+html body .pcov.xl[data-c="family-counseling"] .art:not(#a#b#c#d){background-image:url(/photos/gen/family-counseling-hero.webp)!important}
+html body [data-c="financial-management"] .pcov .art:not(#a#b#c#d){background-image:url(/photos/gen/financial-management-v2-card.webp)!important}
+html body .pcov.xl[data-c="financial-management"] .art:not(#a#b#c#d){background-image:url(/photos/gen/financial-management-v2-hero.webp)!important}
+html body [data-c="grcp"] .pcov .art:not(#a#b#c#d){background-image:url(/photos/gen/grcp-v2-card.webp)!important}
+html body .pcov.xl[data-c="grcp"] .art:not(#a#b#c#d){background-image:url(/photos/gen/grcp-v2-hero.webp)!important}
+html body [data-c="human-resources-management"] .pcov .art:not(#a#b#c#d){background-image:url(/photos/gen/human-resources-management-v2-card.webp)!important}
+html body .pcov.xl[data-c="human-resources-management"] .art:not(#a#b#c#d){background-image:url(/photos/gen/human-resources-management-v2-hero.webp)!important}
+html body [data-c="international-law"] .pcov .art:not(#a#b#c#d){background-image:url(/photos/gen/international-law-card.webp)!important}
+html body .pcov.xl[data-c="international-law"] .art:not(#a#b#c#d){background-image:url(/photos/gen/international-law-hero.webp)!important}
+html body [data-c="job-interview-skills"] .pcov .art:not(#a#b#c#d){background-image:url(/photos/gen/job-interview-skills-v2-card.webp)!important}
+html body .pcov.xl[data-c="job-interview-skills"] .art:not(#a#b#c#d){background-image:url(/photos/gen/job-interview-skills-v2-hero.webp)!important}
+html body [data-c="marketing-management"] .pcov .art:not(#a#b#c#d){background-image:url(/photos/gen/marketing-management-v2-card.webp)!important}
+html body .pcov.xl[data-c="marketing-management"] .art:not(#a#b#c#d){background-image:url(/photos/gen/marketing-management-v2-hero.webp)!important}
+html body [data-c="mba"] .pcov .art:not(#a#b#c#d){background-image:url(/photos/gen/mba-v2-card.webp)!important}
+html body .pcov.xl[data-c="mba"] .art:not(#a#b#c#d){background-image:url(/photos/gen/mba-v2-hero.webp)!important}
+html body [data-c="mental-health"] .pcov .art:not(#a#b#c#d){background-image:url(/photos/gen/mental-health-card.webp)!important}
+html body .pcov.xl[data-c="mental-health"] .art:not(#a#b#c#d){background-image:url(/photos/gen/mental-health-hero.webp)!important}
+html body [data-c="occupational-safety-health"] .pcov .art:not(#a#b#c#d){background-image:url(/photos/gen/occupational-safety-health-card.webp)!important}
+html body .pcov.xl[data-c="occupational-safety-health"] .art:not(#a#b#c#d){background-image:url(/photos/gen/occupational-safety-health-hero.webp)!important}
+html body [data-c="organizational-behavior"] .pcov .art:not(#a#b#c#d){background-image:url(/photos/gen/organizational-behavior-card.webp)!important}
+html body .pcov.xl[data-c="organizational-behavior"] .art:not(#a#b#c#d){background-image:url(/photos/gen/organizational-behavior-hero.webp)!important}
+html body [data-c="phri"] .pcov .art:not(#a#b#c#d){background-image:url(/photos/gen/phri-v2-card.webp)!important}
+html body .pcov.xl[data-c="phri"] .art:not(#a#b#c#d){background-image:url(/photos/gen/phri-v2-hero.webp)!important}
+html body [data-c="pmp"] .pcov .art:not(#a#b#c#d){background-image:url(/photos/gen/pmp-v2-card.webp)!important}
+html body .pcov.xl[data-c="pmp"] .art:not(#a#b#c#d){background-image:url(/photos/gen/pmp-v2-hero.webp)!important}
+html body [data-c="project-management"] .pcov .art:not(#a#b#c#d){background-image:url(/photos/gen/project-management-v2-card.webp)!important}
+html body .pcov.xl[data-c="project-management"] .art:not(#a#b#c#d){background-image:url(/photos/gen/project-management-v2-hero.webp)!important}
+html body [data-c="public-relations"] .pcov .art:not(#a#b#c#d){background-image:url(/photos/gen/public-relations-card.webp)!important}
+html body .pcov.xl[data-c="public-relations"] .art:not(#a#b#c#d){background-image:url(/photos/gen/public-relations-hero.webp)!important}
+html body [data-c="quality-management"] .pcov .art:not(#a#b#c#d){background-image:url(/photos/gen/quality-management-v2-card.webp)!important}
+html body .pcov.xl[data-c="quality-management"] .art:not(#a#b#c#d){background-image:url(/photos/gen/quality-management-v2-hero.webp)!important}
+html body [data-c="risk-management"] .pcov .art:not(#a#b#c#d){background-image:url(/photos/gen/risk-management-v2-card.webp)!important}
+html body .pcov.xl[data-c="risk-management"] .art:not(#a#b#c#d){background-image:url(/photos/gen/risk-management-v2-hero.webp)!important}
+html body [data-c="risk-management-workshop"] .pcov .art:not(#a#b#c#d){background-image:url(/photos/gen/risk-management-workshop-card.webp)!important}
+html body .pcov.xl[data-c="risk-management-workshop"] .art:not(#a#b#c#d){background-image:url(/photos/gen/risk-management-workshop-hero.webp)!important}
+html body [data-c="rmp"] .pcov .art:not(#a#b#c#d){background-image:url(/photos/gen/rmp-v2-card.webp)!important}
+html body .pcov.xl[data-c="rmp"] .art:not(#a#b#c#d){background-image:url(/photos/gen/rmp-v2-hero.webp)!important}
+html body [data-c="strategic-planning"] .pcov .art:not(#a#b#c#d){background-image:url(/photos/gen/strategic-planning-v2-card.webp)!important}
+html body .pcov.xl[data-c="strategic-planning"] .art:not(#a#b#c#d){background-image:url(/photos/gen/strategic-planning-v2-hero.webp)!important}
+html body [data-c="supply-chain-management"] .pcov .art:not(#a#b#c#d){background-image:url(/photos/gen/supply-chain-management-v2-card.webp)!important}
+html body .pcov.xl[data-c="supply-chain-management"] .art:not(#a#b#c#d){background-image:url(/photos/gen/supply-chain-management-v2-hero.webp)!important}
+html body [data-c="tot"] .pcov .art:not(#a#b#c#d){background-image:url(/photos/gen/tot-card.webp)!important}
+html body .pcov.xl[data-c="tot"] .art:not(#a#b#c#d){background-image:url(/photos/gen/tot-hero.webp)!important}
 html body .hero .stack3d > .c3d.c:not(#a#b#c#d){display:none!important}
 html body .hero .pathwrap:not(#a#b#c#d){min-height:430px!important;align-items:stretch!important;justify-content:stretch!important}
 html body .hero .stack3d:not(#a#b#c#d){display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important;gap:18px!important;height:100%!important;min-height:430px!important;align-items:stretch!important;align-content:stretch!important}

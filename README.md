@@ -1,10 +1,10 @@
 # أكاديمية مسار — نسخة المعاينة / Masar Academy preview site
 
 **باختصار بالعربي:** ده الكود الكامل لموقع المعاينة اللي شغّال على
-<https://westford.university/preview/masar/>. الموقع ستاتيك بالكامل: صفحات HTML،
+<https://masar-academy.org/>. الموقع ستاتيك بالكامل: صفحات HTML،
 ملف CSS واحد، وشوية JavaScript — من غير framework ولا build step ولا قاعدة بيانات.
 عشان تشغّله على جهازك: `python3 tools/serve.py` وبعدين افتح
-<http://127.0.0.1:8080/preview/masar/programs> — المسار `/preview/masar/` مهم
+<http://127.0.0.1:8080/programs> — المسار `/` مهم
 لأن في ١٧٦ لينك مطلق في الـ CSS بيشاور على نفس مسار السيرفر. الرفع على نسخة المعاينة بيتم عن طريق FTP على
 هوستنجر، المسار `preview/masar/` جوه الـ web root بتاع `westford.university`،
 وبيانات الدخول موجودة في hPanel بتاع حساب الاستضافة ومش موجودة في الفولدر ده.
@@ -20,7 +20,7 @@ one stylesheet, a handful of vanilla JS files. No framework, no bundler, no
 package manager, no build step, no database, no server-side code.
 
 - **This is the preview copy only.** It is served from a folder inside the
-  westford.university web root: `https://westford.university/preview/masar/`.
+  westford.university web root: `https://masar-academy.org/`.
 - **It is not the live site.** `masar-academy.org` runs WordPress + Tutor LMS on
   a different server and is not part of this archive. Nothing here should ever be
   uploaded over it, and no file in this repo reads from or writes to it.
@@ -48,13 +48,13 @@ cd masar-preview
 python3 tools/serve.py            # defaults to http://127.0.0.1:8080
 ```
 
-Then open <http://127.0.0.1:8080/preview/masar/programs> (the catalogue) or
-<http://127.0.0.1:8080/preview/masar/> (home).
+Then open <http://127.0.0.1:8080/programs> (the catalogue) or
+<http://127.0.0.1:8080/> (home).
 
-**Use the `/preview/masar/` URL, not the bare one.** The stylesheet and some
-pages contain 176 absolute URLs of the form `/preview/masar/assets/...`, which is
+**Use the `/` URL, not the bare one.** The stylesheet and some
+pages contain 176 absolute URLs of the form `/assets/...`, which is
 the production path. `tools/serve.py` serves the site both at `/` and under
-`/preview/masar/`, so those resolve exactly as they do on the server. Opened at
+`/`, so those resolve exactly as they do on the server. Opened at
 `/` instead, the page loads but the catalogue cover artwork and some logos come
 up empty, because the absolute paths 404.
 
@@ -70,7 +70,7 @@ A plain static server works too, but the site has to be mounted at
 `/preview/masar` or the absolute URLs will 404:
 
 ```bash
-npx serve .                            # then open /preview/masar/programs
+npx serve .                            # then open /programs
 python3 -m http.server 8080            # no alias: covers and some logos will be missing
 ```
 
@@ -181,7 +181,7 @@ Keep it that way: it stays sharp at any width and stays editable.
 **Host:** Hostinger shared hosting, FTP host `46.202.156.11` (the server address
 is also shown in hPanel). **Web root:** `westford.university`.
 **Preview path:** `preview/masar/` inside that web root — i.e. the folder that
-`https://westford.university/preview/masar/` serves.
+`https://masar-academy.org/` serves.
 
 **Credentials are not in this repo.** They live in the Hostinger hPanel of the
 hosting account, under *Files → FTP Accounts* (and *Websites → Manage → File
@@ -196,13 +196,13 @@ Recommended workflow, so the live preview is never broken while you work:
    copy of this tree and does not affect the preview.
 
    Because 176 URLs in the stylesheet and pages are absolute and name
-   `/preview/masar/`, rewrite that prefix in your working copy before uploading
+   `/`, rewrite that prefix in your working copy before uploading
    to a different path, otherwise the dev copy pulls its covers and photos from
    the live preview folder:
 
    ```bash
-   grep -rl '/preview/masar/' . --include='*.css' --include='*.html' \
-     | xargs sed -i 's|/preview/masar/|/preview/masar-dev/|g'
+   grep -rl '/' . --include='*.css' --include='*.html' \
+     | xargs sed -i 's|/|/preview/masar-dev/|g'
    ```
 
    Undo that (or re-extract the ZIP) before copying anything back over
@@ -273,9 +273,9 @@ them. Copy it to `.env` (git-ignored) and fill it in on your machine.
   links to them. Kept for the same reason.
 - **`selecttest.html`** is an internal test page (title "select proof"), unlinked
   and `noindex`. Delete it when convenient.
-- **Absolute `/preview/masar/` URLs.** 176 references in `assets/masar.v43.css`
-  and a few in the pages (`/preview/masar/logo.webp`, canonical links) are
-  absolute, not relative. That is why the site must stay at `/preview/masar/`,
+- **Absolute `/` URLs.** 176 references in `assets/masar.v43.css`
+  and a few in the pages (`/logo.webp`, canonical links) are
+  absolute, not relative. That is why the site must stay at `/`,
   and why `tools/serve.py` aliases that path locally. A cleaner long-term fix is
   to make them relative (`../photos/gen/...` from the stylesheet): behaviour is
   identical once the site lives at that path, and any later move to a new path
@@ -289,7 +289,7 @@ them. Copy it to `.env` (git-ignored) and fill it in on your machine.
 
 ```bash
 python3 tools/serve.py                 # local dev server on :8080
-                                       # -> http://127.0.0.1:8080/preview/masar/programs
+                                       # -> http://127.0.0.1:8080/programs
 python3 tools/serve.py --port 3000     # different port
 python3 tools/check-links.py           # verify every internal link and asset path
 tools/deploy.sh                        # dry run: show what would upload

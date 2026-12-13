@@ -4,7 +4,7 @@
    panel /control-panel/; /dashboard/ and /my-account/ are live 404s. */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { classifyPath, handleRequest } from "../staging-router.js";
+import { classifyPath, handleRequest, DUPLICATE_PAGE_REDIRECTS } from "../staging-router.js";
 
 const ENV = {
   STATIC_ORIGIN: "https://masar-preview.pages.dev",
@@ -195,4 +195,44 @@ test("loop guard: origin host == public host refused", async () => {
   const bad = { ...ENV, WP_ORIGIN: PUB };
   const res = await handleRequest(new Request(PUB + "/control-panel/"), bad, mockFetch([]));
   assert.equal(res.status, 500);
+});
+
+test("duplicate policy pages 301 to canonical, query preserved, no upstream fetch", async () => {
+  assert.deepEqual(DUPLICATE_PAGE_REDIRECTS, {
+    "/policy-privacy.html": "/privacy.html",
+    "/policy-terms.html": "/terms.html",
+    "/policy-exchange.html": "/refund.html",
+  });
+  for (const [dup, canon] of Object.entries(DUPLICATE_PAGE_REDIRECTS)) {
+    const calls = [];
+    const res = await handleRequest(
+      new Request(PUB + dup + "?utm_source=x"), ENV, mockFetch(calls));
+    assert.equal(res.status, 301, dup);
+    assert.equal(res.headers.get("location"), PUB + canon + "?utm_source=x", dup);
+    assert.equal(res.headers.get("x-masar-route"), "redirect", dup);
+    assert.equal(calls.length, 0, dup + " must not hit an origin");
+  }
+});
+
+test("canonical policy pages and corporate pair are NOT redirected", async () => {
+  // privacy/terms/refund are the footer-linked canonicals; corporate.html
+  // (landing, nav) and for-companies.html (quote form, footer) are distinct
+  // pages, so both must keep serving from the static site.
+  for (const p of ["/privacy.html", "/terms.html", "/refund.html",
+                   "/corporate.html", "/for-companies.html"]) {
+    const calls = [];
+    const res = await handleRequest(new Request(PUB + p), ENV, mockFetch(calls));
+    assert.equal(res.status, 200, p);
+    assert.match(await res.text(), new RegExp("NEW " + p.replace(".", "\\.")), p);
+    assert.equal(res.headers.get("x-masar-route"), "static", p);
+  }
+});
+
+test("non-GET to a duplicate page is not redirected (falls through to static)", async () => {
+  const calls = [];
+  const res = await handleRequest(
+    new Request(PUB + "/policy-privacy.html", { method: "POST", body: "x=1" }),
+    ENV, mockFetch(calls));
+  assert.equal(res.status, 200);
+  assert.equal(calls[0].url, "https://masar-preview.pages.dev/policy-privacy.html");
 });
